@@ -399,17 +399,66 @@ const EXERCICES = {
     taches: ["Insertion > Numéro de page > Bas de page : choisissez une position à droite.", "Ouvrez « Format des numéros de page » et choisissez les chiffres romains : I, II, III.", "Activez « Première page différente » : le numéro disparaît de la première page.", "Ajoutez la date automatique dans l'en-tête."]
   },
 
-  /* ---------- WINDOWS ET INTERNET ---------- */
+  /* ---------- WINDOWS ---------- */
+  "win-demarrer": {
+    app: "windows", niveau: 1, duree: "15 min", titre: "Le menu Démarrer et la barre des tâches",
+    objectif: "Ouvrir une application de deux façons, puis garder ses applications préférées à portée de main.",
+    suite: "win-fenetres",
+    taches: ["Cliquez sur le bouton Démarrer (le logo Windows, en bas de l'écran). Cherchez la Calculatrice dans la liste des applications et ouvrez-la.", "Fermez la Calculatrice. Appuyez sur la touche {Windows}, tapez « calc » sans cliquer nulle part, puis appuyez sur {Entrée} : elle s'ouvre.", "Faites un clic droit sur l'icône de la Calculatrice dans la barre des tâches, puis cliquez sur « Épingler à la barre des tâches ». Fermez-la, puis rouvrez-la d'un seul clic.", "Dans le menu Démarrer, faites un clic droit sur le Bloc-notes, puis cliquez sur « Épingler au menu Démarrer ».", "Remettez tout comme avant pour le stagiaire suivant : clic droit, puis « Détacher de la barre des tâches » et « Détacher du menu Démarrer »."]
+  },
+  "win-fenetres": {
+    app: "windows", niveau: 1, duree: "15 min", titre: "Gérer les fenêtres",
+    objectif: "Réduire, agrandir, déplacer, et travailler avec deux fenêtres côte à côte.",
+    suite: "win-capture",
+    taches: ["Ouvrez l'Explorateur de fichiers avec {Windows+E}, puis le Bloc-notes.", "Essayez les 3 boutons en haut à droite d'une fenêtre : Réduire (—), Agrandir (☐), puis Restaurer. Retrouvez la fenêtre réduite en cliquant sur son icône dans la barre des tâches.", "Déplacez une fenêtre en la tenant par sa barre de titre (tout en haut). Changez sa taille en tirant un bord ou un coin.", "Mettez les deux fenêtres côte à côte : cliquez dans l'une, appuyez sur {Windows+←}, puis cliquez sur l'autre fenêtre dans les vignettes proposées à droite.", "Passez d'une fenêtre à l'autre avec {Alt+Tab}, sans la souris.", "Affichez le Bureau d'un coup avec {Windows+D}. Refaites {Windows+D} : vos fenêtres reviennent."]
+  },
   "win-capture": {
     app: "windows", niveau: 1, duree: "10 min", titre: "Ma première capture d'écran",
     objectif: "Capturer une partie de l'écran et retrouver la capture.",
+    suite: "win-rechercher",
     taches: ["Appuyez sur la touche {Impr écran} : l'outil Capture d'écran s'ouvre.", "Choisissez la capture Rectangle et sélectionnez une zone de l'écran.", "Ouvrez l'Explorateur de fichiers, puis Images > Captures d'écran : votre capture y est déjà enregistrée.", "Refaites une capture en choisissant cette fois le mode Fenêtre, et retrouvez-la dans le même dossier."]
+  },
+  "win-rechercher": {
+    app: "windows", niveau: 2, duree: "20 min", titre: "Retrouver un fichier perdu",
+    objectif: "« Je ne sais plus où je l'ai enregistré ! » : quatre façons de retrouver un fichier.",
+    suite: "win-confort",
+    taches: ["Ouvrez l'Explorateur de fichiers. Sur la page « Accueil », regardez la liste « Récent » : ce sont les derniers fichiers ouverts.", "Allez dans Documents, puis tapez le début du nom d'un de vos fichiers dans la case « Rechercher », en haut à droite. Attendez les résultats.", "Dans la même case, tapez <code>*.pdf</code> : tous les PDF du dossier s'affichent, même ceux rangés dans des sous-dossiers.", "Faites un clic droit sur un résultat, puis « Ouvrir l'emplacement du fichier » : vous voyez dans quel dossier il est rangé.", "Passez en affichage Détails, puis cliquez sur l'en-tête de colonne « Modifié le » : les fichiers sont triés par date.", "Essayez aussi la recherche de Windows, à côté du bouton Démarrer : tapez le nom d'un de vos fichiers, il apparaît."]
+  },
+  "win-confort": {
+    app: "windows", niveau: 2, duree: "15 min", titre: "Régler l'ordinateur pour mieux voir",
+    objectif: "Les réglages d'accessibilité de Windows : utiles pour soi, et pour aider quelqu'un d'autre.",
+    suite: "win-raccourcis",
+    taches: ["Ouvrez les Paramètres avec {Windows+I}.", "Allez dans Accessibilité > Taille du texte. Agrandissez le texte, cliquez sur Appliquer et observez le résultat.", "Dans Accessibilité > Pointeur de la souris et toucher, grossissez le pointeur et changez sa couleur.", "Lancez la Loupe en appuyant sur {Windows} et la touche <kbd>+</kbd> en même temps. Zoomez sur l'écran, puis quittez la Loupe avec {Windows+Échap}.", "Dans Système > Son, réglez le volume. Dans Système > Écran, réglez la luminosité si votre écran le permet.", "Remettez les réglages d'origine pour le stagiaire suivant : texte à 100 %, pointeur normal."]
+  },
+  "win-raccourcis": {
+    app: "windows", niveau: 2, duree: "15 min", titre: "Les raccourcis qui font gagner du temps",
+    objectif: "Quelques raccourcis de Windows que les habitués utilisent tous les jours.",
+    taches: ["Dans le Bloc-notes, copiez trois phrases différentes, l'une après l'autre, avec {Ctrl+C}.", "Appuyez sur {Windows+V} : l'historique du presse-papiers s'affiche (s'il est désactivé, cliquez sur Activer). Collez la première phrase copiée.", "Ouvrez le panneau des émojis avec {Windows+.} et ajoutez un émoji dans votre texte.", "Annulez votre dernière action avec {Ctrl+Z}, puis rétablissez-la avec {Ctrl+Y}.", "Ouvrez le Gestionnaire des tâches avec {Ctrl+Maj+Échap}. Repérez l'application qui utilise le plus de mémoire, puis fermez-le sans rien arrêter.", "Verrouillez votre session avec {Windows+L} avant de quitter votre poste, puis reconnectez-vous."]
+  },
+
+  /* ---------- INTERNET ET MAILS ---------- */
+  "net-navigateur": {
+    app: "internet", niveau: 1, duree: "20 min", titre: "Naviguer avec les onglets",
+    objectif: "La barre d'adresse, les onglets, les favoris et l'historique.",
+    suite: "net-telecharger",
+    taches: ["Dans la barre d'adresse, tapez une adresse de site, par exemple <code>francetravail.fr</code>, et validez : vous arrivez directement sur le site. Tapez ensuite « météo Évry » : cette fois, le navigateur lance une recherche.", "Ouvrez un nouvel onglet avec {Ctrl+T} et allez sur un deuxième site. Passez d'un onglet à l'autre en cliquant dessus.", "Ajoutez une des deux pages à vos favoris : cliquez sur l'étoile ☆ au bout de la barre d'adresse.", "Grossissez la page en appuyant sur {Ctrl} et la touche <kbd>+</kbd>, puis revenez à la taille normale avec {Ctrl+0}.", "Fermez un onglet avec {Ctrl+W}, puis rouvrez-le avec {Ctrl+Maj+T}.", "Ouvrez l'historique avec {Ctrl+H} et retrouvez le premier site visité aujourd'hui."]
+  },
+  "net-telecharger": {
+    app: "internet", niveau: 1, duree: "15 min", titre: "Télécharger un fichier et le retrouver",
+    objectif: "Où vont les fichiers téléchargés ? Comment les ranger au bon endroit ?",
+    fichier: "internet/fichier-a-telecharger.pdf", suite: "net-recherches",
+    taches: ["Cliquez sur le bouton « Télécharger le fichier » ci-dessus.", "Ouvrez la liste des téléchargements du navigateur avec {Ctrl+J}, puis ouvrez le fichier. Notez le mot secret écrit dedans.", "Ouvrez l'Explorateur de fichiers et allez dans le dossier Téléchargements : le fichier y est.", "Déplacez-le dans votre dossier de formation, par exemple Documents > BUREAUTIQUE > 05_Internet.", "Renommez-le <code>Mon_premier_telechargement.pdf</code>."]
   },
   "net-recherches": {
     app: "internet", niveau: 2, duree: "45 min", titre: "Recherches sur Internet",
     objectif: "Trouver des informations réelles sur plusieurs sites et apprendre à vérifier ce qu'on trouve.",
-    consigne: "internet/recherches-internet.pdf", consigneGros: "internet/recherches-internet-gros.pdf",
+    consigne: "internet/recherches-internet.pdf", consigneGros: "internet/recherches-internet-gros.pdf", suite: "net-fiable",
     taches: ["<strong>Pages Jaunes :</strong> trouvez l'adresse de France Travail à Évry et le numéro de la bibliothèque universitaire d'Évry.", "<strong>France Travail :</strong> trouvez comment obtenir de l'aide pour rédiger un bon CV.", "<strong>Allociné :</strong> trouvez comment connaître les films encore à l'affiche.", "<strong>Société Delacroix :</strong> cherchez un train de Paris à Tours, arrivée avant 9 h 30, sans correspondance.", "Faites une capture d'écran de vos recherches de train."]
+  },
+  "net-fiable": {
+    app: "internet", niveau: 2, duree: "30 min", titre: "Vérifier une information",
+    objectif: "Sur Internet, tout n'est pas vrai ni gratuit : apprendre à reconnaître un site sérieux.",
+    taches: ["Cherchez « refaire sa carte d'identité ». Dans les résultats, repérez les liens marqués « Sponsorisé » ou « Annonce » : ce sont des publicités.", "Trouvez la page du site officiel de l'administration : son adresse se termine par <code>.gouv.fr</code>. Notez si la démarche est payante et quels documents il faut.", "Regardez la barre d'adresse : vérifiez le cadenas 🔒 et lisez l'adresse complète du site, sans vous fier seulement au logo.", "Choisissez une actualité du jour et vérifiez-la sur deux sites d'information différents. Notez la date de chaque article.", "Sur l'un de ces sites, trouvez qui l'a écrit ou qui le publie : rubrique « Qui sommes-nous » ou « Mentions légales », souvent tout en bas de la page."]
   },
   "net-corriger-mail": {
     app: "internet", niveau: 1, duree: "30 min", titre: "Corriger des mails",
@@ -420,8 +469,13 @@ const EXERCICES = {
   "net-repondre-mail": {
     app: "internet", niveau: 2, duree: "30 min", titre: "Répondre à un mail",
     objectif: "Préparer une réponse adaptée, sur une boîte d'entraînement Yopmail.",
-    consigne: "internet/repondre-un-mail.pdf", consigneGros: "internet/repondre-un-mail-gros.pdf",
+    consigne: "internet/repondre-un-mail.pdf", consigneGros: "internet/repondre-un-mail-gros.pdf", suite: "net-piece-jointe",
     taches: ["Ouvrez le site yopmail.com.", "Choisissez un mail de la consigne et préparez une réponse adaptée.", "Vérifiez l'orthographe et la présentation.", "Signez avec vos prénom et nom."]
+  },
+  "net-piece-jointe": {
+    app: "internet", niveau: 2, duree: "20 min", titre: "Envoyer un mail avec une pièce jointe",
+    objectif: "Dans votre messagerie (Outlook, Gmail…), envoyer un vrai mail avec un fichier joint, puis répondre et transférer.",
+    taches: ["Créez un nouveau message adressé à vous-même, ou à l'adresse donnée par le formateur.", "Écrivez un objet clair, par exemple « Exercice pièce jointe – Prénom NOM ».", "Joignez un fichier de votre dossier de formation : cliquez sur le trombone 📎, puis choisissez le fichier.", "Rédigez quelques lignes : formule d'appel (« Bonjour, »), message, formule de politesse, signature.", "Envoyez. Ouvrez le mail reçu, téléchargez la pièce jointe et vérifiez qu'elle s'ouvre.", "Répondez à ce mail, puis transférez-le. Observez la différence dans l'objet : « RE : » pour une réponse, « TR : » pour un transfert."]
   },
 
   /* ---------- LES GRANDS DÉFIS ---------- */

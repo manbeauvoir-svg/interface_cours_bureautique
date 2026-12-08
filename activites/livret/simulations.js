@@ -39,16 +39,20 @@ const Simulations = (() => {
     const infos = el("div", { class: "maq-infos", role: "status", html: "Cliquez sur une zone pour découvrir à quoi elle sert." });
     let defi = null;
     const ratees = new Set();
-    const mq = el("div", { class: "maq", style: `grid-template-columns:${o.colonnes};grid-template-rows:${o.lignes}` });
+    const mq = el("div", { class: "maq" + (o.classe ? " " + o.classe : ""), style: `grid-template-columns:${o.colonnes};grid-template-rows:${o.lignes}` });
+    // Le décor (fond d'écran, barre des tâches…) : dessiné sous les zones, il ne se clique pas.
+    (o.decor || []).forEach(d => mq.append(el("div", { class: "maq-decor " + (d.classe || ""), style: `grid-area:${d.aire}`, "aria-hidden": "true", html: d.html || "" })));
+    const nomDe = b => b.querySelector(".zone-nom");
     const titre = el("div", { class: "mission", hidden: true, role: "status" });
     o.zones.forEach((z, i) => {
-      const b = el("button", { class: "zone", type: "button", style: `grid-area:${z.aire}` });
-      b.append(el("span", { html: z.nom }));
+      const b = el("button", { class: "zone" + (z.classe ? " " + z.classe : ""), type: "button", style: `grid-area:${z.aire}`, "aria-label": z.nom });
+      if (z.dessin) b.append(el("span", { class: "zone-dessin", "aria-hidden": "true", html: z.dessin }));
+      b.append(el("span", { class: "zone-nom", html: z.nom }));
       b.addEventListener("click", () => {
         if (defi) {
           if (i === defi[0]) {
             b.classList.add("ok");
-            b.firstChild.textContent = o.zones[i].nom;
+            nomDe(b).textContent = o.zones[i].nom;
             defi.shift();
             if (defi.length) montre(); else {
               defi = null;
@@ -69,20 +73,20 @@ const Simulations = (() => {
           }
           return;
         }
-        [...mq.children].forEach(x => x.classList.remove("choisi"));
+        noms().forEach(x => x.classList.remove("choisi"));
         b.classList.add("choisi");
         infos.innerHTML = ctx.riche(`<strong>${z.nom}</strong> : ${z.texte}`);
       });
       mq.append(b);
     });
-    const noms = () => [...mq.children];
+    const noms = () => [...mq.querySelectorAll(".zone")];
     function montre() { titre.innerHTML = ctx.riche(`🎯 Cliquez sur : <strong>${o.zones[defi[0]].nom}</strong>`); }
     const lancer = el("button", { class: "btn btn-petit", type: "button", onclick: () => {
       defi = melange(o.zones.map((z, i) => i));
       ratees.clear();
       noms().forEach((b, i) => {
-        b.className = "zone";
-        b.firstChild.textContent = "?";
+        b.classList.remove("ok", "ko", "choisi");
+        nomDe(b).textContent = "?";
       });
       titre.hidden = false;
       titre.className = "mission";

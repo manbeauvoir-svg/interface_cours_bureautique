@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internet et mails</title>
-<link rel="stylesheet" href="livret/livret.css?v=202611191531">
+<link rel="stylesheet" href="livret/livret.css?v=202612081713">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202611191531"></script>
-<script src="livret/exercices.js?v=202611191531"></script>
-<script src="livret/export-resultat.js?v=202611191531"></script>
-<script src="livret/livret.js?v=202611191531"></script>
+<script src="livret/simulations.js?v=202612081713"></script>
+<script src="livret/exercices.js?v=202612081713"></script>
+<script src="livret/export-resultat.js?v=202612081713"></script>
+<script src="livret/livret.js?v=202612081713"></script>
 <script>
 Livret.demarrer({
   id: "exercices-internet",
@@ -20,17 +20,60 @@ Livret.demarrer({
   icone: "🌐",
   couleur: "#b45309",
   pale: "#fdf1e0",
-  accroche: "Chercher sur Internet, corriger et rédiger des mails.",
+  accroche: "Naviguer, télécharger, vérifier une information, envoyer des mails et repérer les arnaques.",
   etapes: [
     {
-      titre: "Internet et mails",
-      icone: "🌐",
-      resume: "5 exercices",
+      titre: "Naviguer et chercher",
+      icone: "🧭",
+      resume: "4 exercices",
       ecrans: [
-        { t: "Internet et mails", b: [
+        { t: "Naviguer et chercher", b: [
+          { exo: "net-navigateur" },
+          { exo: "net-telecharger" },
           { exo: "net-recherches" },
+          { exo: "net-fiable" }
+        ] }
+      ]
+    },
+    {
+      titre: "Les mails",
+      icone: "✉️",
+      resume: "3 exercices et un jeu sur les arnaques",
+      ecrans: [
+        { t: "Écrire et envoyer", b: [
           { exo: "net-corriger-mail" },
           { exo: "net-repondre-mail" },
+          { exo: "net-piece-jointe" }
+        ] },
+        { t: "Repérer les arnaques", b: [
+          { p: "Certains mails essaient de vous voler votre argent ou vos mots de passe : c'est l'<strong>hameçonnage</strong> (en anglais, «&nbsp;phishing&nbsp;»). Saurez-vous les reconnaître ?" },
+          { trier: {
+            titre: "Fiable ou arnaque ?",
+            consigne: "❓ Lisez l'expéditeur et le message, puis cliquez sur la bonne case. Une erreur ? La carte tremble : essayez l'autre case.",
+            bacs: ["✅ Fiable", "🚩 Arnaque"],
+            items: [
+              ["<strong>De :</strong> remboursement@assurance-maladie-dossier.info<br>« Vous avez droit à un remboursement de 156 €. Saisissez votre carte bancaire sous 24 h. »", 1, "Une adresse bizarre, de l'argent promis, de l'urgence, la carte bancaire demandée : c'est une arnaque. L'Assurance maladie ne demande jamais votre carte bancaire par mail."],
+              ["<strong>De :</strong> livraison@suivi-colis-express.top<br>« Votre colis est bloqué. Payez 1,99 € de frais pour le recevoir. »", 1, "Une petite somme à payer pour un colis que vous n'attendiez pas : arnaque très courante. Le but est de récupérer votre carte bancaire."],
+              ["<strong>De :</strong> votre formateur, à son adresse habituelle<br>« Bonjour, voici le planning de la semaine prochaine en pièce jointe. »", 0, "Un expéditeur connu, un message attendu, rien à payer ni de mot de passe à donner : ce mail est fiable."],
+              ["<strong>De :</strong> securite@verification-compte-bancaire.com<br>« Votre compte sera bloqué ce soir. Confirmez votre identifiant et votre mot de passe. »", 1, "Aucune banque ne demande votre mot de passe par mail. La menace et l'urgence sont des signes d'arnaque."],
+              ["<strong>De :</strong> le site où vous venez d'acheter<br>« Merci pour votre commande n° 4521, passée aujourd'hui. Livraison prévue jeudi. »", 0, "Une confirmation de la commande que vous venez de passer, sans rien à saisir : c'est normal."],
+              ["<strong>De :</strong> une adresse inconnue, signée par un ami<br>« Je suis bloqué à l'étranger, j'ai perdu mon portefeuille. Envoie-moi 500 € vite ! »", 1, "Une adresse inconnue et une demande d'argent urgente : arnaque. Appelez votre ami à son numéro habituel pour vérifier."],
+              ["<strong>De :</strong> jeu-concours@cadeaux-gagnants.net<br>« Félicitations ! Vous avez gagné un smartphone. Payez seulement les frais d'envoi. »", 1, "Vous n'avez participé à aucun concours : c'est une arnaque pour récupérer votre carte bancaire."],
+              ["<strong>De :</strong> un collègue, à son adresse habituelle<br>« Comme convenu, voici le compte rendu de la réunion d'hier. »", 0, "Un collègue connu, un document attendu : ce mail est fiable."],
+              ["<strong>De :</strong> votre propre adresse mail<br>« J'ai piraté votre ordinateur. Payez 300 € en bitcoins, sinon je diffuse vos photos. »", 1, "C'est un chantage classique : l'adresse de l'expéditeur est falsifiée. Ne payez pas, ne répondez pas, supprimez le mail."],
+              ["<strong>De :</strong> service-client@impots-remboursement-urgent.com<br>« Vous avez trop payé d'impôts. Cliquez ici pour récupérer 230 €. »", 1, "Les vrais sites de l'administration se terminent par .gouv.fr. Le remboursement promis et le lien à cliquer sont des pièges."]
+            ]
+          } },
+          { p: "💡 <strong>Les signes d'une arnaque :</strong> une adresse d'expéditeur bizarre, de l'urgence, de l'argent promis ou demandé, une carte bancaire ou un mot de passe à donner. Dans le doute, ne cliquez pas : allez sur le site officiel en tapant vous-même son adresse." }
+        ] }
+      ]
+    },
+    {
+      titre: "Les défis",
+      icone: "🏆",
+      resume: "2 défis",
+      ecrans: [
+        { t: "Les défis", b: [
           { exo: "defi-internet-1" },
           { exo: "defi-internet-2" }
         ] }

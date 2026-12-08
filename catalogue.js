@@ -203,10 +203,10 @@ const ACTIVITES = [
     fichier: "exercices-word.html",
     groupe: "Dans les logiciels"
   },
-  {titre: "Fichiers et Windows",description: "Ranger, renommer et trier ses fichiers, capture d'écran : à faire sur l'ordinateur.",icone: "📁",rubrique: "exercices",theme: "Fichiers",fichier: "exercices-fichiers-windows.html",groupe: "Dans les logiciels"},
+  {titre: "Fichiers et Windows",description: "Ranger, renommer et trier ses fichiers, puis maîtriser Windows : fenêtres, recherche, réglages, raccourcis.",icone: "📁",rubrique: "exercices",theme: "Fichiers",fichier: "exercices-fichiers-windows.html",groupe: "Dans les logiciels"},
   {titre: "Exercices Excel",description: "Un parcours en 13 étapes, du premier tableau au tableau croisé dynamique et à RECHERCHEV, avec les fichiers et les corrigés.",icone: "📊",rubrique: "exercices",theme: "Excel",fichier: "exercices-excel.html",groupe: "Dans les logiciels"},
   {titre: "Exercices PowerPoint",description: "Se présenter, une affiche, un SmartArt et un tableau, animer une présentation.",icone: "🎞️",rubrique: "exercices",theme: "PowerPoint",fichier: "exercices-powerpoint.html",groupe: "Dans les logiciels"},
-  {titre: "Internet et mails",description: "Chercher sur Internet, corriger et rédiger des mails.",icone: "🌐",rubrique: "exercices",theme: "Internet",fichier: "exercices-internet.html",groupe: "Dans les logiciels"},
+  {titre: "Internet et mails",description: "Naviguer, télécharger, vérifier une information, envoyer des mails et repérer les arnaques.",icone: "🌐",rubrique: "exercices",theme: "Internet",fichier: "exercices-internet.html",groupe: "Dans les logiciels"},
   {titre: "Diagramme : Le Bureau de Windows 11",description: "Barre des tâches, bouton Démarrer, zone de notification…",icone: "🪟",rubrique: "exercices",theme: "Interface",fichier: "diagramme-bureau.html",groupe: "Les diagrammes à compléter"},
   {titre: "Diagramme : L'Explorateur de fichiers",description: "Barre d'adresse, volet de navigation, zone d'affichage…",icone: "📁",rubrique: "exercices",theme: "Interface",fichier: "diagramme-explorateur.html",groupe: "Les diagrammes à compléter"},
   {titre: "Diagramme : La fenêtre de Word",description: "Ruban, règle, zone de saisie, barre d'état…",icone: "📄",rubrique: "exercices",theme: "Interface",fichier: "diagramme-word.html",groupe: "Les diagrammes à compléter"},

@@ -1075,7 +1075,7 @@ const Livret = (() => {
     if (x.consigneGros) fichiers.append(boutonTelecharger(x.consigneGros, "En PDF, gros caractères"));
     if (fichiers.children.length) carte.append(fichiers);
     if (x.pack) carte.append(el("p", { class: "exo-note", html: "Le fichier .zip est une archive : clic droit dessus > <strong>Extraire tout</strong>, puis travaillez dans le dossier obtenu." }));
-    else if (x.fichier) carte.append(el("p", { class: "exo-note", html: `Si ${logiciel.nom} affiche « Mode protégé », cliquez sur <strong>Activer la modification</strong>. Puis <strong>Enregistrer sous</strong> ({F12}) dans votre dossier de formation, sinon votre travail ne sera pas conservé.` }));
+    else if (x.fichier && logiciel.schema) carte.append(el("p", { class: "exo-note", html: `Si ${logiciel.nom} affiche « Mode protégé », cliquez sur <strong>Activer la modification</strong>. Puis <strong>Enregistrer sous</strong> ({F12}) dans votre dossier de formation, sinon votre travail ne sera pas conservé.` }));
 
     const fin = el("div", { role: "status" });
     const liste = el("div", { class: "exo-taches" });

@@ -16,11 +16,11 @@ body {
   min-height: 100vh;
   padding: 16px;
 }
-h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text-align: center; }
-.subtitle { font-size: 12px; color: #666; margin-bottom: 12px; text-align: center; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; justify-content: center; max-width: 1000px; }
-.leg { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #444; }
-.leg-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); }
+h1 { font-size: 26px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text-align: center; }
+.subtitle { font-size: 17px; color: #555; margin-bottom: 16px; text-align: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; justify-content: center; max-width: 1000px; }
+.leg { display: flex; align-items: center; gap: 6px; font-size: 15px; color: #444; }
+.leg-dot { width: 18px; height: 18px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.15); }
 .kboard { display: inline-flex; gap: 10px; background: #cdcdc8; border: 1px solid #aaa; border-radius: 14px; padding: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.18); }
 .section { display: flex; flex-direction: column; gap: 4px; }
 .row { display: flex; gap: 4px; align-items: flex-end; }
@@ -36,7 +36,10 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
   box-shadow: 0 2px 0 rgba(0,0,0,0.2);
 }
 .key:hover { filter: brightness(0.86); transform: translateY(-3px); }
-.key .top { font-size: 9px; opacity: 0.6; line-height: 1; display: block; }
+.key { position: relative; }
+.key .top { font-size: 12px; line-height: 1.05; display: block; }
+.key .bas { font-size: 12px; line-height: 1.05; display: block; }
+.key .altgr { position: absolute; right: 4px; bottom: 2px; font-size: 9px; font-weight: 700; color: #1d4ed8; opacity: .85; }
 .w15  { min-width: 60px; }
 .w18  { min-width: 72px; }
 .w2   { min-width: 82px; }
@@ -44,6 +47,9 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
 .w25  { min-width: 100px; }
 .wsp  { min-width: 228px; }
 .h2   { height: 84px; justify-content: flex-end; padding-bottom: 7px; }
+.pave { display: grid; grid-template-columns: repeat(4, 40px); grid-template-rows: repeat(6, 40px); gap: 4px; }
+.pave .key { min-width: 0; height: auto; }
+.pave-nav { grid-template-columns: repeat(3, 44px); }
 .z-fn    { background: #e8e6f8; color: #3C3489; }
 .z-alpha { background: #ddeeff; color: #0C447C; }
 .z-num   { background: #e6f4d8; color: #27500A; }
@@ -64,7 +70,7 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
 .tt-badge { display: inline-block; font-size: 10px; border-radius: 4px; padding: 2px 8px; margin-top: 6px; font-weight: 700; }
 /* ---------- Le placement des doigts ---------- */
 .modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
-.modes button { padding: 8px 16px; border: 2px solid #17324d; border-radius: 12px; background: #fff; color: #17324d; font: 700 14px 'Segoe UI', sans-serif; cursor: pointer; }
+.modes button { padding: 11px 22px; border: 2px solid #17324d; border-radius: 12px; background: #fff; color: #17324d; font: 700 18px 'Segoe UI', sans-serif; cursor: pointer; }
 .modes button[aria-pressed="true"] { background: #17324d; color: #fff; }
 .panneau-doigts { max-width: 1000px; width: 100%; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: center; }
 .mains { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 34px; align-items: flex-end; }
@@ -78,8 +84,8 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
 .conseils { max-width: 430px; font-size: 13px; color: #333; line-height: 1.5; background: #fff; border-radius: 12px; padding: 10px 14px; border: 1px solid #ddd; }
 .conseils b { color: #17324d; }
 .conseils ul { margin: 4px 0 0 18px; }
-.f-aur { background: #f8c9c9; } .f-ann { background: #fbdcae; } .f-maj { background: #fff0a0; }
-.f-ind { background: #c9ecbb; } .f-pou { background: #cfe0fb; }
+:not(.key).f-aur { background: #f8c9c9; } :not(.key).f-ann { background: #fbdcae; } :not(.key).f-maj { background: #fff0a0; }
+:not(.key).f-ind { background: #c9ecbb; } :not(.key).f-pou { background: #cfe0fb; }
 .doigts .key { background: #f1f1ed; color: #9a9a95; }
 .doigts .key.f-aur { background: #f8c9c9; color: #1a1a1a; } .doigts .key.f-ann { background: #fbdcae; color: #1a1a1a; }
 .doigts .key.f-maj { background: #fff0a0; color: #1a1a1a; } .doigts .key.f-ind { background: #c9ecbb; color: #1a1a1a; }
@@ -158,8 +164,8 @@ body.doigts.en-quiz .key { background: #f1f1ed; color: #1a1a1a; }
   <div id="tt-b"></div>
 </div>
 
-<script src="livret/export-resultat.js?v=202611191531"></script>
-<script src="livret/resultat-activite.js?v=202611191531"></script>
+<script src="livret/export-resultat.js?v=202612081713"></script>
+<script src="livret/resultat-activite.js?v=202612081713"></script>
 <script>
 var D = {
   "Echap":  {n:"Echap (Escape)",            d:"Quitter une fenetre, fermer un menu, annuler une action en cours.",    z:"z-mod"},
@@ -337,37 +343,37 @@ var main = sec([
     k('F5','F5'),k('F6','F6'),k('F7','F7'),k('F8','F8'), sp(4),
     k('F9','F9'),k('F10','F10'),k('F11','F11'),k('F12','F12') ],
   [ k('c2','&sup2;'),
-    k('c1','&amp;<br><span class="top">1</span>'),
-    k('c2b','&eacute;<br><span class="top">2</span>'),
-    k('c3','&quot;<br><span class="top">3</span>'),
-    k('c4','\'<br><span class="top">4</span>'),
-    k('c5','(<br><span class="top">5</span>'),
-    k('c6','-<br><span class="top">6</span>'),
-    k('c7','&egrave;<br><span class="top">7</span>'),
-    k('c8','_<br><span class="top">8</span>'),
-    k('c9','&ccedil;<br><span class="top">9</span>'),
-    k('c0','&agrave;<br><span class="top">0</span>'),
-    k('cpar',')<br><span class="top">&deg;</span>'),
-    k('cegal','=<br><span class="top">+</span>'),
+    k('c1','<span class="top">1</span><span class="bas">&amp;</span>'),
+    k('c2b','<span class="top">2</span><span class="bas">&eacute;</span><span class="altgr">~</span>'),
+    k('c3','<span class="top">3</span><span class="bas">&quot;</span><span class="altgr">#</span>'),
+    k('c4','<span class="top">4</span><span class="bas">\'</span><span class="altgr">{</span>'),
+    k('c5','<span class="top">5</span><span class="bas">(</span><span class="altgr">[</span>'),
+    k('c6','<span class="top">6</span><span class="bas">-</span><span class="altgr">|</span>'),
+    k('c7','<span class="top">7</span><span class="bas">&egrave;</span><span class="altgr">`</span>'),
+    k('c8','<span class="top">8</span><span class="bas">_</span><span class="altgr">\\</span>'),
+    k('c9','<span class="top">9</span><span class="bas">&ccedil;</span><span class="altgr">^</span>'),
+    k('c0','<span class="top">0</span><span class="bas">&agrave;</span><span class="altgr">@</span>'),
+    k('cpar','<span class="top">&deg;</span><span class="bas">)</span><span class="altgr">]</span>'),
+    k('cegal','<span class="top">+</span><span class="bas">=</span><span class="altgr">}</span>'),
     k('Retarr','Ret.arr','w2') ],
   [ k('Tab','Tab &#x21B9;','w15'),
-    k('A','A'),k('Z','Z'),k('E','E'),k('R','R'),k('T','T'),
+    k('A','A'),k('Z','Z'),k('E','E<span class="altgr">&euro;</span>'),k('R','R'),k('T','T'),
     k('Y','Y'),k('U','U'),k('I','I'),k('O','O'),k('P','P'),
-    k('ccirc','^<br><span class="top">&uml;</span>'),
-    k('cdol','$<br><span class="top">&pound;</span>'),
+    k('ccirc','<span class="top">&uml;</span><span class="bas">^</span>'),
+    k('cdol','<span class="top">&pound;</span><span class="bas">$</span><span class="altgr">&curren;</span>'),
     k('Entree','&#x23CE; Entr&eacute;e','w18') ],
   [ k('VMAj','Verr. Maj','w18'),
     k('Q','Q'),k('S','S'),k('D','D'),k('F','F'),k('G','G'),
     k('H','H'),k('J','J'),k('K','K'),k('L','L'),k('M','M'),
-    k('cuu','&ugrave;<br><span class="top">%</span>'),
-    k('cast','*<br><span class="top">&micro;</span>'),
+    k('cuu','<span class="top">%</span><span class="bas">&ugrave;</span>'),
+    k('cast','<span class="top">&micro;</span><span class="bas">*</span>'),
     k('Entree','','w15 z-mod') ],
   [ k('MajG','Maj &#x21E7;','w225'),
     k('W','W'),k('X','X'),k('C','C'),k('V','V'),k('B','B'),k('N','N'),
-    k('cvir',',<br><span class="top">?</span>'),
-    k('cpt',';<br><span class="top">.</span>'),
-    k('cdp',':<br><span class="top">/</span>'),
-    k('cex','!<br><span class="top">&sect;</span>'),
+    k('cvir','<span class="top">?</span><span class="bas">,</span>'),
+    k('cpt','<span class="top">.</span><span class="bas">;</span>'),
+    k('cdp','<span class="top">/</span><span class="bas">:</span>'),
+    k('cex','<span class="top">&sect;</span><span class="bas">!</span>'),
     k('MajD','Maj &#x21E7;','w25') ],
   [ k('CtrlG','Ctrl','w15'),
     k('Win','&#x229E;',''),
@@ -378,36 +384,54 @@ var main = sec([
     k('CtrlD','Ctrl','w15') ]
 ]);
 
-var nav = sec([
-  [ k('Impr','Impr'), k('Defil','D&eacute;fil'), k('Pause','Pause') ],
-  [ sp(0) ],
-  [ k('Inser','Inser'), k('Orig','Orig'), k('PgPrec','Pg.pr&eacute;c') ],
-  [ k('Suppr','Suppr'), k('Fin','Fin'),   k('PgSuiv','Pg.suiv') ],
-  [ sp(0) ],
-  [ sp(44), k('FlH','&#x2191;'), sp(44) ],
-  [ k('FlG','&#x2190;'), k('FlB','&#x2193;'), k('FlD','&#x2192;') ]
-]);
-
-var pad = document.createElement('div'); pad.className = 'section';
+// Les touches de navigation et les flèches : une grille alignée sur les rangées du clavier.
+var nav = document.createElement('div'); nav.className = 'pave pave-nav';
 [
-  [ k('VNum','Verr<br>Num','w15'), k('Pdiv','&divide;'), k('Pmul','&times;'), k('Pmoins','&minus;') ],
-  [ k('P7','7'), k('P8','8'), k('P9','9'), 'PPLUS' ],
-  [ k('P4','4'), k('P5','5'), k('P6','6'), null ],
-  [ k('P1','1'), k('P2','2'), k('P3','3'), 'PENTR' ],
-  [ k('P0','0','w2'), k('Pvir','.') ]
-].forEach(function(row, ri) {
-  var d = document.createElement('div'); d.className = 'row';
-  row.forEach(function(el) {
-    if (el === 'PPLUS') d.appendChild(k('Pplus','+','h2'));
-    else if (el === 'PENTR') d.appendChild(k('PEntr','&#x23CE;','h2'));
-    else if (el) d.appendChild(el);
-  });
-  pad.appendChild(d);
+  ['Impr', 'Impr', '1 / 1'], ['Defil', 'D&eacute;fil', '1 / 2'], ['Pause', 'Pause', '1 / 3'],
+  ['Inser', 'Inser', '2 / 1'], ['Orig', 'Orig', '2 / 2'], ['PgPrec', 'Pg.pr&eacute;c', '2 / 3'],
+  ['Suppr', 'Suppr', '3 / 1'], ['Fin', 'Fin', '3 / 2'], ['PgSuiv', 'Pg.suiv', '3 / 3'],
+  ['FlH', '&#x2191;', '5 / 2'],
+  ['FlG', '&#x2190;', '6 / 1'], ['FlB', '&#x2193;', '6 / 2'], ['FlD', '&#x2192;', '6 / 3']
+].forEach(function (t) {
+  var el = k(t[0], t[1], 'pave-touche');
+  el.style.gridArea = t[2];
+  nav.appendChild(el);
+});
+
+// Le pavé numérique : une grille alignée sur les rangées du clavier.
+// Rangée 1 vide (au niveau des F1-F12), puis Verr Num au niveau des chiffres ;
+// le + et l'Entrée prennent deux rangées, le 0 deux colonnes.
+var pad = document.createElement('div'); pad.className = 'pave';
+[
+  ['VNum', 'Verr<br>Num', '2 / 1'], ['Pdiv', '&divide;', '2 / 2'], ['Pmul', '&times;', '2 / 3'], ['Pmoins', '&minus;', '2 / 4'],
+  ['P7', '7', '3 / 1'], ['P8', '8', '3 / 2'], ['P9', '9', '3 / 3'], ['Pplus', '+', '3 / 4 / 5 / 5'],
+  ['P4', '4', '4 / 1'], ['P5', '5', '4 / 2'], ['P6', '6', '4 / 3'],
+  ['P1', '1', '5 / 1'], ['P2', '2', '5 / 2'], ['P3', '3', '5 / 3'], ['PEntr', '&#x23CE;', '5 / 4 / 7 / 5'],
+  ['P0', '0', '6 / 1 / 7 / 3'], ['Pvir', '.', '6 / 3']
+].forEach(function (t) {
+  var el = k(t[0], t[1], 'pave-touche');
+  el.style.gridArea = t[2];
+  pad.appendChild(el);
 });
 
 kb.appendChild(main);
 kb.appendChild(nav);
 kb.appendChild(pad);
+
+// Le clavier grandit pour occuper toute la largeur de la fenêtre (jusqu'à 1,8 fois sa taille).
+function agrandir() {
+  kb.style.zoom = 1;
+  document.getElementById('panneau-doigts').style.zoom = 1;
+  // En largeur : toute la fenêtre. En hauteur : tout doit tenir sans faire défiler la page.
+  var largeur = (document.documentElement.clientWidth - 40) / kb.offsetWidth;
+  var haut = kb.getBoundingClientRect().top + window.scrollY;
+  var hauteur = (window.innerHeight - haut - 16) / kb.offsetHeight;
+  var echelle = Math.max(0.6, Math.min(1.8, largeur, hauteur));
+  kb.style.zoom = echelle;
+  document.querySelector('.quel').style.zoom = Math.max(1, Math.min(1.3, echelle));
+}
+agrandir();
+window.addEventListener('resize', agrandir);
 
 /* ---------- Le placement des doigts ---------- */
 var DOIGTS = [
@@ -485,6 +509,7 @@ function choisirMode(doigts) {
     : 'Passez la souris sur une touche pour voir son nom et son rôle.';
   if (!doigts && choisi) montrerDoigt(choisi, null);
   document.body.classList.remove('en-quiz');
+  agrandir();   // le panneau des doigts prend de la place : le clavier s'ajuste
 }
 document.getElementById('mode-role').addEventListener('click', function () { choisirMode(false); });
 document.getElementById('mode-doigts').addEventListener('click', function () { choisirMode(true); });

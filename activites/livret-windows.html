@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windows 11</title>
-<link rel="stylesheet" href="livret/livret.css?v=202611191531">
+<link rel="stylesheet" href="livret/livret.css?v=202612081713">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202611191531"></script>
-<script src="livret/exercices.js?v=202611191531"></script>
-<script src="livret/export-resultat.js?v=202611191531"></script>
-<script src="livret/livret.js?v=202611191531"></script>
+<script src="livret/simulations.js?v=202612081713"></script>
+<script src="livret/exercices.js?v=202612081713"></script>
+<script src="livret/export-resultat.js?v=202612081713"></script>
+<script src="livret/livret.js?v=202612081713"></script>
 <script>
 Livret.demarrer({
   id: "windows",
@@ -72,14 +72,25 @@ Livret.demarrer({
           { img: "p007_3", alt: "Le menu du clic droit sur le Bureau, qui donne accès à l'affichage et à la personnalisation.", leg: "Clic droit sur le Bureau" }
         ] },
         { t: "À vous de retrouver chaque zone", b: [
-          { sim: "maquette",
-            colonnes: "1fr 2fr 1fr",
-            lignes: "minmax(150px, 1fr) 46px",
+          { p: "Voici le bureau de Windows 11. Cliquez sur chaque zone pour découvrir son nom et à quoi elle sert, puis relevez le défi." },
+          { sim: "maquette", classe: "w11",
+            colonnes: "1fr 48px 200px 140px 1fr 170px",
+            lignes: "minmax(250px, 1fr) 50px",
+            decor: [
+              { aire: "1 / 1 / 2 / 7", classe: "w11-fond" },
+              { aire: "2 / 1 / 3 / 7", classe: "w11-barre" }
+            ],
             zones: [
-              { nom: "Bureau", aire: "1 / 1 / 2 / 4", texte: "l'espace principal de travail, avec les icônes et le fond d'écran." },
-              { nom: "Barre de recherche", aire: "2 / 1 / 3 / 2", texte: "pour retrouver rapidement un fichier ou un programme." },
-              { nom: "Bouton Démarrer", aire: "2 / 2 / 3 / 3", texte: "au centre de la barre des tâches : il ouvre le menu Démarrer." },
-              { nom: "Zone de notification", aire: "2 / 3 / 3 / 4", texte: "à l'extrême droite : icônes en arrière-plan, alertes, Wi-Fi, volume." }
+              { nom: "Bureau", aire: "1 / 1 / 2 / 7", classe: "w11-bureau", texte: "l'espace principal de travail, avec les icônes (Corbeille, Ce PC, dossiers…) posées sur le fond d'écran.",
+                dessin: '<span class="w11-icone"><b>🗑️</b>Corbeille</span><span class="w11-icone"><b>💻</b>Ce PC</span><span class="w11-icone"><b>📁</b>Mes cours</span>' },
+              { nom: "Bouton Démarrer", aire: "2 / 2 / 3 / 3", texte: "le logo Windows, le premier des boutons centrés dans la barre des tâches : il ouvre le menu Démarrer. Raccourci : la touche {Windows}.",
+                dessin: '<span class="w11-logo"><i></i><i></i><i></i><i></i></span>' },
+              { nom: "Barre de recherche", aire: "2 / 3 / 3 / 4", texte: "juste à droite du bouton Démarrer : tapez quelques lettres pour retrouver un fichier, un programme ou un réglage.",
+                dessin: '<span class="w11-recherche">🔍 Rechercher</span>' },
+              { nom: "Applications épinglées", aire: "2 / 4 / 3 / 5", classe: "w11-apps", texte: "les applications épinglées ou ouvertes, comme l'Explorateur de fichiers ou le navigateur : un clic pour les ouvrir ou passer de l'une à l'autre.",
+                dessin: '📁 🌐 ✉️' },
+              { nom: "Zone de notification", aire: "2 / 6 / 3 / 7", classe: "w11-tray", texte: "à l'extrême droite de la barre des tâches : le Wi-Fi, le son, la batterie, l'heure et la date, et les notifications.",
+                dessin: '<span>⌃</span><span>📶 🔊 🔋</span><span class="w11-heure"><span>14:32</span><span>07/12/2026</span></span>' }
             ] },
           { activite: { fichier: "quiz-windows", etape: "Le bureau de Windows 11", titre: "Vérifier ses connaissances : le quiz", texte: "Dans la rubrique Jeux et quiz.", icone: "❓" } }
         ] }

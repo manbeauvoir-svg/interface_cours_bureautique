@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fichiers et Windows</title>
-<link rel="stylesheet" href="livret/livret.css?v=202611191531">
+<link rel="stylesheet" href="livret/livret.css?v=202612081713">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202611191531"></script>
-<script src="livret/exercices.js?v=202611191531"></script>
-<script src="livret/export-resultat.js?v=202611191531"></script>
-<script src="livret/livret.js?v=202611191531"></script>
+<script src="livret/simulations.js?v=202612081713"></script>
+<script src="livret/exercices.js?v=202612081713"></script>
+<script src="livret/export-resultat.js?v=202612081713"></script>
+<script src="livret/livret.js?v=202612081713"></script>
 <script>
 Livret.demarrer({
   id: "exercices-fichiers-windows",
@@ -20,7 +20,7 @@ Livret.demarrer({
   icone: "📁",
   couleur: "#b45309",
   pale: "#fdf1e0",
-  accroche: "Ranger, renommer et trier ses fichiers, faire une capture d'écran : à faire sur votre ordinateur.",
+  accroche: "Ranger, renommer et trier ses fichiers, maîtriser Windows : à faire sur votre ordinateur.",
   etapes: [
     {
       titre: "Ranger, renommer, trier",
@@ -45,10 +45,20 @@ Livret.demarrer({
     {
       titre: "Windows",
       icone: "🪟",
-      resume: "2 exercices",
+      resume: "6 exercices et 1 défi, du débutant à l'intermédiaire",
       ecrans: [
-        { t: "Windows", b: [
-          { exo: "win-capture" },
+        { t: "Prendre en main", b: [
+          { p: "Trois exercices pour les bases : ouvrir une application, ranger ses fenêtres, faire une capture d'écran." },
+          { exo: "win-demarrer" },
+          { exo: "win-fenetres" },
+          { exo: "win-capture" }
+        ] },
+        { t: "Aller plus loin", b: [
+          { exo: "win-rechercher" },
+          { exo: "win-confort" },
+          { exo: "win-raccourcis" }
+        ] },
+        { t: "Le défi", b: [
           { exo: "defi-windows-1" }
         ] }
       ]
