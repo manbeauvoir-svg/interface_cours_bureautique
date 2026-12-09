@@ -117,6 +117,16 @@ body.doigts.en-quiz .key { background: #f1f1ed; color: #1a1a1a; }
 body.en-car .key { cursor: pointer; }
 .key.appuye { outline: 3px solid #1a7f4b; outline-offset: -1px; filter: brightness(.9); }
 body.doigts .car { display: none; }
+/* Pendant l'exercice : un bandeau bas et compact, pour laisser la place au clavier */
+body.car-actif .car { padding: 8px 14px; margin-top: 10px; }
+body.car-actif .car h2, body.car-actif .legend, body.car-actif .subtitle { display: none; }
+.car-q { display: flex; align-items: center; gap: 18px; text-align: left; min-height: 96px; }
+.car-q .touche { flex-shrink: 0; margin: 0; height: 64px; font-size: 30px; }
+.car-q .col { flex: 1; }
+.car-q p { margin: 0 0 2px; }
+.car-q .retour-q { margin-top: 2px; min-height: 0; font-size: 13px; }
+.car-q .action { margin-top: 6px; padding: 6px 12px; }
+.car-ligne { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -187,8 +197,8 @@ body.doigts .car { display: none; }
   <div id="tt-b"></div>
 </div>
 
-<script src="livret/export-resultat.js?v=202612091146"></script>
-<script src="livret/resultat-activite.js?v=202612091146"></script>
+<script src="livret/export-resultat.js?v=202612091156"></script>
+<script src="livret/resultat-activite.js?v=202612091156"></script>
 <script>
 var D = {
   "Echap":  {n:"Echap (Escape)",            d:"Quitter une fenetre, fermer un menu, annuler une action en cours.",    z:"z-mod"},
@@ -449,11 +459,13 @@ function agrandir() {
   var largeur = (document.documentElement.clientWidth - 40) / kb.offsetWidth;
   var haut = kb.getBoundingClientRect().top + window.scrollY;
   // Pendant l'exercice des caractères spéciaux, la question doit rester visible sous le clavier.
-  var reserve = document.body.classList.contains('car-actif') ? document.getElementById('car').offsetHeight * 1.15 + 16 : 0;
+  var reserve = document.body.classList.contains('car-actif') ? document.getElementById('car').offsetHeight + 20 : 0;
   var hauteur = (window.innerHeight - haut - 16 - reserve) / kb.offsetHeight;
   var echelle = Math.max(0.6, Math.min(1.8, largeur, hauteur));
   kb.style.zoom = echelle;
-  document.querySelectorAll('.quel').forEach(function (q) { q.style.zoom = Math.max(1, Math.min(1.3, echelle)); });
+  document.querySelectorAll('.quel').forEach(function (q) {
+    q.style.zoom = q.id === 'car' && document.body.classList.contains('car-actif') ? 1 : Math.max(1, Math.min(1.3, echelle));
+  });
 }
 agrandir();
 window.addEventListener('resize', agrandir);
@@ -626,10 +638,10 @@ var CARS = [
   { c: 'BONJOUR', mot: "Écrire « BONJOUR » : tout le mot en majuscules", t: ['VMAj'], ex: "Tout un mot en majuscules : on appuie une fois sur <b>Verr. Maj</b>, les majuscules restent <b>verrouillées</b>. On appuie de nouveau dessus pour revenir aux minuscules." }
 ];
 var NOM_TOUCHE = { AltGr: 'Alt Gr', Maj: 'Maj', VMAj: 'Verr. Maj', E: 'E', B: 'B', c0: 'à 0', c1: '&amp; 1', c2b: 'é 2', c3: '" 3', c5: '( 5', c8: '_ 8', cvir: ', ?', cpt: '; .', cuu: 'ù %', cdp: ': /' };
-var cSerie = [], cNum = 0, cBonnes = 0, cDetail = [], cEtape = 0, cErreurs = 0, cFini = true, cRetour = null, cTape = null;
+var cSerie = [], cNum = 0, cBonnes = 0, cDetail = [], cEtape = 0, cErreurs = 0, cFini = true, cRetour = null, cTape = null, cCol = null;
 var cZone = document.getElementById('car-zone');
 function reponse(q) { return q.t.map(function (x) { return NOM_TOUCHE[x] || x; }).join(' + '); }
-function effacerAppuis() { document.querySelectorAll('.key.appuye').forEach(function (x) { x.classList.remove('appuye'); }); }
+function effacerAppuis() { document.querySelectorAll('.key.appuye, .key.montre').forEach(function (x) { x.classList.remove('appuye', 'montre'); }); }
 function carCommencer() {
   // Les deux mots sont toujours posés, ils viennent en fin de série
   var mots = CARS.filter(function (q) { return q.mot; });
@@ -652,7 +664,15 @@ function carQuestion() {
   var aide = document.createElement('p'); aide.textContent = 'Cliquez les touches sur le clavier ci-dessus, dans l\'ordre.';
   cTape = document.createElement('div'); cTape.className = 'car-tape';
   cRetour = document.createElement('div'); cRetour.className = 'retour-q'; cRetour.setAttribute('role', 'status');
-  [p, t, aide, cTape, cRetour].forEach(function (x) { cZone.appendChild(x); });
+  aide.innerHTML = ' ' + aide.textContent;
+  var ligne = document.createElement('div'); ligne.className = 'car-ligne';
+  p.style.fontWeight = '700'; aide.style.color = '#666';
+  ligne.appendChild(p); ligne.appendChild(aide);
+  var bloc = document.createElement('div'); bloc.className = 'car-q';
+  cCol = document.createElement('div'); cCol.className = 'col';
+  [ligne, cTape, cRetour].forEach(function (x) { cCol.appendChild(x); });
+  bloc.appendChild(t); bloc.appendChild(cCol);
+  cZone.appendChild(bloc);
 }
 function carFinQuestion(ok) {
   var q = cSerie[cNum];
@@ -670,7 +690,7 @@ function carFinQuestion(ok) {
   suite.type = 'button'; suite.className = 'action';
   suite.textContent = cNum < cSerie.length - 1 ? 'Question suivante →' : 'Voir mon score';
   suite.addEventListener('click', function () { cNum++; if (cNum < cSerie.length) carQuestion(); else carFin(); });
-  cZone.appendChild(suite);
+  cCol.appendChild(suite);
 }
 function carFin() {
   effacerAppuis();
