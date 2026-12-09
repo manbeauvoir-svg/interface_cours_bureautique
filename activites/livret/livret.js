@@ -625,14 +625,28 @@ const Livret = (() => {
         const titre = () => el("strong", { html: recto });
         const c = el("button", { class: "carte-r" + (icone ? " avec-icone" : ""), type: "button", "aria-expanded": "false" },
           icone, titre(), el("small", {}, "Retourner la carte ↻"));
-        c.addEventListener("click", () => {
-          const vue = c.classList.toggle("vue");
+        const montrer = vue => {
+          c.classList.toggle("vue", vue);
           c.setAttribute("aria-expanded", String(vue));
           c.replaceChildren(...[icone, titre(), ...(vue ? [lieu, el("span", { html: verso })] : [el("small", {}, "Retourner la carte ↻")])].filter(Boolean));
-        });
+        };
+        c.addEventListener("click", () => { if (!c.disabled) montrer(!c.classList.contains("vue")); });
+        c.verrouiller = () => {
+          montrer(false);
+          c.disabled = true;
+          c.classList.add("verrou");
+          c.replaceChildren(...[icone, titre(), el("small", {}, "🔒 Jeu en cours")].filter(Boolean));
+        };
         return c;
       })));
   }
+
+  // Dès que le stagiaire répond dans un jeu, les cartes de l'écran se referment et ne se retournent plus :
+  // elles ne servent pas d'antisèche. Elles redeviennent utilisables quand on revient sur l'écran.
+  document.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest(".jeu button, .jeu input, .jeu label")) return;
+    document.querySelectorAll(".carte-r:not(.verrou)").forEach(c => c.verrouiller && c.verrouiller());
+  }, true);
 
   function onglets(t) {
     const corps = el("div", { class: "onglet-corps", role: "tabpanel" });
@@ -840,17 +854,18 @@ const Livret = (() => {
       ranges.forEach(r => r.length = 0);
       suivant();
     }
-    function suivant() {
-      if (!pile.length) return fini();
+    function suivant(bravo) {
+      if (!pile.length) return fini(bravo);
       const [texte, bon, pourquoi] = pile[0];
-      const retour = el("div", { class: "retour", role: "status" });
+      const retour = el("div", { class: bravo ? "retour ok" : "retour", role: "status", html: bravo || "" });
       const carte = el("div", { class: "pile", html: texte });
       remplir(jeu, tete(), carte,
         el("div", { class: "bacs" }, ...bacs.map((nom, k) => el("button", { class: "bac", type: "button", html: nom, onclick: () => {
           if (k === bon) {
             pile.shift();
             ranges[k].push(texte);
-            suivant();
+            // Une bonne réponse est aussi expliquée, pour comprendre et pas seulement deviner.
+            suivant(`✅ Bien vu : <strong>${texte}</strong> va dans « ${nom} ».` + (pourquoi ? `<br>${riche(pourquoi)}` : ""));
           } else {
             erreurs++;
             (essais[texte] = essais[texte] || []).push(nom);
@@ -858,7 +873,7 @@ const Livret = (() => {
             void carte.offsetWidth;
             carte.classList.add("secoue");
             retour.className = "retour ko";
-            retour.innerHTML = riche(pourquoi || "Ce n'est pas le bon endroit. Essayez encore !");
+            retour.innerHTML = pourquoi ? `❌ Pas « ${nom} ». ${riche(pourquoi)}` : "Ce n'est pas le bon endroit. Essayez encore !";
           }
         } }))),
         retour, vuRange());
@@ -868,12 +883,12 @@ const Livret = (() => {
       el("p", { html: consigne || "❓ Lisez la carte, puis cliquez sur la case où elle doit aller. Une erreur ? La carte tremble : essayez une autre case.", style: "margin:0 0 9px" }));
     const vuRange = () => el("div", { class: "ranges" }, ...bacs.map((nom, k) =>
       ranges[k].length ? el("div", {}, el("strong", { html: nom }), el("ul", {}, ...ranges[k].map(t => el("li", { html: t })))) : el("div", {})));
-    function fini() {
+    function fini(bravo) {
       gagne(cle + ".s");
       const detail = items.map(([texte, bon]) => ({ q: texte, donne: essais[texte] ? essais[texte][0] : bacs[bon], bonne: bacs[bon], ok: !essais[texte] }));
       const score = detail.filter(x => x.ok).length;
       noterResultat(cle, "Jeu de tri", titre || M.etapes[numEtape].titre, score, items.length, debut, detail);
-      remplir(jeu, tete(), blocScore(score, items.length), listeCorrection(detail), el("div", { class: "barre-btn" }, boutonExport(cle)),
+      remplir(jeu, tete(), bravo ? el("div", { class: "retour ok", html: bravo }) : null, blocScore(score, items.length), listeCorrection(detail), el("div", { class: "barre-btn" }, boutonExport(cle)),
         el("p", { class: "question" }, erreurs === 0 ? "🌟 Tout est bien rangé, sans erreur ! ⭐" : `👏 Tout est rangé, avec ${erreurs} essai${erreurs > 1 ? "s" : ""} en plus. ⭐`),
         vuRange(), erreurs >= 2 && v ? aides([v]) : null,
         el("div", { class: "barre-btn" }, el("button", { class: "btn btn-petit", type: "button", onclick: depart }, "Recommencer")));

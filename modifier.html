@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Modifier le site</title>
+<link rel="stylesheet" href="modifier.css?v=202612091146">
+</head>
+<body>
+<header class="tete">
+  <div class="tete-in">
+    <a class="retour" href="formateur.html">← Espace formateur</a>
+    <h1>✏️ Modifier le site</h1>
+    <p>Les modifications enregistrées ici partent directement sur le site en ligne. Elles sont visibles par les stagiaires après quelques minutes. Chaque modification est gardée dans l'historique : on peut toujours revenir en arrière.</p>
+  </div>
+</header>
+
+<main class="page">
+  <!-- Connexion -->
+  <section id="connexion" class="carte" hidden>
+    <h2>🔑 Se connecter</h2>
+    <p>Pour modifier le site, collez votre <strong>clé GitHub</strong>. Sans cette clé, personne ne peut rien changer.</p>
+    <div class="ligne">
+      <input id="cle" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Clé GitHub">
+      <label class="case"><input id="memoriser" type="checkbox" checked> Se souvenir sur cet ordinateur</label>
+      <button id="entrer" class="btn fort" type="button">Se connecter</button>
+    </div>
+    <p id="connexion-msg" class="msg" role="status"></p>
+    <details>
+      <summary>Comment obtenir ma clé ? (à faire une seule fois)</summary>
+      <ol>
+        <li>Sur <strong>github.com</strong>, connectez-vous avec le compte du site.</li>
+        <li>Cliquez sur votre photo en haut à droite, puis <strong>Settings</strong>.</li>
+        <li>Tout en bas du menu de gauche : <strong>Developer settings</strong>, puis <strong>Personal access tokens</strong> &gt; <strong>Fine-grained tokens</strong>.</li>
+        <li>Cliquez sur <strong>Generate new token</strong>. Nom : « Modifier le site ». Durée : la plus longue proposée.</li>
+        <li>Dans <strong>Repository access</strong>, choisissez <strong>Only select repositories</strong>, puis le dépôt <strong id="nom-depot"></strong>.</li>
+        <li>Dans <strong>Permissions</strong> &gt; <strong>Repository permissions</strong>, mettez <strong>Contents</strong> sur <strong>Read and write</strong>.</li>
+        <li>Cliquez sur <strong>Generate token</strong>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ci-dessus.</li>
+      </ol>
+      <p>Pas accès au compte du site, seulement à votre propre compte GitHub (invité sur le dépôt) ? Dans <strong>Personal access tokens</strong>, choisissez plutôt <strong>Tokens (classic)</strong> &gt; <strong>Generate new token (classic)</strong>, cochez seulement la case <strong>repo</strong>, puis générez.</p>
+      <p>Gardez cette clé pour vous : elle permet de modifier le site. Si vous pensez qu'elle a été vue, supprimez-la sur GitHub et créez-en une autre.</p>
+    </details>
+  </section>
+
+  <!-- L'outil -->
+  <section id="outil" hidden>
+    <div class="barre-haut">
+      <nav class="onglets" role="tablist">
+        <button class="onglet" type="button" data-vue="exercices">📝 Exercices</button>
+        <button class="onglet" type="button" data-vue="pages">📄 Pages et quiz</button>
+        <button class="onglet" type="button" data-vue="fichiers">📎 Fichiers</button>
+        <button class="onglet" type="button" data-vue="historique">🕓 Historique</button>
+      </nav>
+      <span id="qui" class="qui"></span>
+      <button id="sortir" class="btn petit" type="button">Se déconnecter</button>
+    </div>
+    <p id="etat" class="msg" role="status"></p>
+    <div id="vue"></div>
+  </section>
+</main>
+<script src="catalogue.js?v=202612091146"></script>
+<script src="modifier.js?v=202612091146"></script>
+</body>
+</html>

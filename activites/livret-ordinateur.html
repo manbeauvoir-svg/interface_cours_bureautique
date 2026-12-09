@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'ordinateur</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612081713">
+<link rel="stylesheet" href="livret/livret.css?v=202612091146">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612081713"></script>
-<script src="livret/exercices.js?v=202612081713"></script>
-<script src="livret/export-resultat.js?v=202612081713"></script>
-<script src="livret/livret.js?v=202612081713"></script>
+<script src="livret/simulations.js?v=202612091146"></script>
+<script src="livret/exercices.js?v=202612091146"></script>
+<script src="livret/export-resultat.js?v=202612091146"></script>
+<script src="livret/livret.js?v=202612091146"></script>
 <script>
 Livret.demarrer({
   id: "ordinateur",
@@ -96,7 +96,20 @@ Livret.demarrer({
             titre: "Le tri des périphériques",
             consigne: "Rangez chaque équipement dans sa famille.",
             bacs: ["📥 Entrée", "📤 Sortie", "💾 Stockage"],
-            items: [["Clavier", 0], ["Souris", 0], ["Webcam", 0], ["Micro", 0], ["Scanner", 0], ["Écran", 1], ["Imprimante", 1], ["Haut-parleurs", 1], ["Casque", 1], ["Clé USB", 2], ["Disque dur externe", 2], ["Carte SD", 2]]
+            items: [
+              ["Clavier", 0, "Avec le clavier, vous tapez des lettres et des chiffres : ils <strong>entrent</strong> dans l'ordinateur."],
+              ["Souris", 0, "La souris envoie vos mouvements et vos clics à l'ordinateur : c'est vous qui lui donnez des ordres, ça <strong>entre</strong>."],
+              ["Webcam", 0, "La webcam filme votre image et l'envoie à l'ordinateur : l'image <strong>entre</strong> dans la machine."],
+              ["Micro", 0, "Le micro capte votre voix et l'envoie à l'ordinateur : le son <strong>entre</strong>."],
+              ["Scanner", 0, "Le scanner copie une feuille de papier et l'envoie dans l'ordinateur : le document <strong>entre</strong>."],
+              ["Écran", 1, "L'écran affiche ce que l'ordinateur vous montre : l'image <strong>sort</strong> de l'ordinateur vers vos yeux."],
+              ["Imprimante", 1, "L'imprimante met sur papier un document de l'ordinateur : le document <strong>sort</strong> de la machine."],
+              ["Haut-parleurs", 1, "Les haut-parleurs font <strong>sortir</strong> le son de l'ordinateur pour que vous l'entendiez."],
+              ["Casque", 1, "Le casque fait <strong>sortir</strong> le son de l'ordinateur, directement dans vos oreilles."],
+              ["Clé USB", 2, "La clé USB <strong>enregistre et garde</strong> vos fichiers. Vous pouvez l'emporter partout."],
+              ["Disque dur externe", 2, "Le disque dur externe <strong>enregistre et garde</strong> beaucoup d'informations, même quand l'ordinateur est éteint."],
+              ["Carte SD", 2, "La carte SD <strong>enregistre et garde</strong> les photos et les fichiers, par exemple dans un appareil photo ou un téléphone."]
+            ]
           } }
         ] },
         { t: "Le clavier et la souris en détail", b: [

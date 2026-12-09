@@ -109,6 +109,14 @@ body.doigts.en-quiz .key { background: #f1f1ed; color: #1a1a1a; }
 .quel .action { background: #ffc83d; border-color: #c98a00; margin-top: 10px; }
 .retour-q { min-height: 1.5em; margin-top: 8px; font-weight: 700; }
 .retour-q.ok { color: #1a7f4b; } .retour-q.ko { color: #b42318; }
+/* ---------- Les caractères spéciaux ---------- */
+.car-regle { text-align: left; max-width: 640px; margin: 0 auto 10px; padding-left: 22px; color: #333; line-height: 1.6; }
+.bleu { color: #1d4ed8; }
+.car .touche { font-size: 34px; min-width: 90px; }
+.car-tape { min-height: 1.6em; font-weight: 700; color: #17324d; }
+body.en-car .key { cursor: pointer; }
+.key.appuye { outline: 3px solid #1a7f4b; outline-offset: -1px; filter: brightness(.9); }
+body.doigts .car { display: none; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -150,6 +158,21 @@ body.doigts.en-quiz .key { background: #f1f1ed; color: #1a1a1a; }
 
 <div class="kboard" id="kb"></div>
 
+<section class="quel car" id="car">
+  <h2>✍️ Les caractères spéciaux</h2>
+  <div id="car-zone">
+    <p>Une touche peut porter <b>deux ou trois caractères</b>. Pour choisir le bon :</p>
+    <ul class="car-regle">
+      <li>le caractère <b>du bas</b> : on appuie directement sur la touche ;</li>
+      <li>le caractère <b>du haut</b> : on maintient <b>Maj ⇧</b> (majuscule temporaire), puis on appuie sur la touche ;</li>
+      <li>le caractère <b class="bleu">en bleu</b>, en bas à droite : on maintient <b>Alt Gr</b>, puis on appuie sur la touche ;</li>
+      <li>un mot <b>tout en majuscules</b> : on appuie une fois sur <b>Verr. Maj</b> pour verrouiller les majuscules.</li>
+    </ul>
+    <p>Un caractère s'affiche : <b>cliquez sur le clavier ci-dessus</b> les touches à utiliser, dans l'ordre. 10 questions.</p>
+    <button type="button" class="action" id="car-go">Commencer</button>
+  </div>
+</section>
+
 <section class="quel" id="quel" hidden>
   <h2>🎯 Quel doigt ?</h2>
   <div id="quel-zone">
@@ -164,8 +187,8 @@ body.doigts.en-quiz .key { background: #f1f1ed; color: #1a1a1a; }
   <div id="tt-b"></div>
 </div>
 
-<script src="livret/export-resultat.js?v=202612081713"></script>
-<script src="livret/resultat-activite.js?v=202612081713"></script>
+<script src="livret/export-resultat.js?v=202612091146"></script>
+<script src="livret/resultat-activite.js?v=202612091146"></script>
 <script>
 var D = {
   "Echap":  {n:"Echap (Escape)",            d:"Quitter une fenetre, fermer un menu, annuler une action en cours.",    z:"z-mod"},
@@ -425,10 +448,12 @@ function agrandir() {
   // En largeur : toute la fenêtre. En hauteur : tout doit tenir sans faire défiler la page.
   var largeur = (document.documentElement.clientWidth - 40) / kb.offsetWidth;
   var haut = kb.getBoundingClientRect().top + window.scrollY;
-  var hauteur = (window.innerHeight - haut - 16) / kb.offsetHeight;
+  // Pendant l'exercice des caractères spéciaux, la question doit rester visible sous le clavier.
+  var reserve = document.body.classList.contains('car-actif') ? document.getElementById('car').offsetHeight * 1.15 + 16 : 0;
+  var hauteur = (window.innerHeight - haut - 16 - reserve) / kb.offsetHeight;
   var echelle = Math.max(0.6, Math.min(1.8, largeur, hauteur));
   kb.style.zoom = echelle;
-  document.querySelector('.quel').style.zoom = Math.max(1, Math.min(1.3, echelle));
+  document.querySelectorAll('.quel').forEach(function (q) { q.style.zoom = Math.max(1, Math.min(1.3, echelle)); });
 }
 agrandir();
 window.addEventListener('resize', agrandir);
@@ -579,6 +604,112 @@ function fin() {
   ResultatActivite.terminer({ zone: res, titre: 'Quel doigt ?', type: 'Exercice', score: bonnes, total: 10, detail: detail });
 }
 document.getElementById('quel-go').addEventListener('click', commencer);
+
+/* ---------- Exercice « Les caractères spéciaux » ----------
+   Le stagiaire clique les touches du clavier dans l'ordre : la touche spéciale d'abord, puis la touche du caractère.
+   'Maj' accepte les deux touches Maj. */
+var CARS = [
+  { c: '€', t: ['AltGr', 'E'], ex: "Le € est dessiné en bleu sur la touche E : on maintient <b>Alt Gr</b> et on appuie sur <b>E</b>." },
+  { c: '@', t: ['AltGr', 'c0'], ex: "Le @ (arobase) est en bleu sur la touche à 0 : <b>Alt Gr</b> + <b>à</b>. On l'utilise dans les adresses mail." },
+  { c: '#', t: ['AltGr', 'c3'], ex: "Le # (dièse) est en bleu sur la touche \" 3 : <b>Alt Gr</b> + <b>3</b>." },
+  { c: '[', t: ['AltGr', 'c5'], ex: "Le [ (crochet) est en bleu sur la touche ( 5 : <b>Alt Gr</b> + <b>5</b>." },
+  { c: '\\', t: ['AltGr', 'c8'], ex: "Le \\ (antislash) est en bleu sur la touche _ 8 : <b>Alt Gr</b> + <b>8</b>." },
+  { c: '1', t: ['Maj', 'c1'], ex: "Le 1 est en haut de la touche &amp; : on maintient <b>Maj</b> (majuscule temporaire) et on appuie sur <b>&amp;</b>." },
+  { c: '5', t: ['Maj', 'c5'], ex: "Le 5 est en haut de la touche ( : <b>Maj</b> + <b>(</b>. Ou plus simple : le pavé numérique." },
+  { c: '?', t: ['Maj', 'cvir'], ex: "Le ? est en haut de la touche virgule : <b>Maj</b> + <b>,</b>." },
+  { c: '.', t: ['Maj', 'cpt'], ex: "Le point est en haut de la touche ; : <b>Maj</b> + <b>;</b>." },
+  { c: '%', t: ['Maj', 'cuu'], ex: "Le % est en haut de la touche ù : <b>Maj</b> + <b>ù</b>." },
+  { c: '/', t: ['Maj', 'cdp'], ex: "La barre / est en haut de la touche deux-points : <b>Maj</b> + <b>:</b>." },
+  { c: '&amp;', t: ['c1'], ex: "Le &amp; est en bas de la touche : on appuie <b>directement</b> dessus, sans autre touche." },
+  { c: 'é', t: ['c2b'], ex: "Le é est en bas de la touche 2 : on appuie <b>directement</b> dessus." },
+  { c: 'Bonjour', mot: "Écrire « Bonjour » : seulement la première lettre en majuscule", t: ['Maj', 'B'], ex: "Une seule majuscule : on maintient <b>Maj</b> le temps de taper le <b>B</b>, puis on lâche. C'est une majuscule <b>temporaire</b>." },
+  { c: 'BONJOUR', mot: "Écrire « BONJOUR » : tout le mot en majuscules", t: ['VMAj'], ex: "Tout un mot en majuscules : on appuie une fois sur <b>Verr. Maj</b>, les majuscules restent <b>verrouillées</b>. On appuie de nouveau dessus pour revenir aux minuscules." }
+];
+var NOM_TOUCHE = { AltGr: 'Alt Gr', Maj: 'Maj', VMAj: 'Verr. Maj', E: 'E', B: 'B', c0: 'à 0', c1: '&amp; 1', c2b: 'é 2', c3: '" 3', c5: '( 5', c8: '_ 8', cvir: ', ?', cpt: '; .', cuu: 'ù %', cdp: ': /' };
+var cSerie = [], cNum = 0, cBonnes = 0, cDetail = [], cEtape = 0, cErreurs = 0, cFini = true, cRetour = null, cTape = null;
+var cZone = document.getElementById('car-zone');
+function reponse(q) { return q.t.map(function (x) { return NOM_TOUCHE[x] || x; }).join(' + '); }
+function effacerAppuis() { document.querySelectorAll('.key.appuye').forEach(function (x) { x.classList.remove('appuye'); }); }
+function carCommencer() {
+  // Les deux mots sont toujours posés, ils viennent en fin de série
+  var mots = CARS.filter(function (q) { return q.mot; });
+  cSerie = melange(CARS.filter(function (q) { return !q.mot; })).slice(0, 8).concat(mots);
+  cNum = 0; cBonnes = 0; cDetail = [];
+  carQuestion();
+  document.body.classList.add('car-actif');
+  agrandir();
+  window.scrollTo(0, 0);
+}
+function carQuestion() {
+  var q = cSerie[cNum];
+  cEtape = 0; cErreurs = 0; cFini = false;
+  effacerAppuis();
+  document.body.classList.add('en-car');
+  cZone.innerHTML = '';
+  var p = document.createElement('p');
+  p.innerHTML = 'Question ' + (cNum + 1) + ' / ' + cSerie.length + ' : ' + (q.mot || 'sur quelles touches appuyer pour obtenir ce caractère ?');
+  var t = document.createElement('div'); t.className = 'touche'; t.innerHTML = q.c;
+  var aide = document.createElement('p'); aide.textContent = 'Cliquez les touches sur le clavier ci-dessus, dans l\'ordre.';
+  cTape = document.createElement('div'); cTape.className = 'car-tape';
+  cRetour = document.createElement('div'); cRetour.className = 'retour-q'; cRetour.setAttribute('role', 'status');
+  [p, t, aide, cTape, cRetour].forEach(function (x) { cZone.appendChild(x); });
+}
+function carFinQuestion(ok) {
+  var q = cSerie[cNum];
+  cFini = true;
+  document.body.classList.remove('en-car');
+  if (ok) cBonnes++;
+  cDetail.push({ q: 'Caractère ' + q.c.replace('&amp;', '&'), ok: ok, donne: ok ? reponse(q).replace(/&amp;/g, '&') : 'Mauvaise touche', bonne: reponse(q).replace(/&amp;/g, '&') });
+  cRetour.className = 'retour-q ' + (ok ? 'ok' : 'ko');
+  cRetour.innerHTML = (ok ? '✓ Bravo ! ' : '✗ La bonne réponse : <b>' + reponse(q) + '</b><br>') + q.ex;
+  q.t.forEach(function (id) {
+    var cible = document.querySelector('.key[data-k="' + (id === 'Maj' ? 'MajG' : id) + '"]');
+    if (cible) { cible.classList.remove('montre'); void cible.offsetWidth; cible.classList.add('montre'); }
+  });
+  var suite = document.createElement('button');
+  suite.type = 'button'; suite.className = 'action';
+  suite.textContent = cNum < cSerie.length - 1 ? 'Question suivante →' : 'Voir mon score';
+  suite.addEventListener('click', function () { cNum++; if (cNum < cSerie.length) carQuestion(); else carFin(); });
+  cZone.appendChild(suite);
+}
+function carFin() {
+  effacerAppuis();
+  document.body.classList.remove('car-actif');
+  agrandir();
+  cZone.innerHTML = '';
+  var res = document.createElement('div');
+  var encore = document.createElement('button');
+  encore.type = 'button'; encore.className = 'action'; encore.textContent = 'Recommencer';
+  encore.addEventListener('click', carCommencer);
+  cZone.appendChild(res); cZone.appendChild(encore);
+  ResultatActivite.terminer({ zone: res, titre: 'Les caractères spéciaux', type: 'Exercice', cle: 'caracteres', score: cBonnes, total: cSerie.length, detail: cDetail });
+}
+document.querySelectorAll('.key').forEach(function (el) {
+  el.addEventListener('click', function () {
+    if (cFini || !document.body.classList.contains('en-car')) return;
+    var q = cSerie[cNum], attendu = q.t[cEtape], id = el.dataset.k;
+    var bon = attendu === 'Maj' ? (id === 'MajG' || id === 'MajD') : id === attendu;
+    if (bon) {
+      el.classList.add('appuye');
+      cTape.innerHTML = 'Vous appuyez : ' + q.t.slice(0, cEtape + 1).map(function (x) { return NOM_TOUCHE[x] || x; }).join(' + ');
+      cEtape++;
+      if (cEtape === q.t.length) carFinQuestion(cErreurs === 0);
+      return;
+    }
+    cErreurs++;
+    if (cErreurs >= 2) { carFinQuestion(false); return; }
+    // Première erreur : un indice, sans donner la réponse
+    cRetour.className = 'retour-q ko';
+    cRetour.innerHTML = cEtape === 0 && q.mot
+      ? '✗ Pas encore. Une majuscule pour <b>une seule lettre</b>, ou pour <b>tout le mot</b> ? Ce n\'est pas la même touche.'
+      : cEtape === 0 && q.t.length > 1
+      ? '✗ Pas encore. Regardez où le caractère est dessiné : <b>en haut</b> de la touche → Maj ; <b>en bleu</b> → Alt Gr. Il faut d\'abord la touche spéciale.'
+      : cEtape === 0
+      ? '✗ Pas encore. Ce caractère est <b>en bas</b> de sa touche : pas besoin de touche spéciale, cherchez-le sur le clavier.'
+      : '✗ Bonne touche spéciale ! Maintenant, cliquez la touche où est dessiné le caractère.';
+  });
+});
+document.getElementById('car-go').addEventListener('click', carCommencer);
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suivi formateur</title>
-<link rel="stylesheet" href="bilan.css?v=202612081713">
+<link rel="stylesheet" href="bilan.css?v=202612091146">
 </head>
 <body>
 <header class="tete">
@@ -17,6 +17,7 @@
       <label class="btn" for="fichiers">Ou choisir des fichiers</label>
       <input id="fichiers" type="file" accept=".xlsx,.json" multiple hidden>
       <button id="excel" class="btn" type="button" hidden>📊 Tout télécharger en Excel</button>
+      <a class="btn" href="modifier.html" style="text-decoration:none">✏️ Modifier le site</a>
     </div>
   </div>
 </header>
@@ -30,10 +31,10 @@
     <button id="vider" class="btn" type="button">Effacer les progressions de tous les stagiaires de ce poste</button>
   </section>
 </main>
-<script src="catalogue.js?v=202612081713"></script>
-<script src="xlsx.js?v=202612081713"></script>
-<script src="bilan-commun.js?v=202612081713"></script>
-<script src="bilan-vue.js?v=202612081713"></script>
+<script src="catalogue.js?v=202612091146"></script>
+<script src="xlsx.js?v=202612091146"></script>
+<script src="bilan-commun.js?v=202612091146"></script>
+<script src="bilan-vue.js?v=202612091146"></script>
 <script>
   const $ = id => document.getElementById(id);
   const creer = BilanVue.creer;
