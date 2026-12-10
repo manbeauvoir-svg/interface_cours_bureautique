@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le mémo</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612091156">
+<link rel="stylesheet" href="livret/livret.css?v=202612101441">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612091156"></script>
-<script src="livret/exercices.js?v=202612091156"></script>
-<script src="livret/export-resultat.js?v=202612091156"></script>
-<script src="livret/livret.js?v=202612091156"></script>
+<script src="livret/simulations.js?v=202612101441"></script>
+<script src="livret/exercices.js?v=202612101441"></script>
+<script src="livret/export-resultat.js?v=202612101441"></script>
+<script src="livret/livret.js?v=202612101441"></script>
 <script>
 const RACCOURCIS = [
   ["{Ctrl+C}", "Copier", "Windows"], ["{Ctrl+X}", "Couper", "Windows"], ["{Ctrl+V}", "Coller", "Windows"], ["{Ctrl+Z}", "Annuler", "Windows"], ["{Ctrl+Y}", "Rétablir", "Windows"],
@@ -22,7 +22,26 @@ const RACCOURCIS = [
   ["{Ctrl+Début}", "Aller à la cellule A1", "Excel"], ["{Ctrl+Fin}", "Aller à la dernière cellule utilisée", "Excel"], ["{Ctrl+Flèche}", "Se déplacer jusqu'au bord des données", "Excel"], ["{F4}", "Figer une référence de cellule ($)", "Excel"],
   ["{Alt+=}", "Somme automatique", "Excel"], ["{Ctrl+Maj+L}", "Activer ou désactiver les filtres", "Excel"], ["{F5}", "Atteindre une cellule", "Excel"], ["{Ctrl+1}", "Ouvrir Format de cellule", "Excel"],
   ["{F5}", "Lancer le diaporama depuis le début", "PowerPoint"], ["{Maj+F5}", "Lancer depuis la diapositive actuelle", "PowerPoint"], ["{Échap}", "Quitter le diaporama", "PowerPoint"], ["{Ctrl+M}", "Nouvelle diapositive", "PowerPoint"], ["{Ctrl+D}", "Dupliquer une diapositive", "PowerPoint"], ["{B}", "Écran noir pendant le diaporama", "PowerPoint"],
-  ["{Ctrl+Alt+C}", "Copier la mise en forme", "Google"], ["{Ctrl+Alt+V}", "Coller la mise en forme", "Google"], ["{Ctrl+Alt+M}", "Insérer un commentaire", "Google"], ["{Ctrl+K}", "Insérer un lien hypertexte", "Google"], ["{Ctrl+Maj+F}", "Mode compact : masquer les menus", "Google"]
+  ["{Ctrl+Alt+C}", "Copier la mise en forme", "Google"], ["{Ctrl+Alt+V}", "Coller la mise en forme", "Google"], ["{Ctrl+Alt+M}", "Insérer un commentaire", "Google"], ["{Ctrl+K}", "Insérer un lien hypertexte", "Google"], ["{Ctrl+Maj+F}", "Mode compact : masquer les menus", "Google"],
+  ["{Verr. Maj} puis {é}", "É majuscule (verrouillez, tapez é, puis déverrouillez)", "Majuscules accentuées"],
+  ["{Verr. Maj} puis {è}", "È majuscule", "Majuscules accentuées"],
+  ["{Verr. Maj} puis {ç}", "Ç majuscule", "Majuscules accentuées"],
+  ["{Verr. Maj} puis {à}", "À majuscule", "Majuscules accentuées"],
+  ["{^} puis {Maj+E}", "Ê majuscule (de même pour Â, Î, Ô, Û)", "Majuscules accentuées"],
+  ["{Maj+^} puis {Maj+E}", "Ë majuscule avec tréma (de même pour Ï, Ü)", "Majuscules accentuées"],
+  ["{Alt+144} ou {Alt+0201}", "É (Alt maintenu, le nombre tapé sur le pavé numérique)", "Majuscules accentuées"],
+  ["{Alt+212} ou {Alt+0200}", "È", "Majuscules accentuées"],
+  ["{Alt+128} ou {Alt+0199}", "Ç", "Majuscules accentuées"],
+  ["{Alt+183} ou {Alt+0192}", "À (attention : Alt + 192 sans le 0 donne └)", "Majuscules accentuées"],
+  ["{Alt+210} ou {Alt+0202}", "Ê", "Majuscules accentuées"],
+  ["{Alt+211} ou {Alt+0203}", "Ë", "Majuscules accentuées"],
+  ["{Alt+182} ou {Alt+0194}", "Â", "Majuscules accentuées"],
+  ["{Alt+215} ou {Alt+0206}", "Î", "Majuscules accentuées"],
+  ["{Alt+226} ou {Alt+0212}", "Ô", "Majuscules accentuées"],
+  ["{Alt+234} ou {Alt+0219}", "Û", "Majuscules accentuées"],
+  ["{Alt+235} ou {Alt+0217}", "Ù", "Majuscules accentuées"],
+  ["{Alt+0156} et {Alt+0140}", "œ et Œ (comme dans cœur, Œuvre)", "Majuscules accentuées"],
+  ["{Maj+F3}", "Word : changer la casse du texte sélectionné (minuscules, Majuscule au début, MAJUSCULES), accents compris", "Majuscules accentuées"]
 ];
 const LEXIQUE = [
   ["Arborescence", "Structure hiérarchique des dossiers et sous-dossiers sur un support de stockage, représentant l'organisation de vos fichiers."],
@@ -77,7 +96,7 @@ Livret.demarrer({
       resume: "À chercher et à mémoriser.",
       ecrans: [
         { t: "Tous les raccourcis", b: [
-          { sim: "memo", libre: true, placeholder: "Chercher : copier, F5, diaporama…", groupes: ["Windows", "Word", "Excel", "PowerPoint", "Google"], lignes: RACCOURCIS }
+          { sim: "memo", libre: true, placeholder: "Chercher : copier, F5, diaporama…", groupes: ["Windows", "Word", "Excel", "PowerPoint", "Google", "Majuscules accentuées"], lignes: RACCOURCIS }
         ] },
         { t: "Le jeu des paires", b: [
           { associer: [["{Ctrl+C}", "Copier"], ["{Ctrl+X}", "Couper"], ["{Ctrl+V}", "Coller"], ["{Ctrl+Z}", "Annuler"], ["{Ctrl+S}", "Enregistrer"], ["{F2}", "Renommer"]], titre: "Les indispensables" },

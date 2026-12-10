@@ -176,7 +176,8 @@ body.car-actif .car h2, body.car-actif .legend, body.car-actif .subtitle { displ
       <li>le caractère <b>du bas</b> : on appuie directement sur la touche ;</li>
       <li>le caractère <b>du haut</b> : on maintient <b>Maj ⇧</b> (majuscule temporaire), puis on appuie sur la touche ;</li>
       <li>le caractère <b class="bleu">en bleu</b>, en bas à droite : on maintient <b>Alt Gr</b>, puis on appuie sur la touche ;</li>
-      <li>un mot <b>tout en majuscules</b> : on appuie une fois sur <b>Verr. Maj</b> pour verrouiller les majuscules.</li>
+      <li>un mot <b>tout en majuscules</b> : on appuie une fois sur <b>Verr. Maj</b> pour verrouiller les majuscules ;</li>
+      <li>une <b>majuscule accentuée</b> : <b>Verr. Maj</b> puis é, è, ç ou à donne É, È, Ç, À ; <b>^</b> puis <b>Maj + E</b> donne Ê.</li>
     </ul>
     <p>Un caractère s'affiche : <b>cliquez sur le clavier ci-dessus</b> les touches à utiliser, dans l'ordre. 10 questions.</p>
     <button type="button" class="action" id="car-go">Commencer</button>
@@ -197,8 +198,8 @@ body.car-actif .car h2, body.car-actif .legend, body.car-actif .subtitle { displ
   <div id="tt-b"></div>
 </div>
 
-<script src="livret/export-resultat.js?v=202612091156"></script>
-<script src="livret/resultat-activite.js?v=202612091156"></script>
+<script src="livret/export-resultat.js?v=202612101441"></script>
+<script src="livret/resultat-activite.js?v=202612101441"></script>
 <script>
 var D = {
   "Echap":  {n:"Echap (Escape)",            d:"Quitter une fenetre, fermer un menu, annuler une action en cours.",    z:"z-mod"},
@@ -634,10 +635,15 @@ var CARS = [
   { c: '/', t: ['Maj', 'cdp'], ex: "La barre / est en haut de la touche deux-points : <b>Maj</b> + <b>:</b>." },
   { c: '&amp;', t: ['c1'], ex: "Le &amp; est en bas de la touche : on appuie <b>directement</b> dessus, sans autre touche." },
   { c: 'é', t: ['c2b'], ex: "Le é est en bas de la touche 2 : on appuie <b>directement</b> dessus." },
+  { c: 'É', acc: 1, t: ['VMAj', 'c2b'], indice: "✗ Pas encore. Pour mettre un accent en majuscule, on verrouille d'abord les majuscules.", ex: "On appuie sur <b>Verr. Maj</b>, puis sur <b>é</b> : on obtient É. On n'oublie pas de déverrouiller ensuite. Autre solution : <b>Alt + 144</b> ou <b>Alt + 0201</b> sur le pavé numérique." },
+  { c: 'È', acc: 1, t: ['VMAj', 'c7'], indice: "✗ Pas encore. Pour mettre un accent en majuscule, on verrouille d'abord les majuscules.", ex: "On appuie sur <b>Verr. Maj</b>, puis sur <b>è</b> : on obtient È. Autre solution : <b>Alt + 212</b> ou <b>Alt + 0200</b> sur le pavé numérique." },
+  { c: 'Ç', acc: 1, t: ['VMAj', 'c9'], indice: "✗ Pas encore. Pour mettre une cédille en majuscule, on verrouille d'abord les majuscules.", ex: "On appuie sur <b>Verr. Maj</b>, puis sur <b>ç</b> : on obtient Ç. Autre solution : <b>Alt + 128</b> ou <b>Alt + 0199</b> sur le pavé numérique." },
+  { c: 'À', acc: 1, t: ['VMAj', 'c0'], indice: "✗ Pas encore. Pour mettre un accent en majuscule, on verrouille d'abord les majuscules.", ex: "On appuie sur <b>Verr. Maj</b>, puis sur <b>à</b> : on obtient À. Autre solution : <b>Alt + 183</b> ou <b>Alt + 0192</b> sur le pavé numérique." },
+  { c: 'Ê', acc: 1, t: ['ccirc', 'Maj', 'E'], indice: "✗ Pas encore. On commence par l'accent : la touche <b>^</b>. Rien ne s'affiche tout de suite, c'est normal.", ex: "On appuie sur <b>^</b> (rien ne s'affiche), puis on fait <b>Maj + E</b> : on obtient Ê. Pareil pour Â, Î, Ô, Û." },
   { c: 'Bonjour', mot: "Écrire « Bonjour » : seulement la première lettre en majuscule", t: ['Maj', 'B'], ex: "Une seule majuscule : on maintient <b>Maj</b> le temps de taper le <b>B</b>, puis on lâche. C'est une majuscule <b>temporaire</b>." },
   { c: 'BONJOUR', mot: "Écrire « BONJOUR » : tout le mot en majuscules", t: ['VMAj'], ex: "Tout un mot en majuscules : on appuie une fois sur <b>Verr. Maj</b>, les majuscules restent <b>verrouillées</b>. On appuie de nouveau dessus pour revenir aux minuscules." }
 ];
-var NOM_TOUCHE = { AltGr: 'Alt Gr', Maj: 'Maj', VMAj: 'Verr. Maj', E: 'E', B: 'B', c0: 'à 0', c1: '&amp; 1', c2b: 'é 2', c3: '" 3', c5: '( 5', c8: '_ 8', cvir: ', ?', cpt: '; .', cuu: 'ù %', cdp: ': /' };
+var NOM_TOUCHE = { ccirc: '^', c7: 'è 7', c9: 'ç 9', AltGr: 'Alt Gr', Maj: 'Maj', VMAj: 'Verr. Maj', E: 'E', B: 'B', c0: 'à 0', c1: '&amp; 1', c2b: 'é 2', c3: '" 3', c5: '( 5', c8: '_ 8', cvir: ', ?', cpt: '; .', cuu: 'ù %', cdp: ': /' };
 var cSerie = [], cNum = 0, cBonnes = 0, cDetail = [], cEtape = 0, cErreurs = 0, cFini = true, cRetour = null, cTape = null, cCol = null;
 var cZone = document.getElementById('car-zone');
 function reponse(q) { return q.t.map(function (x) { return NOM_TOUCHE[x] || x; }).join(' + '); }
@@ -645,7 +651,9 @@ function effacerAppuis() { document.querySelectorAll('.key.appuye, .key.montre')
 function carCommencer() {
   // Les deux mots sont toujours posés, ils viennent en fin de série
   var mots = CARS.filter(function (q) { return q.mot; });
-  cSerie = melange(CARS.filter(function (q) { return !q.mot; })).slice(0, 8).concat(mots);
+  // 6 caractères au hasard, 2 majuscules accentuées, puis les 2 mots
+  cSerie = melange(CARS.filter(function (q) { return !q.mot && !q.acc; })).slice(0, 6)
+    .concat(melange(CARS.filter(function (q) { return q.acc; })).slice(0, 2), mots);
   cNum = 0; cBonnes = 0; cDetail = [];
   carQuestion();
   document.body.classList.add('car-actif');
@@ -720,7 +728,11 @@ document.querySelectorAll('.key').forEach(function (el) {
     if (cErreurs >= 2) { carFinQuestion(false); return; }
     // Première erreur : un indice, sans donner la réponse
     cRetour.className = 'retour-q ko';
-    cRetour.innerHTML = cEtape === 0 && q.mot
+    cRetour.innerHTML = cEtape === 0 && q.indice
+      ? q.indice
+      : cEtape > 0 && q.acc
+      ? '✗ Bien commencé ! Quelle touche ensuite ? Regardez la question.'
+      : cEtape === 0 && q.mot
       ? '✗ Pas encore. Une majuscule pour <b>une seule lettre</b>, ou pour <b>tout le mot</b> ? Ce n\'est pas la même touche.'
       : cEtape === 0 && q.t.length > 1
       ? '✗ Pas encore. Regardez où le caractère est dessiné : <b>en haut</b> de la touche → Maj ; <b>en bleu</b> → Alt Gr. Il faut d\'abord la touche spéciale.'
