@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les outils Google</title>
+<link rel="stylesheet" href="livret/livret.css?v=202612111136">
+</head>
+<body>
+<div id="livret"></div>
+<script src="livret/simulations.js?v=202612111136"></script>
+<script src="livret/exercices.js?v=202612111136"></script>
+<script src="livret/export-resultat.js?v=202612111136"></script>
+<script src="livret/livret.js?v=202612111136"></script>
+<script>
+Livret.demarrer({
+  id: "google",
+  titre: "Les outils Google",
+  icone: "🟦",
+  couleur: "#1a73e8",
+  pale: "#e8f0fe",
+  accroche: "Google Docs, Sheets et Slides : écrire, calculer et présenter dans le navigateur, et travailler à plusieurs. Module Optim'Pro.",
+  etapes: [
+    {
+      titre: "Le Drive et ses outils",
+      icone: "☁️",
+      resume: "Tout dans le navigateur.",
+      ecrans: [
+        { t: "L'équivalent gratuit d'Office", b: [
+          { p: "Avec un <strong>compte Google</strong>, on a accès gratuitement à des outils de bureautique qui fonctionnent <strong>dans le navigateur</strong>. Les fichiers sont rangés dans le <strong>Google Drive</strong>, le « cloud » de Google." },
+          { associer: [
+            ["Google Docs", "Word : le traitement de texte"],
+            ["Google Sheets", "Excel : le tableur"],
+            ["Google Slides", "PowerPoint : les présentations"],
+            ["Google Drive", "OneDrive : le stockage en ligne"],
+            ["Gmail", "Outlook : la messagerie"]
+          ], titre: "Reliez chaque outil Google à son équivalent Microsoft" }
+        ] },
+        { t: "Ce qui change par rapport à Office", b: [
+          { cartes: [
+            ["💾 Pas de bouton Enregistrer", "Tout s'enregistre tout seul, à chaque frappe. Le message « Enregistré dans Drive » le confirme."],
+            ["🌐 Partout", "On retrouve ses fichiers sur n'importe quel ordinateur ou téléphone, en se connectant à son compte."],
+            ["👥 À plusieurs", "Plusieurs personnes écrivent en même temps dans le même document."],
+            ["⬇ Télécharger", "Fichier > Télécharger : en Word (.docx), Excel (.xlsx), PowerPoint (.pptx) ou PDF."],
+            ["📂 Ouvrir un fichier Office", "Un .docx déposé dans le Drive s'ouvre directement dans Google Docs."]
+          ] },
+          { attention: "Sur un ordinateur partagé, pensez à vous <strong>déconnecter</strong> de votre compte Google en partant : clic sur votre photo en haut à droite > Se déconnecter." }
+        ] }
+      ]
+    },
+    {
+      titre: "Partager et travailler à plusieurs",
+      icone: "👥",
+      resume: "Lecteur, commentateur, éditeur.",
+      ecrans: [
+        { t: "Les trois droits de partage", b: [
+          { cartes: [
+            ["👁️ Lecteur", "Peut lire, mais ne peut rien modifier."],
+            ["💬 Commentateur", "Peut lire et ajouter des commentaires, sans changer le texte. Idéal pour une relecture."],
+            ["✏️ Éditeur", "Peut tout modifier. À réserver aux personnes de confiance."]
+          ] },
+          { trier: {
+            titre: "Quel droit donner ?",
+            bacs: ["👁️ Lecteur", "💬 Commentateur", "✏️ Éditeur"],
+            items: [
+              ["Envoyer le planning à tout le groupe, qui doit seulement le consulter", 0, "Personne ne doit pouvoir le changer par erreur."],
+              ["Demander à son formateur de relire sa lettre de motivation", 1, "Il pourra faire des remarques sans toucher à votre texte."],
+              ["Écrire un compte rendu à deux, avec un camarade", 2, "Vous devez pouvoir tous les deux écrire dans le document."],
+              ["Montrer son CV à un conseiller pour avis", 1, "Des remarques, oui ; des modifications, non."],
+              ["Publier un menu de cantine pour les parents", 0, "Les parents lisent, ils ne modifient pas."]
+            ]
+          } }
+        ] },
+        { t: "Commenter, suggérer, revenir en arrière", b: [
+          { liste: [
+            "<strong>Commenter</strong> : sélectionnez un mot, puis le bouton <strong>+</strong> à droite, ou {Ctrl+Alt+M}.",
+            "<strong>Suggérer</strong> : passez en mode Suggestion (crayon en haut à droite). Vos modifications apparaissent en couleur, l'auteur les accepte ou les refuse.",
+            "<strong>Historique des versions</strong> : Fichier > Historique des versions. On retrouve et on restaure une ancienne version."
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Docs, Sheets, Slides : les exercices",
+      icone: "🛠️",
+      resume: "Une lettre, un budget, une présentation.",
+      ecrans: [
+        { t: "Google Docs", b: [ { exo: "google-docs" } ] },
+        { t: "Google Sheets", b: [
+          { astuce: "Les formules sont les mêmes que dans Excel : <code>=SOMME(B2:B7)</code>, <code>=MOYENNE()</code>, <code>=MAX()</code>…" },
+          { exo: "google-sheets" }
+        ] },
+        { t: "Google Slides", b: [ { exo: "google-slides" } ] },
+        { t: "Le défi : travailler à plusieurs", b: [ { exo: "google-collaborer" } ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

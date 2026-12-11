@@ -2,16 +2,21 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windows 11</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612101441">
+<link rel="stylesheet" href="livret/livret.css?v=202612111136">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612101441"></script>
-<script src="livret/exercices.js?v=202612101441"></script>
-<script src="livret/export-resultat.js?v=202612101441"></script>
-<script src="livret/livret.js?v=202612101441"></script>
+<script src="livret/simulations.js?v=202612111136"></script>
+<script src="livret/exercices.js?v=202612111136"></script>
+<script src="livret/export-resultat.js?v=202612111136"></script>
+<script src="livret/livret.js?v=202612111136"></script>
 <script>
 Livret.demarrer({
   id: "windows",
@@ -88,7 +93,7 @@ Livret.demarrer({
               { nom: "Barre de recherche", aire: "2 / 3 / 3 / 4", texte: "juste à droite du bouton Démarrer : tapez quelques lettres pour retrouver un fichier, un programme ou un réglage.",
                 dessin: '<span class="w11-recherche">🔍 Rechercher</span>' },
               { nom: "Applications épinglées", aire: "2 / 4 / 3 / 5", classe: "w11-apps", texte: "les applications épinglées ou ouvertes, comme l'Explorateur de fichiers ou le navigateur : un clic pour les ouvrir ou passer de l'une à l'autre.",
-                dessin: '📁 🌐 ✉️' },
+                dessin: '<svg width="1.15em" height="1.15em" viewBox="0 0 48 48" style="vertical-align:-.2em" role="img" aria-label="Explorateur de fichiers"><path d="M4 12a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#e6ac17"/><path d="M4 18h40v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffd45e"/><rect x="15" y="31" width="18" height="10" rx="2.5" fill="#1e88e5"/><rect x="15" y="31" width="18" height="3.5" rx="1.5" fill="#64b5f6"/></svg> 🌐 ✉️' },
               { nom: "Zone de notification", aire: "2 / 6 / 3 / 7", classe: "w11-tray", texte: "à l'extrême droite de la barre des tâches : le Wi-Fi, le son, la batterie, l'heure et la date, et les notifications.",
                 dessin: '<span>⌃</span><span>📶 🔊 🔋</span><span class="w11-heure"><span>14:32</span><span>07/12/2026</span></span>' }
             ] },

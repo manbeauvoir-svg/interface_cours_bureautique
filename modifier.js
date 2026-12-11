@@ -242,8 +242,8 @@
   }
 
   /* ---------- EXERCICES ---------- */
-  const APPS = { word: "📄 Word", excel: "📊 Excel", powerpoint: "🎞️ PowerPoint", windows: "🖥️ Windows et fichiers", internet: "🌐 Internet et mails" };
-  const DOSSIER_APP = { word: "word", excel: "excel", powerpoint: "powerpoint", windows: "windows", internet: "internet" };
+  const APPS = { word: "📄 Word", excel: "📊 Excel", powerpoint: "🎞️ PowerPoint", windows: "🖥️ Windows et fichiers", internet: "🌐 Internet et mails", visio: "🎥 Visioconférence", google: "🟦 Outils Google", ia: "🤖 Intelligence artificielle" };
+  const DOSSIER_APP = { word: "word", excel: "excel", powerpoint: "powerpoint", windows: "windows", internet: "internet", visio: "visio", google: "google", ia: "ia" };
   const CHAMPS_FICHIERS = [
     ["fichier", "Le fichier à ouvrir", "Le document de départ de l'exercice."],
     ["pack", "Le dossier compressé (.zip)", "Pour un exercice avec plusieurs fichiers."],

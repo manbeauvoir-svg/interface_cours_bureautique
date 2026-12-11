@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La visioconférence</title>
+<link rel="stylesheet" href="livret/livret.css?v=202612111136">
+</head>
+<body>
+<div id="livret"></div>
+<script src="livret/simulations.js?v=202612111136"></script>
+<script src="livret/exercices.js?v=202612111136"></script>
+<script src="livret/export-resultat.js?v=202612111136"></script>
+<script src="livret/livret.js?v=202612111136"></script>
+<script>
+Livret.demarrer({
+  id: "visio",
+  titre: "La visioconférence",
+  icone: "🎥",
+  couleur: "#2563eb",
+  pale: "#e6eefc",
+  accroche: "Zoom, Teams et Google Meet : rejoindre une réunion, régler son micro et sa caméra, partager son écran et bien se tenir.",
+  etapes: [
+    {
+      titre: "Trois outils, les mêmes gestes",
+      icone: "🧭",
+      resume: "Zoom, Teams, Meet.",
+      ecrans: [
+        { t: "Qu'est-ce qu'une visioconférence ?", b: [
+          { p: "Une <strong>visioconférence</strong> est une réunion à distance, avec le son et l'image. On l'utilise pour un cours, une réunion d'équipe, un rendez-vous avec un conseiller ou un <strong>entretien d'embauche</strong>." },
+          { cartes: [
+            ["🟦 Zoom", "Très répandu. On rejoint avec un lien ou un numéro de réunion et un code secret. Page de test : zoom.us/test."],
+            ["🟪 Microsoft Teams", "L'outil des entreprises qui utilisent Microsoft 365. On rejoint avec un lien, depuis l'application ou le navigateur."],
+            ["🟩 Google Meet", "L'outil de Google, dans le navigateur. Il faut un compte Google pour créer une réunion, pas forcément pour en rejoindre une."]
+          ] },
+          { retenir: "Dans les trois outils, on rejoint avec un lien, on règle le micro et la caméra avant d'entrer, et les boutons sont presque les mêmes." }
+        ] },
+        { t: "Les boutons à connaître", b: [
+          { associer: [
+            ["🎤 barré", "Le micro est coupé : personne ne vous entend"],
+            ["📷 barré", "La caméra est coupée : personne ne vous voit"],
+            ["✋", "Lever la main pour demander la parole"],
+            ["💬", "La conversation écrite (le chat)"],
+            ["🖥️ ⬆", "Partager son écran"],
+            ["📞 rouge", "Quitter la réunion"]
+          ], titre: "Reliez chaque bouton à son rôle" }
+        ] },
+        { t: "Quel outil ?", b: [
+          { trier: {
+            titre: "Zoom, Teams ou Meet ?",
+            bacs: ["🟦 Zoom", "🟪 Teams", "🟩 Meet"],
+            items: [
+              ["On le teste sur la page zoom.us/test", 0, "Zoom propose une réunion de test pour vérifier son matériel."],
+              ["On rejoint avec un numéro de réunion et un code secret", 0, "C'est la façon de faire de Zoom quand on n'a pas le lien."],
+              ["L'outil de Microsoft 365, avec les canaux d'équipe", 1, "Teams sert aussi à discuter par équipe, en dehors des réunions."],
+              ["On choisit « Continuer sur ce navigateur » pour ne rien installer", 1, "Teams marche aussi dans Edge ou Chrome."],
+              ["L'adresse commence par meet.google.com", 2, "Meet est le service de visio de Google."],
+              ["Il faut un compte Google pour créer la réunion", 2, "Pour l'organiser, oui ; pour la rejoindre, un lien suffit souvent."]
+            ]
+          } }
+        ] }
+      ]
+    },
+    {
+      titre: "Rejoindre et participer",
+      icone: "🙋",
+      resume: "Avant, pendant, après.",
+      ecrans: [
+        { t: "Rejoindre une réunion", b: [
+          { ordre: ["Ouvrir le lien reçu par mail", "Choisir l'application ou le navigateur", "Écrire son prénom et son nom", "Régler le micro et la caméra", "Cliquer sur Rejoindre", "Attendre qu'on vous fasse entrer"], titre: "Remettez les étapes dans l'ordre" },
+          { astuce: "Connectez-vous <strong>5 minutes avant</strong> : s'il faut installer quelque chose ou régler le son, vous aurez le temps." }
+        ] },
+        { t: "Les bonnes pratiques", b: [
+          { cartes: [
+            ["🔇 Micro coupé", "Coupez votre micro quand vous ne parlez pas : les bruits de fond gênent tout le monde."],
+            ["💡 Lumière de face", "La lumière devant vous, pas derrière (pas dos à la fenêtre)."],
+            ["👀 Caméra à hauteur des yeux", "Surélevez l'ordinateur portable avec des livres si besoin."],
+            ["🖼️ Fond neutre", "Un mur uni, ou le flou d'arrière-plan."],
+            ["✋ Lever la main", "Pour prendre la parole sans couper les autres."],
+            ["🖥️ Partage d'écran", "Fermez avant les fenêtres personnelles : tout ce qui est à l'écran sera vu."]
+          ] }
+        ] },
+        { t: "Bonne ou mauvaise idée ?", b: [
+          { trier: {
+            titre: "En visio, on fait ou pas ?",
+            bacs: ["👍 Bonne idée", "👎 Mauvaise idée"],
+            items: [
+              ["Tester son micro avant la réunion", 0, "On évite de perdre les premières minutes."],
+              ["Manger devant la caméra", 1, "Comme en réunion en vrai : on attend la pause."],
+              ["Couper son micro quand on ne parle pas", 0, "Les bruits de fond gênent les autres."],
+              ["Se mettre dos à une fenêtre ensoleillée", 1, "On ne voit plus votre visage : mettez la lumière devant vous."],
+              ["Partager tout son écran avec ses mails ouverts", 1, "Tout le monde verrait vos mails : fermez-les ou partagez une seule fenêtre."],
+              ["Lever la main pour demander la parole", 0, "C'est la politesse de la visio."],
+              ["Se connecter 5 minutes avant", 0, "Le temps de régler un souci technique."]
+            ]
+          } }
+        ] }
+      ]
+    },
+    {
+      titre: "À vous : les exercices",
+      icone: "🛠️",
+      resume: "Tester, rejoindre, organiser.",
+      ecrans: [
+        { t: "Pratiquer avec Zoom, Teams et Meet", b: [
+          { exo: "visio-zoom" },
+          { exo: "visio-teams" },
+          { exo: "visio-meet" },
+          { exo: "visio-entretien" }
+        ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

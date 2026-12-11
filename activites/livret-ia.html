@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'intelligence artificielle</title>
+<link rel="stylesheet" href="livret/livret.css?v=202612111136">
+</head>
+<body>
+<div id="livret"></div>
+<script src="livret/simulations.js?v=202612111136"></script>
+<script src="livret/exercices.js?v=202612111136"></script>
+<script src="livret/export-resultat.js?v=202612111136"></script>
+<script src="livret/livret.js?v=202612111136"></script>
+<script>
+Livret.demarrer({
+  id: "ia",
+  titre: "L'intelligence artificielle",
+  icone: "🤖",
+  couleur: "#7c3aed",
+  pale: "#f1eafd",
+  accroche: "Comprendre ce qu'est l'IA, l'utiliser pour se faire aider, et garder les bons réflexes. Module ESAT.",
+  etapes: [
+    {
+      titre: "C'est quoi, l'IA ?",
+      icone: "💡",
+      resume: "Un programme qui a beaucoup appris.",
+      ecrans: [
+        { t: "Un programme qui a lu énormément", b: [
+          { p: "L'<strong>intelligence artificielle</strong> (IA) est un programme d'ordinateur. Il a lu et regardé une très grande quantité de textes et d'images. Grâce à cela, il peut <strong>répondre à des questions</strong>, <strong>écrire un texte</strong>, <strong>traduire</strong> ou <strong>reconnaître une image</strong>." },
+          { retenir: "L'IA ne pense pas comme un humain. Elle devine la réponse la plus probable. Elle peut donc se tromper." }
+        ] },
+        { t: "L'IA est déjà partout", b: [
+          { cartes: [
+            ["🗺️ Le GPS", "Il calcule le meilleur chemin et prévoit les bouchons."],
+            ["🗣️ L'assistant vocal", "« Ok Google », Siri ou Alexa comprennent ce qu'on leur dit."],
+            ["🌍 La traduction", "Traduire un texte ou un panneau en photo."],
+            ["🎬 Les suggestions", "Les vidéos et les films proposés selon ce qu'on a déjà regardé."],
+            ["📷 Le téléphone", "Il reconnaît votre visage pour se déverrouiller."],
+            ["💬 Les assistants", "Copilot, ChatGPT ou Gemini répondent à des questions écrites."]
+          ] },
+          { trier: {
+            titre: "IA ou pas IA ?",
+            bacs: ["🤖 Il y a de l'IA", "🔧 Pas d'IA"],
+            items: [
+              ["Le téléphone qui se déverrouille en reconnaissant mon visage", 0, "Il a appris à reconnaître votre visage."],
+              ["Une calculatrice qui fait 2 + 2", 1, "Elle applique une règle simple, elle n'a rien appris."],
+              ["Le GPS qui évite un bouchon", 0, "Il prévoit le trafic grâce à beaucoup de données."],
+              ["Un interrupteur qui allume la lumière", 1, "Un simple circuit électrique."],
+              ["Un assistant qui écrit un message à ma place", 0, "C'est une IA qui écrit."],
+              ["Une sonnette de porte classique", 1, "Pas d'apprentissage : on appuie, ça sonne."]
+            ]
+          } }
+        ] }
+      ]
+    },
+    {
+      titre: "Parler à un assistant IA",
+      icone: "💬",
+      resume: "Bien demander pour bien obtenir.",
+      ecrans: [
+        { t: "Bien poser sa question", b: [
+          { pas: [
+            "<strong>Dire ce qu'on veut</strong> : « Écris un message », « Explique-moi », « Donne-moi une liste ».",
+            "<strong>Donner le contexte</strong> : pour qui, pour quoi faire.",
+            "<strong>Préciser la forme</strong> : court, simple, en 3 étapes.",
+            "<strong>Corriger si besoin</strong> : « Plus simple », « Plus court », « Avec des mots faciles »."
+          ], progressif: false },
+          { quiz: [
+            { q: "Quelle demande est la plus claire ?", r: ["Écris un message court pour dire à mon responsable que je suis malade aujourd'hui.", "message malade", "Fais un truc pour le travail."], e: "On dit ce qu'on veut, pour qui, et la forme." },
+            { q: "La réponse est trop compliquée. Que faire ?", r: ["Demander : « Explique plus simplement, avec des mots faciles. »", "Fermer et abandonner", "Recopier la réponse quand même"], e: "On peut toujours demander à l'IA de reformuler." },
+            { q: "L'IA a-t-elle toujours raison ?", r: ["Non, elle peut se tromper", "Oui, toujours", "Oui, si la réponse est longue"], e: "L'IA devine la réponse la plus probable : il faut vérifier les informations importantes." }
+          ], titre: "Bien demander" }
+        ] }
+      ]
+    },
+    {
+      titre: "Les bons réflexes",
+      icone: "🛡️",
+      resume: "Vérifier, protéger, rester prudent.",
+      ecrans: [
+        { t: "Ce qu'on ne donne jamais à l'IA", b: [
+          { attention: "Ce que vous écrivez à une IA peut être gardé par l'entreprise qui la fabrique. Ne donnez <strong>jamais</strong> : votre nom complet, votre adresse, votre numéro de téléphone, vos mots de passe, votre numéro de sécurité sociale, vos papiers d'identité ou des informations sur votre santé." },
+          { trier: {
+            titre: "Je peux le donner à l'IA ?",
+            bacs: ["✅ Oui", "🚫 Non"],
+            items: [
+              ["« Donne-moi une recette avec des œufs »", 0, "Aucune information personnelle."],
+              ["Mon mot de passe de messagerie", 1, "Jamais, à personne."],
+              ["« Corrige les fautes de ce texte sur les vacances »", 0, "Pas de problème, s'il n'y a pas d'informations personnelles dedans."],
+              ["La photo de ma carte d'identité", 1, "Vos papiers ne se partagent jamais."],
+              ["Mon numéro de sécurité sociale", 1, "C'est une information très personnelle."],
+              ["« Explique-moi ce qu'est un CV »", 0, "Une question générale : aucun risque."]
+            ]
+          } }
+        ] },
+        { t: "Vrai ou inventé ?", b: [
+          { p: "L'IA sait aussi fabriquer de <strong>fausses images</strong>, de <strong>fausses vidéos</strong> et de <strong>fausses voix</strong>. Quelques indices pour les repérer : des mains bizarres (6 doigts), des textes illisibles dans l'image, une peau trop lisse, une information choquante qu'aucun journal sérieux ne reprend." },
+          { quiz: [
+            { q: "Une vidéo montre une célébrité qui dit quelque chose de choquant. Que faire ?", r: ["Vérifier si des médias sérieux en parlent avant de la partager", "La partager tout de suite", "La croire, puisque c'est une vidéo"], e: "Une vidéo peut être fabriquée par l'IA. On vérifie avant de partager." },
+            { q: "Sur une photo, une personne a 6 doigts. Qu'en penser ?", r: ["L'image est sans doute fabriquée par une IA", "C'est forcément vrai", "Ce n'est pas important"], e: "Les mains sont un indice classique d'image fabriquée." },
+            { q: "L'IA vous donne l'horaire d'ouverture d'un magasin. Que faire ?", r: ["Vérifier sur le site officiel du magasin", "Y aller sans vérifier", "Demander à une autre IA seulement"], e: "Pour une information pratique, on vérifie à la source." }
+          ], titre: "Vrai ou inventé ?" }
+        ] }
+      ]
+    },
+    {
+      titre: "À vous : les exercices",
+      icone: "🛠️",
+      resume: "Demander, vérifier, écrire.",
+      ecrans: [
+        { t: "Utiliser un assistant IA", b: [
+          { exo: "ia-premiere-question" },
+          { exo: "ia-verifier" },
+          { exo: "ia-mail" }
+        ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

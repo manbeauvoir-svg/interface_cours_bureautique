@@ -492,5 +492,198 @@ const EXERCICES = {
   "defi-fichiers-3": {"app":"windows","niveau":2,"titre":"Créer une arborescence avec nommage","taches":["<strong>Créez les dossiers :</strong> <code>ENTREPRISE_LUMINA_DESIGN</code>, <code>01_RH_ET_SOCIAL</code>, <code>03_STUDIO_CREATIF</code>, <code>Identites_Visuelles</code>, <code>Notes_de_Frais</code>, <code>Service_Commercial</code>.","<strong>Créez 9 fichiers.</strong> Images : logo principal.png, charte graphique.png, photo equipe.jpg, photo bureau.jpg. Word : note frais janvier.docx. PowerPoint : presentation agence.pptx, formation interne.pptx. Excel : budget agence.xlsx, suivi notes frais.xlsx.","<strong>Renommez 5 fichiers :</strong> logo principal.png → <code>Logo_Principal_Lumina.png</code> ; note frais janvier.docx → <code>Note_Frais_Janvier_2026.docx</code> ; photo equipe.jpg → <code>Photo_Equipe_Studio.jpg</code> ; presentation agence.pptx → <code>Presentation_Agence_2026.pptx</code> ; budget agence.xlsx → <code>Budget_Agence_2026.xlsx</code>.","<strong>Rangez les fichiers</strong> dans les bons dossiers, puis comparez avec la solution."],"solution":{"bouton":"👀 Voir l'arborescence attendue","contenu":[{"img":"p023_0","alt":"ENTREPRISE_LUMINA_DESIGN contient 03_STUDIO_CREATIF avec Presentation_Agence_2026.pptx, Budget_Agence_2026.xlsx et le sous-dossier Identites_Visuelles (Logo_Principal_Lumina.png, charte graphique.png, Photo_Equipe_Studio.jpg, photo bureau.jpg). 01_RH_ET_SOCIAL contient formation interne.pptx et Service_Commercial, lui-même avec Notes_de_Frais (Note_Frais_Janvier_2026.docx, suivi notes frais.xlsx)."}]}},
   "defi-windows-1": {"app":"windows","niveau":2,"titre":"Personnaliser et maîtriser Windows 11","taches":["<strong>Personnaliser le Bureau :</strong> faites un clic droit sur le Bureau, changez le fond d'écran, puis choisissez un thème de couleur dans les paramètres.","<strong>Naviguer entre les applications :</strong> ouvrez le Bloc-notes, l'Explorateur de fichiers et un navigateur. Passez de l'un à l'autre avec {Alt+Tab}, sans la souris.","<strong>Gérer les notifications :</strong> ouvrez le centre de notifications, vérifiez le Wi-Fi et le volume, puis épinglez une application à la barre des tâches.","<strong>Gérer l'affichage :</strong> appuyez sur {Windows+P} et explorez les 4 modes. Si un second écran est disponible, testez le mode Étendre et déplacez une fenêtre avec {Windows+Maj+Flèche}."]},
   "defi-internet-1": {"app":"internet","niveau":2,"titre":"Rédiger un e-mail professionnel","taches":["Rédigez un message clair et concis, avec un objet précis et une formule de politesse appropriée.","Structurez le corps du message et ajoutez une signature complète.","Envoyez-le à un collègue (destinataire principal) avec une pièce jointe PDF.","Mettez un autre collègue en copie (Cc)."]},
-  "defi-internet-2": {"app":"internet","niveau":2,"titre":"Collaborer sur Teams et Outlook Calendar","taches":["Créez un canal Microsoft Teams dédié à un nouveau projet.","Partagez dans ce canal un document Word depuis OneDrive.","Invitez un collègue à co-éditer le document en temps réel avec vous.","Avec Outlook Calendar, planifiez une réunion de suivi en vérifiant les disponibilités de chacun."]}
+  "defi-internet-2": {"app":"internet","niveau":2,"titre":"Collaborer sur Teams et Outlook Calendar","taches":["Créez un canal Microsoft Teams dédié à un nouveau projet.","Partagez dans ce canal un document Word depuis OneDrive.","Invitez un collègue à co-éditer le document en temps réel avec vous.","Avec Outlook Calendar, planifiez une réunion de suivi en vérifiant les disponibilités de chacun."]},
+  /* ---------- LE CV (Optim'Pro) ---------- */
+  "cv-mise-en-forme": {
+    app: "word", niveau: 2, duree: "45 min", titre: "Mettre en forme un CV",
+    objectif: "Le CV de Julie contient toutes les informations, mais rien n'est mis en forme. Rendez-le clair, aéré et professionnel, sur une seule page.",
+    fichier: "word/cv/cv-brut.docx", corrige: "word/cv/cv-corrige.pdf", suite: "cv-intitules",
+    indices: [
+      ["les rubriques", "Sélectionnez « Expérience professionnelle », puis onglet <strong>Accueil</strong>, groupe <strong>Styles</strong>, <strong>Titre 1</strong>. Faites de même pour chaque rubrique : elles auront toutes la même allure."],
+      ["aligner les dates", "Placez le curseur juste après la date, supprimez l'espace et appuyez sur {Tab}. Toutes les dates finissent alignées sur la même colonne."],
+      ["une seule page", "Onglet <strong>Mise en page</strong> > <strong>Marges</strong> > <strong>Étroites</strong>. Évitez les lignes vides en trop : réglez plutôt l'espacement avant les titres."]
+    ],
+    taches: [
+      "Passez tout le document dans une seule police lisible, par exemple <strong>Calibri</strong> ou <strong>Arial</strong>, taille 11.",
+      "Écrivez le nom en grand (20 à 24), en gras et en couleur : <strong>Julie MARTIN</strong>, le nom de famille en majuscules.",
+      "Regroupez l'adresse, le téléphone et le mail sur une ou deux lignes, sous le nom.",
+      "Mettez en valeur le poste visé, « Agent administratif polyvalent », en gras et en couleur.",
+      "Appliquez le style <strong>Titre 1</strong> à chaque rubrique : Expérience professionnelle, Formation, Compétences, Langues, Centres d'intérêt.",
+      "Mettez les dates en gras et alignez-les avec une tabulation.",
+      "Transformez les missions de chaque emploi en <strong>liste à puces</strong>.",
+      "Vérifiez que tout tient sur <strong>une seule page</strong> (Fichier > Imprimer pour voir l'aperçu).",
+      "Enregistrez en Word sous <code>CV_Julie_MARTIN.docx</code>, puis en PDF (Fichier > Enregistrer sous > PDF) : c'est le PDF qu'on envoie aux recruteurs."
+    ]
+  },
+  "cv-intitules": {
+    app: "word", niveau: 2, duree: "30 min", titre: "Reformuler les intitulés d'un CV",
+    objectif: "Ce CV est écrit comme on parle : « Mes boulots », « je range bien »… Remplacez chaque intitulé par une formulation professionnelle.",
+    fichier: "word/cv/cv-intitules.docx", corrige: "word/cv/cv-intitules-corrige.pdf", suite: "cv-le-mien",
+    indices: [
+      ["les rubriques", "Les rubriques d'un CV ont des noms connus des recruteurs : Expérience professionnelle, Formation, Compétences, Langues, Centres d'intérêt."],
+      ["les missions", "Pas de « je ». Commencez chaque mission par un nom (« Accueil du public », « Gestion du courrier ») ou par un verbe à l'infinitif (« Accueillir le public »), mais gardez la même forme dans toute la liste."],
+      ["le poste visé", "« Je cherche du travail » ne dit pas quel travail. Écrivez le métier visé : « Agent administratif polyvalent »."]
+    ],
+    taches: [
+      "Remplacez « Je cherche du travail » par le poste visé.",
+      "Renommez les rubriques : « Mes boulots », « L'école », « Ce que je sais faire », « Autres trucs ».",
+      "Pour chaque emploi, écrivez l'intitulé du poste puis l'employeur : « Hôtesse d'accueil – Mairie de Ville-sur-Seine ».",
+      "Reformulez chaque mission sans « je », avec la même forme pour toute la liste.",
+      "Reformulez les compétences (« je suis gentille au téléphone » → « Accueil téléphonique courtois »).",
+      "Relisez : plus aucun mot familier (boulot, truc, asso, ordi, des fois).",
+      "Enregistrez sous <code>CV_intitules_corrige.docx</code>."
+    ]
+  },
+  "cv-le-mien": {
+    app: "word", niveau: 3, duree: "1 h", titre: "Mon propre CV",
+    objectif: "À vous : construire votre CV avec les mêmes règles. Ne l'enregistrez que dans votre dossier personnel.",
+    taches: [
+      "Partez d'un document vierge ou d'un modèle de CV (Fichier > Nouveau > tapez « CV »).",
+      "Écrivez le poste que vous visez sous votre nom.",
+      "Remplissez les rubriques : Expérience professionnelle, Formation, Compétences, Langues, Centres d'intérêt.",
+      "Formulez chaque mission sans « je », avec la même forme pour toute la liste.",
+      "Appliquez une seule police, des titres de rubrique identiques et des listes à puces.",
+      "Tenez sur une page, puis faites relire votre CV par votre formateur.",
+      "Enregistrez en Word et en PDF, avec un nom clair : <code>CV_Prénom_NOM.pdf</code>."
+    ]
+  },
+
+  /* ---------- LA VISIOCONFÉRENCE ---------- */
+  "visio-zoom": {
+    app: "visio", niveau: 1, duree: "15 min", titre: "Tester son matériel avec Zoom",
+    objectif: "Zoom propose une réunion de test : idéal pour vérifier son micro, ses haut-parleurs et sa caméra avant un vrai rendez-vous.",
+    taches: [
+      "Dans le navigateur, allez sur <code>zoom.us/test</code> et cliquez sur <strong>Rejoindre</strong>.",
+      "Autorisez l'accès au micro et à la caméra quand le navigateur le demande.",
+      "Vérifiez les haut-parleurs : entendez-vous la sonnerie de test ?",
+      "Vérifiez le micro : parlez, puis écoutez si votre voix est répétée.",
+      "Vérifiez la caméra : votre image s'affiche-t-elle ? Êtes-vous bien éclairé, cadré au niveau des yeux ?",
+      "Repérez les boutons du bas : couper le micro, couper la vidéo, converser (chat), partager l'écran, quitter."
+    ]
+  },
+  "visio-teams": {
+    app: "visio", niveau: 2, duree: "20 min", titre: "Rejoindre une réunion Teams",
+    objectif: "Rejoindre une réunion Teams depuis un lien, sans forcément installer l'application.",
+    taches: [
+      "Ouvrez le lien de réunion Teams donné par votre formateur (dans un mail ou sur le tableau).",
+      "Choisissez <strong>Continuer sur ce navigateur</strong> si vous n'avez pas l'application.",
+      "Tapez votre prénom et votre nom, puis réglez le micro et la caméra avant d'entrer.",
+      "Cliquez sur <strong>Rejoindre maintenant</strong> et attendez qu'on vous fasse entrer.",
+      "Pendant la réunion : levez la main, écrivez un message dans la conversation, activez le flou d'arrière-plan.",
+      "Partagez votre écran quand le formateur vous le demande, puis arrêtez le partage.",
+      "Quittez la réunion avec le bouton rouge <strong>Quitter</strong>."
+    ]
+  },
+  "visio-meet": {
+    app: "visio", niveau: 2, duree: "20 min", titre: "Organiser une réunion Google Meet",
+    objectif: "Créer une réunion Meet et y inviter quelqu'un. Il faut un compte Google.",
+    taches: [
+      "Allez sur <code>meet.google.com</code> et connectez-vous avec votre compte Google.",
+      "Cliquez sur <strong>Nouvelle réunion</strong> > <strong>Créer une réunion pour une date ultérieure</strong>, et copiez le lien.",
+      "Envoyez ce lien par mail à un camarade, avec un objet clair et l'heure de la réunion.",
+      "Rejoignez la réunion avec le lien et faites entrer votre camarade.",
+      "Testez ensemble : micro, caméra, chat, réactions et partage d'écran.",
+      "Mettez fin à la réunion."
+    ]
+  },
+  "visio-entretien": {
+    app: "visio", niveau: 3, duree: "30 min", titre: "Préparer un entretien en visio",
+    objectif: "Se mettre dans les conditions d'un vrai entretien à distance.",
+    taches: [
+      "Choisissez un endroit calme, avec un fond neutre et la lumière face à vous.",
+      "Placez la caméra à hauteur des yeux et vérifiez le cadrage : la tête et les épaules.",
+      "Fermez les autres applications et coupez les notifications du téléphone.",
+      "Testez votre matériel 15 minutes avant (zoom.us/test ou l'aperçu de Teams ou de Meet).",
+      "Gardez sous la main votre CV, un stylo, un papier et un verre d'eau.",
+      "Faites une simulation d'entretien de 5 minutes avec un camarade, puis échangez vos conseils."
+    ]
+  },
+
+  /* ---------- LES OUTILS GOOGLE (Optim'Pro) ---------- */
+  "google-docs": {
+    app: "google", niveau: 2, duree: "30 min", titre: "Google Docs : une lettre partagée",
+    objectif: "Écrire un document dans Google Docs, le partager pour une relecture, puis le télécharger en Word et en PDF.",
+    taches: [
+      "Allez sur <code>drive.google.com</code>, cliquez sur <strong>Nouveau</strong> > <strong>Google Docs</strong>.",
+      "Renommez le document en haut à gauche : <code>Lettre_demande_stage</code>.",
+      "Écrivez une courte lettre pour demander un stage : vos coordonnées, l'objet, trois paragraphes, une formule de politesse.",
+      "Mettez en forme : titre en gras, texte justifié, interligne 1,15.",
+      "Cliquez sur <strong>Partager</strong>, ajoutez l'adresse de votre formateur et choisissez <strong>Commentateur</strong>.",
+      "Remarquez qu'il n'y a pas de bouton Enregistrer : tout s'enregistre tout seul dans le Drive.",
+      "Téléchargez la lettre : <strong>Fichier</strong> > <strong>Télécharger</strong> > <strong>Microsoft Word (.docx)</strong>, puis <strong>Document PDF</strong>."
+    ]
+  },
+  "google-sheets": {
+    app: "google", niveau: 2, duree: "30 min", titre: "Google Sheets : un budget du mois",
+    objectif: "Faire un tableau de budget avec des formules, comme dans Excel.",
+    taches: [
+      "Dans le Drive : <strong>Nouveau</strong> > <strong>Google Sheets</strong>, renommez-le <code>Budget_du_mois</code>.",
+      "En A1 et B1, écrivez <strong>Dépense</strong> et <strong>Montant</strong>, puis 6 dépenses avec leur montant (loyer, courses, transport…).",
+      "Sous la liste, écrivez <strong>Total</strong> et calculez-le avec <code>=SOMME(B2:B7)</code>.",
+      "Mettez les montants au format monétaire (bouton <strong>€</strong> ou Format > Nombre > Devise).",
+      "Figez la première ligne : <strong>Affichage</strong> > <strong>Figer</strong> > <strong>1 ligne</strong>.",
+      "Insérez un graphique en secteurs des dépenses : <strong>Insertion</strong> > <strong>Graphique</strong>.",
+      "Téléchargez le fichier au format Excel : Fichier > Télécharger > Microsoft Excel (.xlsx)."
+    ]
+  },
+  "google-slides": {
+    app: "google", niveau: 2, duree: "30 min", titre: "Google Slides : me présenter en 3 diapositives",
+    objectif: "Faire une courte présentation de soi et la projeter.",
+    taches: [
+      "Dans le Drive : <strong>Nouveau</strong> > <strong>Google Slides</strong>, renommez-la <code>Ma_presentation</code>.",
+      "Choisissez un thème dans le panneau de droite.",
+      "Diapositive 1 : votre prénom et le métier qui vous intéresse.",
+      "Diapositive 2 : trois qualités ou compétences, en liste à puces.",
+      "Diapositive 3 : une image (Insertion > Image > Rechercher sur le Web) et une phrase sur votre projet.",
+      "Ajoutez une transition entre les diapositives (Diapositive > Transition).",
+      "Cliquez sur <strong>Diaporama</strong> en haut à droite pour présenter, puis {Échap} pour sortir."
+    ]
+  },
+  "google-collaborer": {
+    app: "google", niveau: 3, duree: "30 min", titre: "Travailler à plusieurs sur un même document",
+    objectif: "Modifier un document en même temps qu'un camarade, commenter et retrouver une ancienne version.",
+    taches: [
+      "Créez un Google Docs « Liste de courses de la fête » et partagez-le avec un camarade en <strong>Éditeur</strong>.",
+      "Écrivez chacun en même temps : repérez le curseur de couleur de votre camarade.",
+      "Sélectionnez un mot et ajoutez un commentaire (bouton <strong>+</strong> à droite, ou {Ctrl+Alt+M}).",
+      "Répondez au commentaire de votre camarade, puis marquez-le comme résolu.",
+      "Passez en mode <strong>Suggestion</strong> (crayon en haut à droite) et proposez une modification.",
+      "Ouvrez <strong>Fichier</strong> > <strong>Historique des versions</strong> et retrouvez la première version."
+    ]
+  },
+
+  /* ---------- L'INTELLIGENCE ARTIFICIELLE (ESAT) ---------- */
+  "ia-premiere-question": {
+    app: "ia", niveau: 1, duree: "15 min", titre: "Poser une question à un assistant IA",
+    objectif: "Utiliser un assistant IA, par exemple Copilot, avec l'aide de votre formateur.",
+    taches: [
+      "Ouvrez l'assistant indiqué par votre formateur, par exemple <code>copilot.microsoft.com</code>.",
+      "Posez une question simple : « Donne-moi une recette facile avec des pâtes et des tomates. »",
+      "Lisez la réponse en entier.",
+      "Demandez une modification : « Plus simple, avec 4 étapes seulement. »",
+      "Remarquez : l'IA garde le fil de la conversation, on peut lui demander de corriger sa réponse."
+    ]
+  },
+  "ia-verifier": {
+    app: "ia", niveau: 2, duree: "20 min", titre: "Vérifier ce que dit l'IA",
+    objectif: "L'IA peut se tromper. Comparer sa réponse avec une autre source.",
+    taches: [
+      "Demandez à l'assistant : « À quelle heure ferme la mairie de ma ville le samedi ? »",
+      "Cherchez la même information sur le site officiel de la mairie.",
+      "Comparez : les deux réponses sont-elles identiques ?",
+      "Demandez à l'assistant d'où vient son information : « Quelle est ta source ? »",
+      "Retenez : pour une information importante (horaires, santé, argent, démarches), on vérifie toujours."
+    ]
+  },
+  "ia-mail": {
+    app: "ia", niveau: 2, duree: "20 min", titre: "Faire écrire un message par l'IA",
+    objectif: "Demander de l'aide pour écrire un message, puis le relire et l'adapter soi-même.",
+    taches: [
+      "Demandez : « Écris un message court et poli pour prévenir mon responsable que je serai en retard de 15 minutes à cause du bus. »",
+      "Lisez le message : est-il clair ? Est-il trop long ?",
+      "Demandez une version plus courte, ou plus simple.",
+      "Recopiez le message dans un mail ou un SMS, en remplaçant les mots entre crochets par les vrais (prénom, heure).",
+      "Vérifiez qu'aucune information personnelle n'a été donnée à l'IA : ni nom complet, ni adresse, ni numéro."
+    ]
+  }
 };

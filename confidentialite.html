@@ -2,9 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vos données personnelles</title>
-<link rel="stylesheet" href="bilan.css?v=202612101441">
+<link rel="stylesheet" href="bilan.css?v=202612111136">
 </head>
 <body>
 <header class="tete">
@@ -66,8 +71,8 @@
     <p id="message" class="message" role="status"></p>
   </section>
 </main>
-<script src="catalogue.js?v=202612101441"></script>
-<script src="bilan-commun.js?v=202612101441"></script>
+<script src="catalogue.js?v=202612111136"></script>
+<script src="bilan-commun.js?v=202612111136"></script>
 <script>
   document.getElementById("duree").textContent = CONSERVATION_MOIS;
   document.getElementById("effacer").addEventListener("click", () => {

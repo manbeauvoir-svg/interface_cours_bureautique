@@ -15,7 +15,7 @@ const DIAGRAMMES = (() => {
       html: `<div class="d-ecran d-bureau">
         <div class="d-icones-bureau"><div>🗑️<small>Corbeille</small></div><div>💻<small>Ce PC</small></div><div>📁<small>Formation</small></div></div>
         <div class="d-barre-taches">
-          <div class="d-centre"><span class="d-win">⊞</span><span class="d-rech">🔍 Rechercher</span><span>📁</span><span>🌐</span><span class="d-w">W</span></div>
+          <div class="d-centre"><span class="d-win">⊞</span><span class="d-rech">🔍 Rechercher</span><span><svg width="1.15em" height="1.15em" viewBox="0 0 48 48" style="vertical-align:-.2em" role="img" aria-label="Explorateur de fichiers"><path d="M4 12a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#e6ac17"/><path d="M4 18h40v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffd45e"/><rect x="15" y="31" width="18" height="10" rx="2.5" fill="#1e88e5"/><rect x="15" y="31" width="18" height="3.5" rx="1.5" fill="#64b5f6"/></svg></span><span>🌐</span><span class="d-w">W</span></div>
           <div class="d-notif"><span>˄</span><span>📶</span><span>🔊</span><span class="d-heure">14:32<br>10/11/2026</span></div>
         </div></div>`,
       zones: [[1, 6, 14, "Les icônes du Bureau", "Elles ouvrent un dossier, un logiciel ou la Corbeille."], [2, 55, 42, "Le fond d'écran", "Il se change dans Paramètres > Personnalisation."],

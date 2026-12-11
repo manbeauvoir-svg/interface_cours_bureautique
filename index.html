@@ -2,10 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cours de bureautique</title>
 <meta name="description" content="Cours, exercices, jeux et évaluations de bureautique.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E🎲%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --encre: #1b2a33;
@@ -228,6 +232,18 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
   }
   .aucun { margin-top: 40px; text-align: center; font: 600 1.3rem var(--titres); }
+  /* La recherche dans le contenu : les écrans qui parlent du mot cherché, rubrique par rubrique */
+  .trouve { margin: 6px 0 30px; padding: 18px 20px; background: #fff; border-radius: 18px; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+  .trouve > h2 { margin: 0 0 4px; font: 600 1.35rem var(--titres); }
+  .trouve > p { margin: 0 0 10px; color: #555; }
+  .trouve-rub { margin-top: 14px; }
+  .trouve-rub h3 { margin: 0 0 6px; font: 600 1.1rem var(--titres); color: var(--teinte, #17324d); }
+  .trouve ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 8px; }
+  .trouve a { display: block; height: 100%; padding: 9px 12px; border-radius: 12px; border: 2px solid #e4e7ec; color: inherit; text-decoration: none; }
+  .trouve a:hover, .trouve a:focus { border-color: var(--teinte, #17324d); background: #f6f9fc; }
+  .trouve a strong { display: block; font-size: 1.02rem; }
+  .trouve a small { color: #5b6473; }
+  .trouve .plus { margin-top: 8px; padding: 6px 12px; border-radius: 10px; border: 2px solid #d0d5dd; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 
   /* ---------- Confettis ---------- */
   .confetti {
@@ -279,7 +295,7 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
-<link rel="stylesheet" href="activites/livret/polices/polices.css?v=202612101441">
+<link rel="stylesheet" href="activites/livret/polices/polices.css?v=202612111136">
 </head>
 <body>
 
@@ -335,11 +351,12 @@
       <a id="vers-rubriques" class="vers-rubriques" href="#" hidden>← Toutes les rubriques</a>
       <div id="filtres" class="filtres" role="group" aria-label="Afficher une rubrique"></div>
       <div class="recherche">
-        <label for="recherche" class="invisible">Rechercher une activité</label>
-        <input id="recherche" type="search" placeholder="🔍 Rechercher…" autocomplete="off">
+        <label for="recherche" class="invisible">Rechercher un mot dans les cours, les exercices et les quiz</label>
+        <input id="recherche" type="search" placeholder="🔍 Rechercher un mot : RAM, tableau, visio…" autocomplete="off">
       </div>
     </div>
     <nav id="tuiles" class="tuiles" aria-label="Les rubriques"></nav>
+    <section id="trouve" class="trouve" aria-live="polite" hidden></section>
     <div id="rubriques"></div>
     <p id="aucun" class="aucun" role="status" hidden>Rien trouvé. Essayez un autre mot !</p>
 <div class="dee-outils">
@@ -374,14 +391,14 @@ window.deeSignaler = function () {
   <div id="cadre" class="cadre"></div>
 </div>
 
-<script src="catalogue.js?v=202612101441"></script>
-<script src="bilan-commun.js?v=202612101441"></script>
+<script src="catalogue.js?v=202612111136"></script>
+<script src="bilan-commun.js?v=202612111136"></script>
 <script>
   const $ = id => document.getElementById(id);
   const baseTitre = document.title;
   const CLE = "cours-bureautique:ouvertes";
   // Remplacé à chaque mise en ligne : les pages d'activités sont rechargées, jamais prises dans une vieille mémoire.
-  const VERSION_SITE = "202612101441";
+  const VERSION_SITE = "202612111136";
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
   const idDe = a => a.fichier.replace(/\.html?$/i, "");
   const slug = t => (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -645,7 +662,66 @@ window.deeSignaler = function () {
       section.hidden = visibles === 0 && !surTuiles;
       total += visibles + (surTuiles ? 1 : 0);
     });
-    $("aucun").hidden = accueil || total > 0;
+    const dansContenu = chercherContenu(q);
+    $("aucun").hidden = accueil || total > 0 || dansContenu > 0 || indexRecherche === null && !!q;
+  }
+
+  /* ---------- La recherche dans le contenu ----------
+     recherche-index.js (fabriqué à chaque publication) donne le texte de chaque écran.
+     Il n'est chargé qu'à la première recherche. */
+  let indexRecherche = null, chargementIndex = null;
+  function chargerIndex() {
+    if (!chargementIndex) chargementIndex = new Promise(fini => {
+      const s = creer("script");
+      s.src = "recherche-index.js?v=" + VERSION_SITE;
+      s.onload = () => { indexRecherche = typeof RECHERCHE_INDEX !== "undefined" ? RECHERCHE_INDEX : []; fini(); };
+      s.onerror = () => { indexRecherche = []; fini(); };
+      document.head.append(s);
+    });
+    return chargementIndex;
+  }
+  const echapper = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  function chercherContenu(q) {
+    const zone = $("trouve");
+    if (!q || q.length < 2) { zone.hidden = true; return 0; }
+    if (indexRecherche === null) { chargerIndex().then(appliquer); zone.hidden = true; return 0; }
+    // Chaque mot doit être trouvé au début d'un mot du texte : « ram » trouve RAM, pas « programme ».
+    const motifs = q.split(/\s+/).filter(Boolean).map(m => new RegExp("(^|[^a-z0-9])" + echapper(m)));
+    const visibles = new Map(ACTIVITES.map(a => [idDe(a), a]));
+    const trouves = indexRecherche.filter(x => visibles.has(x.f) && motifs.every(m => m.test(x.n)))
+      // Le mot dans le titre de l'écran compte beaucoup, puis dans le module, puis le nombre de fois où il revient.
+      .map(x => ({ x, score: motifs.reduce((s, m) => s + (m.test(normal(x.t)) ? 10 : 0) + (m.test(normal(x.m)) ? 4 : 0)
+        + Math.min(6, (x.n.match(new RegExp(m.source, "g")) || []).length), 0) }))
+      .sort((a, b) => b.score - a.score);
+    zone.replaceChildren();
+    if (!trouves.length) { zone.hidden = true; return 0; }
+    zone.append(creer("h2", {}, `🔎 « ${$("recherche").value.trim()} » dans le site`),
+      creer("p", {}, `${trouves.length} écran${trouves.length > 1 ? "s" : ""} en parle${trouves.length > 1 ? "nt" : ""}. Cliquez pour y aller directement.`));
+    rubriques.forEach(r => {
+      const liste = trouves.filter(t => rubriqueDe(visibles.get(t.x.f)) === r.id);
+      if (!liste.length) return;
+      const bloc = creer("div", { className: "trouve-rub" });
+      if (r.couleur) bloc.style.setProperty("--teinte", r.couleur);
+      bloc.append(creer("h3", {}, `${r.icone || "✨"} ${r.titre} (${liste.length})`));
+      const ul = creer("ul");
+      const MAX = 6;
+      liste.forEach(({ x }, i) => {
+        const a = creer("a", { href: "#/" + x.f });
+        a.addEventListener("click", () => { positionDemandee = x.e !== undefined ? { e: x.e, c: x.c } : null; });
+        const sous = x.e !== undefined ? `${x.m} › ${x.s}` : visibles.get(x.f).description || "";
+        a.append(creer("strong", {}, `${visibles.get(x.f).icone || ""} ${x.t}`), creer("small", {}, sous + (x.x ? " · 📝 " + x.x.join(", ") : "")));
+        const li = creer("li"); li.append(a); li.hidden = i >= MAX; ul.append(li);
+      });
+      bloc.append(ul);
+      if (liste.length > MAX) {
+        const plus = creer("button", { className: "plus", type: "button" }, `Voir les ${liste.length - MAX} autres`);
+        plus.addEventListener("click", () => { ul.querySelectorAll("li[hidden]").forEach(li => { li.hidden = false; }); plus.remove(); });
+        bloc.append(plus);
+      }
+      zone.append(bloc);
+    });
+    zone.hidden = false;
+    return trouves.length;
   }
   $("recherche").addEventListener("input", appliquer);
   $("vers-rubriques").addEventListener("click", () => {

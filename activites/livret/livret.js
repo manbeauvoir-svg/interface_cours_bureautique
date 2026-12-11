@@ -1039,7 +1039,10 @@ const Livret = (() => {
     excel: { nom: "Excel", icone: "📊", schema: "ms-excel" },
     powerpoint: { nom: "PowerPoint", icone: "🎞️", schema: "ms-powerpoint" },
     windows: { nom: "l'ordinateur", icone: "🖥️" },
-    internet: { nom: "le navigateur", icone: "🌐" }
+    internet: { nom: "le navigateur", icone: "🌐" },
+    google: { nom: "Google", icone: "🟦" },
+    visio: { nom: "la visioconférence", icone: "🎥" },
+    ia: { nom: "l'assistant IA", icone: "🤖" }
   };
   const lienFichier = chemin => "fichiers/" + chemin;
   function boutonOuvrir(chemin, logiciel, texte) {

@@ -13,7 +13,8 @@
       rubrique: "jeux",                   // cours, exercices, jeux ou evaluations
       theme: "Word",                      // un mot, utilisé aussi par la recherche
       groupe: "Les jeux",                 // facultatif : le sous-titre dans la rubrique
-      fichier: "nom-du-fichier.html"      // sans espace ni accent
+      fichier: "nom-du-fichier.html",     // sans espace ni accent
+      sections: ["OPTIM"]                 // facultatif : seulement pour ces sections (sinon, pour tout le monde)
     },
 
   Attention : gardez les guillemets et la virgule après l'accolade fermante.
@@ -26,12 +27,18 @@ const CONSERVATION_MOIS = 12;
 // Pour un autre format, changez le motif et l'exemple.
 const CODE_STAGIAIRE = { motif: /^EV-[A-Z]+-\d{3}$/, exemple: "EV-MAN-001" };
 
+// Les sections qui ont des modules en plus : le mot du milieu du code stagiaire (EV-OPTIM-001 → OPTIM).
+// Une activité avec sections: ["OPTIM"] n'apparaît qu'aux codes EV-OPTIM-… (le code formateur EV-OPTIM-000 compris).
+// Les activités sans « sections » sont pour tout le monde. L'accès libre voit tout.
+const SECTIONS = { OPTIM: "Optim'Pro", ESAT: "ESAT" };
+
 // horsParcours : la rubrique n'est ni comptée dans la progression, ni tirée par le dé.
 const RUBRIQUES = [
   { id: "cours",       titre: "Cours",        icone: "📚", couleur: "#0b7285", intro: "Pour découvrir et revoir les notions.", groupes: {
     "L'ordinateur et Windows": { icone: "🖥️", intro: "Le matériel, le clavier, la souris, Windows et les fichiers." },
     "Word, Excel et PowerPoint": { icone: "📊", intro: "Les logiciels, leurs rubans et ce qu'ils ont en commun." },
-    "Internet, sécurité et mémo": { icone: "🌐", intro: "Communiquer en ligne, les bons réflexes, raccourcis et lexique." }
+    "Internet, sécurité et mémo": { icone: "🌐", intro: "Communiquer en ligne, la visioconférence, les bons réflexes, raccourcis et lexique." },
+    "Les modules de votre section": { icone: "🎯", intro: "Des modules en plus, prévus pour votre section." }
   } },
   { id: "exercices",   titre: "Exercices",    icone: "🛠️", couleur: "#b45309", intro: "Pour s'entraîner et mettre en pratique.", groupes: {
     "Dans les logiciels": { icone: "💻", intro: "Word, Excel, PowerPoint, fichiers et mails : sur votre ordinateur, avec les fichiers et les corrigés." },
@@ -192,6 +199,10 @@ const ACTIVITES = [
     theme: "Lexique",
     fichier: "livret-memo.html"
   },
+  {titre: "La visioconférence",description: "Zoom, Teams et Google Meet : rejoindre une réunion, micro, caméra, partage d'écran et bonnes pratiques.",icone: "🎥",rubrique: "cours",groupe: "Internet, sécurité et mémo",theme: "Visio Zoom Teams Meet",fichier: "livret-visio.html"},
+  {titre: "Le CV",description: "Optim'Pro : les rubriques, des intitulés professionnels et la mise en forme dans Word, avec exercices.",icone: "📄",rubrique: "cours",groupe: "Les modules de votre section",theme: "CV emploi",fichier: "livret-cv.html",sections: ["OPTIM"]},
+  {titre: "Les outils Google",description: "Optim'Pro : Google Docs, Sheets et Slides, le Drive, le partage et le travail à plusieurs, avec exercices.",icone: "🟦",rubrique: "cours",groupe: "Les modules de votre section",theme: "Google Docs Sheets Slides Drive",fichier: "livret-google.html",sections: ["OPTIM"]},
+  {titre: "L'intelligence artificielle",description: "ESAT : ce qu'est l'IA, parler à un assistant, vérifier ses réponses et protéger ses informations.",icone: "🤖",rubrique: "cours",groupe: "Les modules de votre section",theme: "IA intelligence artificielle Copilot",fichier: "livret-ia.html",sections: ["ESAT"]},
 
   // ---------- EXERCICES ----------
   {
@@ -352,3 +363,14 @@ const ACTIVITES = [
     groupe: "Les tests"
   }
 ];
+
+/* ---------- Les modules par section ----------
+   La section vient du code stagiaire enregistré sur ce poste. Les activités d'une autre section sont retirées de la liste :
+   l'accueil, la progression, le dé et le bilan ne les voient pas. Les pages du formateur (CATALOGUE_COMPLET) gardent tout. */
+const SECTION_ACTIVE = (() => {
+  try { const m = (localStorage.getItem("cours-bureautique:code") || "").match(/^EV-([A-Z]+)-\d{3}$/); return m ? m[1] : ""; } catch { return ""; }
+})();
+const TOUTES_ACTIVITES = ACTIVITES.slice();
+if (!(typeof window !== "undefined" && window.CATALOGUE_COMPLET) && SECTION_ACTIVE)
+  for (let i = ACTIVITES.length - 1; i >= 0; i--)
+    if (ACTIVITES[i].sections && !ACTIVITES[i].sections.includes(SECTION_ACTIVE)) ACTIVITES.splice(i, 1);

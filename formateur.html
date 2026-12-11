@@ -2,9 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suivi formateur</title>
-<link rel="stylesheet" href="bilan.css?v=202612101441">
+<link rel="stylesheet" href="bilan.css?v=202612111136">
 </head>
 <body>
 <header class="tete">
@@ -31,10 +36,11 @@
     <button id="vider" class="btn" type="button">Effacer les progressions de tous les stagiaires de ce poste</button>
   </section>
 </main>
-<script src="catalogue.js?v=202612101441"></script>
-<script src="xlsx.js?v=202612101441"></script>
-<script src="bilan-commun.js?v=202612101441"></script>
-<script src="bilan-vue.js?v=202612101441"></script>
+<script>window.CATALOGUE_COMPLET = true;</script>
+<script src="catalogue.js?v=202612111136"></script>
+<script src="xlsx.js?v=202612111136"></script>
+<script src="bilan-commun.js?v=202612111136"></script>
+<script src="bilan-vue.js?v=202612111136"></script>
 <script>
   const $ = id => document.getElementById(id);
   const creer = BilanVue.creer;

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le CV</title>
+<link rel="stylesheet" href="livret/livret.css?v=202612111136">
+</head>
+<body>
+<div id="livret"></div>
+<script src="livret/simulations.js?v=202612111136"></script>
+<script src="livret/exercices.js?v=202612111136"></script>
+<script src="livret/export-resultat.js?v=202612111136"></script>
+<script src="livret/livret.js?v=202612111136"></script>
+<script>
+Livret.demarrer({
+  id: "cv",
+  titre: "Le CV",
+  icone: "📄",
+  couleur: "#1f6f8b",
+  pale: "#e3f1f6",
+  accroche: "Un CV clair, bien présenté et bien formulé : celui que le recruteur lit jusqu'au bout. Module Optim'Pro.",
+  etapes: [
+    {
+      titre: "À quoi sert un CV ?",
+      icone: "🎯",
+      resume: "30 secondes pour convaincre.",
+      ecrans: [
+        { t: "Le recruteur lit vite", b: [
+          { p: "Un recruteur passe en moyenne <strong>moins d'une minute</strong> sur un CV. Il doit trouver tout de suite : <strong>qui vous êtes</strong>, <strong>le poste que vous visez</strong> et <strong>ce que vous savez faire</strong>." },
+          { qqc: {
+            quoi: "<strong>Quoi ?</strong> Un résumé de votre parcours sur une seule page : expériences, formation, compétences.",
+            pourquoi: "<strong>Pourquoi ?</strong> Obtenir un entretien. Le CV ne raconte pas tout : il donne envie de vous rencontrer.",
+            comment: "<strong>Comment ?</strong> Clair, aéré, sans faute, et adapté à chaque offre."
+          } },
+          { retenir: "Un CV = une page, un poste visé, des rubriques claires, zéro faute." }
+        ] },
+        { t: "Les rubriques, dans l'ordre", b: [
+          { p: "La plupart des CV suivent le même ordre. Le recruteur sait ainsi où regarder." },
+          { ordre: ["Nom, prénom et coordonnées", "Le poste visé", "Expérience professionnelle", "Formation", "Compétences", "Langues", "Centres d'intérêt"], titre: "Remettez les rubriques dans l'ordre" },
+          { astuce: "Vous avez peu d'expérience ? Placez la <strong>Formation</strong> avant l'<strong>Expérience professionnelle</strong>. Les stages et le bénévolat comptent aussi comme expérience." }
+        ] },
+        { t: "Ce qu'on met, et ce qu'on ne met pas", b: [
+          { trier: {
+            titre: "Sur le CV, ou pas ?",
+            consigne: "Rangez chaque information.",
+            bacs: ["✅ Sur le CV", "🚫 Pas sur le CV"],
+            items: [
+              ["Votre numéro de téléphone", 0, "Indispensable : le recruteur doit pouvoir vous appeler."],
+              ["Une adresse mail sérieuse", 0, "Prénom.nom@… plutôt qu'un pseudo comme « bogossdu91 »."],
+              ["Le poste que vous visez", 0, "Il dit tout de suite au recruteur ce que vous cherchez."],
+              ["Vos diplômes et formations", 0, "Ils montrent ce que vous avez appris."],
+              ["Votre numéro de sécurité sociale", 1, "Jamais : c'est une donnée personnelle qui ne regarde pas le recruteur."],
+              ["Votre religion ou vos opinions", 1, "Le recruteur n'a pas à les connaître, et il n'a pas le droit d'en tenir compte."],
+              ["« Je cherche n'importe quel travail »", 1, "Trop vague : on écrit le poste précis que l'on vise."],
+              ["Les langues que vous parlez", 0, "Une vraie compétence, avec votre niveau."]
+            ]
+          } }
+        ] }
+      ]
+    },
+    {
+      titre: "Bien formuler les intitulés",
+      icone: "✍️",
+      resume: "Des mots professionnels, pas des mots de tous les jours.",
+      ecrans: [
+        { t: "Les règles d'un bon intitulé", b: [
+          { pas: [
+            "<strong>Pas de « je »</strong> : « Accueil du public » et non « j'accueillais les gens ».",
+            "<strong>Pas de mots familiers</strong> : boulot, truc, ordi, asso, des fois.",
+            "<strong>Court et précis</strong> : « Gestion du courrier » plutôt que « le courrier ».",
+            "<strong>La même forme pour toute une liste</strong> : que des noms (« Accueil, Gestion, Tenue de caisse ») ou que des verbes à l'infinitif (« Accueillir, Gérer, Tenir la caisse »).",
+            "<strong>Le poste, puis l'employeur</strong> : « Hôtesse d'accueil – Mairie de Ville-sur-Seine »."
+          ], progressif: false }
+        ] },
+        { t: "Avant, après", b: [
+          { associer: [
+            ["Mes boulots", "Expérience professionnelle"],
+            ["L'école", "Formation"],
+            ["Ce que je sais faire", "Compétences"],
+            ["Autres trucs", "Centres d'intérêt"],
+            ["je disais aux gens où aller", "Accueil et orientation du public"],
+            ["la caisse des fois", "Tenue de caisse en remplacement"]
+          ], titre: "Reliez chaque intitulé maladroit à sa version professionnelle" }
+        ] },
+        { t: "Professionnel ou à reformuler ?", b: [
+          { trier: {
+            titre: "Le tri des intitulés",
+            bacs: ["👔 Professionnel", "✏️ À reformuler"],
+            items: [
+              ["Gestion des stocks", 0, "Un nom, court et précis : parfait."],
+              ["Accueillir et renseigner la clientèle", 0, "Des verbes à l'infinitif : c'est correct, à condition de garder cette forme dans toute la liste."],
+              ["je faisais les plannings", 1, "Il y a « je » : écrivez « Réalisation des plannings »."],
+              ["Mise en rayon et étiquetage", 0, "Clair et professionnel."],
+              ["des trucs sur l'ordi", 1, "Familier et vague : précisez, par exemple « Saisie de données sur Excel »."],
+              ["Compétences informatiques : Word, Excel", 0, "Une rubrique claire, avec des exemples précis."],
+              ["j'aime bien les gens", 1, "Reformulez en qualité professionnelle : « Sens du contact »."],
+              ["Taf à la cantine", 1, "Mot familier : « Agent de restauration – Restaurant scolaire »."]
+            ]
+          } }
+        ] },
+        { t: "Le bon choix", b: [
+          { quiz: [
+            { q: "Quel intitulé convient pour une mission ?", r: ["Préparation des commandes", "je préparais les commandes", "les commandes"], e: "Un nom précis, sans « je »." },
+            { q: "Quel titre de rubrique est correct ?", r: ["Expérience professionnelle", "Mes anciens boulots", "Ce que j'ai fait avant"], e: "Les titres de rubrique sont les noms connus des recruteurs." },
+            { q: "Comment présenter un emploi ?", r: ["Agent d'entretien – Hôpital Sud", "Hôpital Sud, j'y faisais le ménage", "Ménage"], e: "Le poste, puis l'employeur, séparés par un tiret." },
+            { q: "Quelle liste est bien écrite ?", r: ["Accueil du public, gestion du courrier, classement", "Accueil du public, gérer le courrier, je classais", "accueil, Courrier, Je Classais"], e: "Une même forme pour toute la liste : ici, des noms." },
+            { q: "Comment écrire une qualité ?", r: ["Sens de l'organisation", "je suis super organisé", "organisé ++"], e: "Une qualité s'écrit comme une compétence, sans « je » ni familiarité." }
+          ], titre: "Le bon choix" }
+        ] }
+      ]
+    },
+    {
+      titre: "Mettre en forme dans Word",
+      icone: "🎨",
+      resume: "Clair, aéré, sur une page.",
+      ecrans: [
+        { t: "Les règles de présentation", b: [
+          { cartes: [
+            ["🔤 Une seule police", "Calibri, Arial ou Verdana, taille 10 à 12 pour le texte. Pas de police fantaisie."],
+            ["🎨 Une ou deux couleurs", "Une couleur pour le nom et les titres, le reste en noir ou gris foncé."],
+            ["📐 Des titres identiques", "Toutes les rubriques avec le même style : Accueil > Styles > Titre 1."],
+            ["📏 Des dates alignées", "Avec une tabulation {Tab}, pas avec des espaces."],
+            ["• Des puces", "Les missions en liste à puces : on les lit d'un coup d'œil."],
+            ["📄 Une page, en PDF", "Tout tient sur une page, et on l'envoie en PDF pour que la mise en page ne bouge pas."]
+          ] },
+          { attention: "Relisez-vous, puis faites relire votre CV : une seule faute peut suffire à écarter une candidature. Utilisez la vérification de Word (onglet <strong>Révision</strong> > <strong>Orthographe et grammaire</strong>, ou {F7})." }
+        ] },
+        { t: "À vous : les exercices", b: [
+          { p: "Trois exercices, du CV de Julie à votre propre CV. Les fichiers et les corrigés sont fournis." },
+          { exo: "cv-mise-en-forme" },
+          { exo: "cv-intitules" },
+          { exo: "cv-le-mien" }
+        ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

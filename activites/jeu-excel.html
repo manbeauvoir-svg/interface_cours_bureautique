@@ -2,9 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le jeu d'Excel</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612101441">
+<link rel="stylesheet" href="livret/livret.css?v=202612111136">
 <style>
   .mini-xl { border-collapse: collapse; margin: 4px 0 10px; font: 600 .98rem Consolas, "Courier New", monospace; }
   .mini-xl th { background: #eef1ee; color: #555; font: 700 .8rem "Segoe UI", sans-serif; padding: 2px 10px; border: 1px solid #c6cbc6; }
@@ -18,10 +23,10 @@
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612101441"></script>
-<script src="livret/exercices.js?v=202612101441"></script>
-<script src="livret/export-resultat.js?v=202612101441"></script>
-<script src="livret/livret.js?v=202612101441"></script>
+<script src="livret/simulations.js?v=202612111136"></script>
+<script src="livret/exercices.js?v=202612111136"></script>
+<script src="livret/export-resultat.js?v=202612111136"></script>
+<script src="livret/livret.js?v=202612111136"></script>
 <script>
 // Une petite feuille Excel : lignes = [["12"], ["8"], ...] pour la colonne A, ou plusieurs colonnes.
 const G = (lignes, entetes) => {
