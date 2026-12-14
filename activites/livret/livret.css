@@ -657,3 +657,9 @@ ul.liste li { margin-bottom: 6px; }
 .laby.rate { background: #7f1d1d; }
 .laby-bout { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 1.2rem; box-shadow: 0 0 0 3px #ffffff80; }
 .laby-bout.arrivee { background: #fff3cf; }
+.souris-jour { padding: 2px 10px; border: 2px solid #2563a8; border-radius: 8px; background: #e7f0fb; color: #17324d; font: inherit; font-weight: 800; cursor: pointer; }
+.souris-jour:hover { background: #cfe1f7; }
+.souris-page { height: 240px; }
+.souris-page-contenu p { margin-bottom: 90px; }
+.souris-etapes { margin: .5rem 0 0 1.4rem; padding: 0; font-weight: 500; }
+.souris-etapes li { margin: .3rem 0; }

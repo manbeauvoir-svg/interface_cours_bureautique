@@ -1648,7 +1648,9 @@ const Simulations = (() => {
       const info = el("div", { class: "retour", role: "status" });
       const aire = el("div", { class: "souris-aire souris-bureau" });
       const fenetre = el("div", { class: "souris-fenetre", hidden: true });
-      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${missions.length} : ouvrez <strong>${missions[m]}</strong> par un ${o.pave ? "double-tap (deux petits taps rapides sur le pavé)" : "double-clic"}.`); };
+      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${missions.length} : ouvrez <strong>${missions[m]}</strong>. ` + (o.pave
+        ? `Faites glisser un doigt sur le pavé pour placer le pointeur sur l'icône « ${missions[m]} », puis touchez <strong>deux fois rapidement</strong> le pavé avec l'index, sans faire glisser le doigt entre les deux.`
+        : `Placez le pointeur sur l'icône « ${missions[m]} », puis appuyez <strong>deux fois rapidement</strong> avec l'index sur le bouton gauche, sans bouger la souris entre les deux.`)); };
       let dernier = { b: null, t: 0 };
       o.fichiers.forEach(([nom, cle, contenu]) => {
         const b = el("button", { class: "souris-icone", type: "button" });
@@ -1848,29 +1850,52 @@ const Simulations = (() => {
   /* ---------- Souris : la molette (défiler et zoomer) ---------- */
   S.sourisMolette = (r, o, ctx) => {
     const { el } = ctx;
+    // Chaque jour de la page devient un bouton : les missions demandent de descendre ou remonter jusqu'à l'un d'eux.
+    const P = !!o.pave;
+    const BAS = P ? "posez <strong>deux doigts</strong> sur le pavé et faites-les glisser pour <strong>descendre</strong>" : "tournez la molette <strong>vers vous</strong> pour <strong>descendre</strong>";
+    const HAUT = P ? "faites glisser <strong>deux doigts</strong> dans l'autre sens pour <strong>remonter</strong>" : "tournez la molette <strong>vers l'avant</strong> (vers l'écran) pour <strong>remonter</strong>";
+    const CLIC = P ? "touchez une fois le pavé avec l'index" : "cliquez";
+    const MISSIONS = [
+      { jour: "Mercredi", t: `Le pointeur au-dessus de la page, ${BAS} jusqu'à la recette de <strong>Mercredi</strong>, puis ${CLIC} sur « Mercredi ».`, ok: "Vous êtes descendu jusqu'à mercredi." },
+      { jour: "Samedi", t: `Continuez : ${BAS} encore jusqu'à <strong>Samedi</strong>, puis ${CLIC} dessus.`, ok: "Samedi, trouvé !" },
+      { tresor: true, t: `Descendez <strong>tout en bas</strong> de la page jusqu'au trésor 💎, puis ${CLIC} dessus.`, ok: "Trésor trouvé, tout en bas de la page !" },
+      { jour: "Jeudi", t: `Maintenant, ${HAUT} jusqu'à <strong>Jeudi</strong>, puis ${CLIC} dessus.`, ok: "Vous êtes remonté jusqu'à jeudi." },
+      { jour: "Mardi", t: `${HAUT.charAt(0).toUpperCase() + HAUT.slice(1)} encore jusqu'à <strong>Mardi</strong>, puis ${CLIC} dessus.`, ok: "Mardi, trouvé !" },
+      { haut: true, t: `Remontez <strong>tout en haut</strong> de la page et ${CLIC} sur le bouton <strong>⬆ J'y suis</strong>.`, ok: "Vous êtes tout en haut de la page." },
+      { zoom: 150, t: P ? "Le pointeur au-dessus de la page, <strong>écartez deux doigts</strong> (le pouce et l'index) sur le pavé pour agrandir le texte jusqu'à <strong>150 %</strong>." : "Le pointeur au-dessus de la page, maintenez la touche {Ctrl} enfoncée avec la main gauche et tournez la molette <strong>vers l'avant</strong> pour agrandir le texte jusqu'à <strong>150 %</strong>.", ok: P ? "Le texte est agrandi : écarter deux doigts, c'est le zoom." : "Le texte est agrandi : {Ctrl} + molette, c'est le zoom." },
+      { zoom: 100, t: P ? "<strong>Rapprochez deux doigts</strong> (on pince) pour revenir à <strong>100 %</strong>." : "Maintenez {Ctrl} et tournez la molette <strong>vers vous</strong> pour revenir à <strong>100 %</strong>.", ok: "Retour à la taille normale." }
+    ];
     function partie() {
-      let m = 0, zoom = 100;
+      let m = 0, zoom = 100, erreurs = 0;
+      const detail = [];
       const etat = el("div", { class: "mission", role: "status" });
       const info = el("div", { class: "retour", role: "status" });
-      const missions = o.pave ? [
-        "Posez <strong>deux doigts</strong> sur le pavé et faites-les glisser pour descendre dans la page jusqu'au trésor 💎, puis tapez dessus.",
-        "Remontez tout en haut de la page avec deux doigts et tapez sur le bouton <strong>⬆ J'y suis</strong>.",
-        "Le pointeur au-dessus de la page, <strong>écartez deux doigts</strong> sur le pavé pour agrandir le texte jusqu'à <strong>150 %</strong>.",
-        "<strong>Rapprochez deux doigts</strong> pour revenir à <strong>100 %</strong>."
-      ] : [
-        "Descendez dans la page avec la <strong>molette</strong> (ou en glissant <strong>deux doigts</strong> sur le pavé tactile) jusqu'au trésor 💎, puis cliquez dessus.",
-        "Remontez tout en haut de la page et cliquez sur le bouton <strong>⬆ J'y suis</strong>.",
-        "La souris au-dessus de la page, agrandissez le texte jusqu'à <strong>150 %</strong> : maintenez {Ctrl} et tournez la molette vers l'avant (sur le pavé tactile : écartez deux doigts).",
-        "Revenez à <strong>100 %</strong> : maintenez {Ctrl} et tournez la molette vers vous (sur le pavé tactile : rapprochez deux doigts)."
-      ];
-      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${missions.length} : ${missions[m]}`); };
+      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${MISSIONS.length} : ${MISSIONS[m].t}`); };
       const loupe = el("div", { class: "souris-loupe", "aria-live": "polite" }, "🔍 100 %");
       const page = el("div", { class: "souris-page", tabindex: "0" });
       const contenu = el("div", { class: "souris-page-contenu" });
-      const haut = el("button", { class: "btn btn-petit", type: "button", hidden: true, onclick: () => { if (m === 1) suivante("✅ Vous êtes remonté tout en haut."); } }, "⬆ J'y suis");
+      const essai = (bon, nom) => {
+        const x = MISSIONS[m];
+        if (!x) return;
+        if (bon(x)) return suivante("✅ " + x.ok);
+        if (x.zoom) return;
+        erreurs++;
+        info.className = "retour ko";
+        info.innerHTML = ctx.riche(`❌ Ça, c'est ${nom}. La mission demande ${x.jour ? "« " + x.jour + " »" : x.tresor ? "le trésor 💎, tout en bas" : "le bouton « J'y suis », tout en haut"}.`);
+      };
+      const haut = el("button", { class: "btn btn-petit", type: "button", onclick: () => essai(x => x.haut, "le bouton du haut") }, "⬆ J'y suis");
       contenu.append(haut, el("h3", {}, o.titre || "Les recettes de la semaine"));
-      (o.lignes || []).forEach(t => contenu.append(el("p", { html: t })));
-      const tresor = el("button", { class: "souris-tresor", type: "button", onclick: () => { if (m === 0) { haut.hidden = false; suivante("✅ Trésor trouvé ! La molette fait défiler la page."); } } }, "💎 Le trésor !");
+      (o.lignes || []).forEach(t => {
+        const p = el("p", { html: t });
+        const fort = p.querySelector("strong");
+        const jour = fort && fort.textContent.trim();
+        if (jour && /^(Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche)$/.test(jour)) {
+          const b = el("button", { class: "souris-jour", type: "button", onclick: () => essai(x => x.jour === jour, "« " + jour + " »") }, jour);
+          fort.replaceWith(b);
+        }
+        contenu.append(p);
+      });
+      const tresor = el("button", { class: "souris-tresor", type: "button", onclick: () => essai(x => x.tresor, "le trésor") }, "💎 Le trésor !");
       contenu.append(tresor);
       page.append(contenu);
       const zoomer = () => { contenu.style.fontSize = zoom + "%"; loupe.textContent = "🔍 " + zoom + " %"; };
@@ -1880,16 +1905,18 @@ const Simulations = (() => {
         e.preventDefault();
         zoom = Math.max(50, Math.min(250, zoom + (e.deltaY < 0 ? 10 : -10)));
         zoomer();
-        if (m === 2 && zoom >= 150) suivante("✅ Le texte est agrandi : {Ctrl} + molette, c'est le zoom.");
-        else if (m === 3 && zoom <= 100) suivante("✅ Retour à la taille normale.");
+        const x = MISSIONS[m];
+        if (x && x.zoom === 150 && zoom >= 150) suivante("✅ " + x.ok);
+        else if (x && x.zoom === 100 && zoom <= 100) suivante("✅ " + x.ok);
       };
       // Sur toute la fenêtre : {Ctrl} + molette (ou pincer) zoome la page d'exercice, jamais tout le site.
       window.addEventListener("wheel", surZoom, { passive: false });
       function suivante(t) {
+        detail.push({ q: MISSIONS[m].t.replace(/<[^>]+>/g, "").replace(/[{}]/g, "").replace(/ Le pointeur au-dessus de la page,/, ""), ok: true });
         info.className = "retour ok";
         info.innerHTML = ctx.riche(t);
         m++;
-        if (m >= missions.length) return setTimeout(() => finPartie(r, ctx, { score: 4, total: 4, unite: "missions réussies", type: "Molette", detail: [{ q: o.pave ? "Descendre à deux doigts" : "Descendre avec la molette", ok: true }, { q: "Remonter en haut de la page", ok: true }, { q: o.pave ? "Zoomer en écartant deux doigts" : "Zoomer avec Ctrl + molette", ok: true }, { q: o.pave ? "Dézoomer en rapprochant deux doigts" : "Dézoomer", ok: true }], message: o.pave ? "🌟 Défiler et zoomer à deux doigts : c'est acquis ! ⭐" : "🌟 Défiler et zoomer : c'est acquis ! ⭐", rejouer: partie }), 1200);
+        if (m >= MISSIONS.length) return setTimeout(() => finPartie(r, ctx, { score: MISSIONS.length, total: MISSIONS.length + erreurs, unite: "missions réussies", type: P ? "Deux doigts" : "Molette", detail, message: P ? "🌟 Défiler et zoomer à deux doigts : c'est acquis ! ⭐" : "🌟 Descendre, remonter et zoomer avec la molette : c'est acquis ! ⭐", rejouer: partie }), 1200);
         maj();
       }
       r.replaceChildren(etat, el("div", { class: "souris-molette" }, loupe, page), info);
@@ -1910,7 +1937,12 @@ const Simulations = (() => {
       const etat = el("div", { class: "mission", role: "status" });
       const info = el("div", { class: "retour", role: "status" });
       const texte = el("div", { class: "souris-texte" }, ...o.texte.map(t => el("p", {}, t)));
-      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${o.missions.length} : ${o.missions[m].t}`); };
+      const maj = () => {
+        const x = o.missions[m];
+        etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${o.missions.length} : ${x.t}`);
+        // Un geste en plusieurs temps : une étape par ligne, numérotée.
+        if (x.etapes) etat.append(el("ol", { class: "souris-etapes" }, ...x.etapes.map(e => { const li = el("li"); li.innerHTML = ctx.riche(e); return li; })));
+      };
       let attente = null;
       const controle = () => {
         if (m >= o.missions.length) return;

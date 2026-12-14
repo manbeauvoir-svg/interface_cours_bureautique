@@ -9,15 +9,15 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'atelier de la souris</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612141420">
+<link rel="stylesheet" href="livret/livret.css?v=202612141513">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/icones-fichiers.js?v=202612141420"></script>
-<script src="livret/simulations.js?v=202612141420"></script>
-<script src="livret/exercices.js?v=202612141420"></script>
-<script src="livret/export-resultat.js?v=202612141420"></script>
-<script src="livret/livret.js?v=202612141420"></script>
+<script src="livret/icones-fichiers.js?v=202612141513"></script>
+<script src="livret/simulations.js?v=202612141513"></script>
+<script src="livret/exercices.js?v=202612141513"></script>
+<script src="livret/export-resultat.js?v=202612141513"></script>
+<script src="livret/livret.js?v=202612141513"></script>
 <script>
 Livret.demarrer({
   id: "atelier-souris",
@@ -69,11 +69,11 @@ Livret.demarrer({
           { sim: "sourisDroit",
             fichiers: [["Courses.docx", "word"], ["Vacances.jpg", "image"], ["Brouillon.txt", "texte"], ["Photos", "dossier"]],
             missions: [
-              { t: "renommez <strong>Courses.docx</strong>.", cible: "Courses.docx", action: "Renommer", nouveau: "Liste de courses.docx", ok: "Le fichier s'appelle maintenant « Liste de courses.docx »." },
-              { t: "copiez l'image <strong>Vacances.jpg</strong>.", cible: "Vacances.jpg", action: "Copier", ok: "L'image est copiée : on pourrait maintenant la coller ailleurs." },
-              { t: "supprimez <strong>Brouillon.txt</strong>.", cible: "Brouillon.txt", action: "Supprimer", ok: "Le brouillon est parti dans la Corbeille." },
-              { t: "affichez les <strong>Propriétés</strong> du dossier <strong>Photos</strong>.", cible: "Photos", action: "Propriétés", ok: "Les Propriétés donnent la taille du dossier et sa date de création." },
-              { t: "créez un <strong>nouveau dossier</strong> sur le Bureau (clic droit sur le fond, là où il n'y a rien).", cible: null, action: "Nouveau dossier", ok: "Un nouveau dossier est apparu sur le Bureau." }
+              { t: "renommez <strong>Courses.docx</strong>. Placez le pointeur sur l'icône Courses.docx, appuyez avec le majeur sur le <strong>bouton droit</strong> de la souris : un menu s'ouvre. Pointez <strong>Renommer</strong> et cliquez avec le bouton gauche.", cible: "Courses.docx", action: "Renommer", nouveau: "Liste de courses.docx", ok: "Le fichier s'appelle maintenant « Liste de courses.docx »." },
+              { t: "copiez l'image <strong>Vacances.jpg</strong>. Placez le pointeur sur l'icône Vacances.jpg, appuyez avec le majeur sur le <strong>bouton droit</strong> de la souris, puis choisissez <strong>Copier</strong> dans le menu.", cible: "Vacances.jpg", action: "Copier", ok: "L'image est copiée : on pourrait maintenant la coller ailleurs." },
+              { t: "supprimez <strong>Brouillon.txt</strong>. Placez le pointeur sur l'icône Brouillon.txt, appuyez avec le majeur sur le <strong>bouton droit</strong> de la souris, puis choisissez <strong>Supprimer</strong> dans le menu.", cible: "Brouillon.txt", action: "Supprimer", ok: "Le brouillon est parti dans la Corbeille." },
+              { t: "affichez les <strong>Propriétés</strong> du dossier <strong>Photos</strong>. Placez le pointeur sur le dossier Photos, appuyez avec le majeur sur le <strong>bouton droit</strong> de la souris, puis choisissez <strong>Propriétés</strong>, tout en bas du menu.", cible: "Photos", action: "Propriétés", ok: "Les Propriétés donnent la taille du dossier et sa date de création." },
+              { t: "créez un <strong>nouveau dossier</strong> sur le Bureau. Placez le pointeur sur le <strong>fond bleu</strong>, là où il n'y a pas d'icône, appuyez avec le majeur sur le <strong>bouton droit</strong> de la souris, puis choisissez <strong>Nouveau dossier</strong>.", cible: null, action: "Nouveau dossier", ok: "Un nouveau dossier est apparu sur le Bureau." }
             ] }
         ] }
       ]
@@ -104,7 +104,7 @@ Livret.demarrer({
       resume: "Défiler et zoomer.",
       ecrans: [
         { t: "Défilez et zoomez", b: [
-          { p: "La <strong>molette</strong> fait monter et descendre la page. Avec {Ctrl} enfoncé, elle <strong>zoome</strong>. Sur le pavé tactile : on glisse <strong>deux doigts</strong> pour défiler, on les <strong>écarte</strong> ou on les <strong>rapproche</strong> pour zoomer." },
+          { p: "La <strong>molette</strong> est la petite roue entre les deux boutons. On la tourne avec l'index : <strong>vers vous</strong>, la page <strong>descend</strong> ; <strong>vers l'avant</strong> (vers l'écran), elle <strong>remonte</strong>. Avec la touche {Ctrl} enfoncée, la molette <strong>zoome</strong> : vers l'avant on agrandit, vers vous on réduit. Le pointeur doit être au-dessus de la page." },
           { sim: "sourisMolette", titre: "🍽️ Les recettes de la semaine", lignes: [
             "<strong>Lundi</strong> : soupe de légumes. Éplucher les carottes, les pommes de terre et le poireau, les couper en morceaux et les cuire 30 minutes.",
             "<strong>Mardi</strong> : omelette aux champignons. Battre 4 œufs, ajouter les champignons dorés à la poêle, cuire à feu doux.",
@@ -135,7 +135,7 @@ Livret.demarrer({
             missions: [
               { t: "double-cliquez sur le mot <strong>ordinateur</strong>.", attendu: "ordinateur", ok: "Le double-clic sélectionne un mot entier.", aide: "Placez le pointeur au milieu du mot « ordinateur » et cliquez deux fois rapidement." },
               { t: "double-cliquez sur le mot <strong>geste</strong>.", attendu: "geste", ok: "Encore un mot sélectionné d'un double-clic.", aide: "Le mot « geste » est à la fin du premier paragraphe." },
-              { t: "sélectionnez <strong>le clavier et la souris</strong> : cliquez juste avant « le », gardez le bouton enfoncé et glissez jusqu'après « souris ».", attendu: "le clavier et la souris", ok: "Le cliquer-glisser sélectionne exactement les mots voulus.", aide: "Commencez juste avant « le clavier » et arrêtez-vous juste après « souris »." },
+              { t: "sélectionnez les mots <strong>le clavier et la souris</strong> (dans le premier paragraphe). Faites-le en 3 temps :", etapes: ["Placez le pointeur <strong>juste avant</strong> le mot « le », devant « clavier ».", "<strong>Appuyez</strong> avec l'index sur le bouton gauche et <strong>gardez-le enfoncé</strong>.", "Sans lâcher, <strong>faites glisser</strong> la souris vers la droite jusqu'après le mot « souris », puis <strong>relâchez</strong> le bouton."], attendu: "le clavier et la souris", ok: "Le cliquer-glisser sélectionne exactement les mots voulus.", aide: "Commencez juste avant « le clavier » et arrêtez-vous juste après « souris »." },
               { t: "triple-cliquez dans le <strong>deuxième paragraphe</strong> pour le sélectionner en entier.", attendu: "La souris se tient dans le creux de la main, l'index sur le bouton gauche et le majeur sur le bouton droit.", ok: "Le triple-clic sélectionne tout le paragraphe.", aide: "Cliquez trois fois rapidement, n'importe où dans le deuxième paragraphe." }
             ] }
         ] }
