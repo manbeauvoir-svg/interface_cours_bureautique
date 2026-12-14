@@ -9,15 +9,15 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'atelier de la souris</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612141000">
+<link rel="stylesheet" href="livret/livret.css?v=202612141406">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/icones-fichiers.js?v=202612141000"></script>
-<script src="livret/simulations.js?v=202612141000"></script>
-<script src="livret/exercices.js?v=202612141000"></script>
-<script src="livret/export-resultat.js?v=202612141000"></script>
-<script src="livret/livret.js?v=202612141000"></script>
+<script src="livret/icones-fichiers.js?v=202612141406"></script>
+<script src="livret/simulations.js?v=202612141406"></script>
+<script src="livret/exercices.js?v=202612141406"></script>
+<script src="livret/export-resultat.js?v=202612141406"></script>
+<script src="livret/livret.js?v=202612141406"></script>
 <script>
 Livret.demarrer({
   id: "atelier-souris",
@@ -26,7 +26,7 @@ Livret.demarrer({
   icone: "🖱️",
   couleur: "#2563a8",
   pale: "#e7f0fb",
-  accroche: "Six jeux pour s'entraîner pour de vrai : cliquer, double-cliquer, faire un clic droit, glisser-déposer, défiler et sélectionner. Ça marche avec la souris comme avec le pavé tactile.",
+  accroche: "Sept jeux pour s'entraîner pour de vrai avec la souris : cliquer, double-cliquer, faire un clic droit, glisser-déposer, utiliser la molette, sélectionner du texte et un labyrinthe. Sur un portable ? Faites aussi l'atelier du pavé tactile.",
   etapes: [
     {
       titre: "Le clic gauche",
@@ -138,8 +138,24 @@ Livret.demarrer({
               { t: "sélectionnez <strong>le clavier et la souris</strong> : cliquez juste avant « le », gardez le bouton enfoncé et glissez jusqu'après « souris ».", attendu: "le clavier et la souris", ok: "Le cliquer-glisser sélectionne exactement les mots voulus.", aide: "Commencez juste avant « le clavier » et arrêtez-vous juste après « souris »." },
               { t: "triple-cliquez dans le <strong>deuxième paragraphe</strong> pour le sélectionner en entier.", attendu: "La souris se tient dans le creux de la main, l'index sur le bouton gauche et le majeur sur le bouton droit.", ok: "Le triple-clic sélectionne tout le paragraphe.", aide: "Cliquez trois fois rapidement, n'importe où dans le deuxième paragraphe." }
             ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Le labyrinthe",
+      icone: "🌀",
+      resume: "Guider le pointeur avec précision.",
+      ecrans: [
+        { t: "Ne sortez pas du chemin", b: [
+          { p: "Déplacez la souris <strong>doucement</strong>, sans sortir du chemin. Le chemin rétrécit à chaque niveau." },
+          { sim: "labyrinthe", niveaux: [
+            { nom: "Le grand chemin", largeur: 56, chemin: [[8, 80], [8, 20], [50, 20], [50, 75], [90, 75]] },
+            { nom: "Les zigzags", largeur: 40, chemin: [[6, 15], [30, 15], [30, 80], [55, 80], [55, 20], [80, 20], [80, 82], [94, 82]] },
+            { nom: "Le serpent", largeur: 28, chemin: [[6, 85], [6, 12], [25, 12], [25, 60], [45, 60], [45, 12], [65, 12], [65, 85], [90, 85], [90, 15]] }
+          ] }
         ] },
         { t: "Pour aller plus loin", b: [
+          { activite: { fichier: "atelier-pave-tactile", titre: "L'atelier du pavé tactile", texte: "Les mêmes jeux, avec les gestes du pavé tactile.", icone: "💻" } },
           { activite: { fichier: "quiz-souris", titre: "Le quiz de la souris et du pavé tactile", texte: "Les clics, les gestes du pavé tactile et les formes du pointeur.", icone: "❓" } },
           { activite: { fichier: "souris-pave-tactile", titre: "Revoir le guide de la souris et du pavé tactile", texte: "Chaque bouton et chaque zone expliqués.", icone: "🖱️" } }
         ] }

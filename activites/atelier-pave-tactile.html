@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'atelier du pavé tactile</title>
+<link rel="stylesheet" href="livret/livret.css?v=202612141406">
+</head>
+<body>
+<div id="livret"></div>
+<script src="livret/icones-fichiers.js?v=202612141406"></script>
+<script src="livret/simulations.js?v=202612141406"></script>
+<script src="livret/exercices.js?v=202612141406"></script>
+<script src="livret/export-resultat.js?v=202612141406"></script>
+<script src="livret/livret.js?v=202612141406"></script>
+<script>
+Livret.demarrer({
+  id: "atelier-pave-tactile",
+  etiquette: "JEU",
+  titre: "L'atelier du pavé tactile",
+  icone: "💻",
+  couleur: "#2563a8",
+  pale: "#e7f0fb",
+  accroche: "Huit jeux pour s'entraîner pour de vrai sur le pavé tactile d'un ordinateur portable : taper, double-taper, taper à deux doigts, faire glisser, défiler et zoomer à deux doigts, sélectionner, tous les gestes d'un coup et un labyrinthe.",
+  etapes: [
+    {
+      titre: "Le tap",
+      icone: "🎯",
+      resume: "Viser juste et cliquer vite.",
+      ecrans: [
+        { t: "Attrapez les cibles", b: [
+          { p: "Sur le pavé, <strong>un doigt qui glisse</strong> déplace le pointeur. Pour cliquer, on <strong>tape une fois</strong>, légèrement, sans appuyer fort : c'est le <strong>tap</strong>. On peut aussi appuyer en bas à gauche du pavé. Pour bien viser : on glisse, on s'arrête, puis on tape." },
+          { sim: "sourisCibles", nombre: 12, pave: true }
+        ] }
+      ]
+    },
+    {
+      titre: "Le double-tap",
+      icone: "📂",
+      resume: "Deux clics rapides pour ouvrir.",
+      ecrans: [
+        { t: "Ouvrez les bons dossiers", b: [
+          { p: "Sur le Bureau et dans l'Explorateur, <strong>un tap sélectionne</strong> l'icône, <strong>deux taps rapides l'ouvrent</strong> : c'est le double-tap, comme le double-clic. Le doigt ne doit pas glisser entre les deux taps." },
+          { sim: "sourisDouble", pave: true,
+            missions: ["Photos", "Courses.docx", "Budget.xlsx", "Recette.pdf"],
+            fichiers: [
+              ["Photos", "dossier", "📷 Le dossier <strong>Photos</strong> est ouvert : il contient vos images de vacances."],
+              ["Courses.docx", "word", "🛒 <strong>Liste de courses</strong> : pain, lait, pommes, café."],
+              ["Budget.xlsx", "excel", "📊 <strong>Budget du mois</strong> : loyer, courses, transport, loisirs."],
+              ["Recette.pdf", "pdf", "🥞 <strong>Recette des crêpes</strong> : farine, œufs, lait, une pincée de sel."],
+              ["Musique", "musique", "🎵 Votre musique préférée."],
+              ["Corbeille", "corbeille", "🗑️ La Corbeille est vide."]
+            ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Le tap à deux doigts",
+      icone: "📋",
+      resume: "Le menu des options.",
+      ecrans: [
+        { t: "Le menu du clic droit", b: [
+          { p: "Le <strong>clic droit</strong> se fait en touchant le pavé avec <strong>deux doigts en même temps</strong> (l'index et le majeur), ou en appuyant en bas à droite du pavé. Il ouvre le menu : renommer, copier, supprimer…" },
+          { sim: "sourisDroit", pave: true,
+            fichiers: [["Courses.docx", "word"], ["Vacances.jpg", "image"], ["Brouillon.txt", "texte"], ["Photos", "dossier"]],
+            missions: [
+              { t: "renommez <strong>Courses.docx</strong>.", cible: "Courses.docx", action: "Renommer", nouveau: "Liste de courses.docx", ok: "Le fichier s'appelle maintenant « Liste de courses.docx »." },
+              { t: "copiez l'image <strong>Vacances.jpg</strong>.", cible: "Vacances.jpg", action: "Copier", ok: "L'image est copiée : on pourrait maintenant la coller ailleurs." },
+              { t: "supprimez <strong>Brouillon.txt</strong>.", cible: "Brouillon.txt", action: "Supprimer", ok: "Le brouillon est parti dans la Corbeille." },
+              { t: "affichez les <strong>Propriétés</strong> du dossier <strong>Photos</strong>.", cible: "Photos", action: "Propriétés", ok: "Les Propriétés donnent la taille du dossier et sa date de création." },
+              { t: "créez un <strong>nouveau dossier</strong> sur le Bureau (clic droit sur le fond, là où il n'y a rien).", cible: null, action: "Nouveau dossier", ok: "Un nouveau dossier est apparu sur le Bureau." }
+            ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Faire glisser",
+      icone: "✋",
+      resume: "Attraper, déplacer, lâcher.",
+      ecrans: [
+        { t: "Rangez les fichiers", b: [
+          { p: "Deux façons de déplacer avec le pavé :<br>1. <strong>Le pouce et un doigt</strong> : on pointe le fichier, on appuie en bas à gauche du pavé avec le pouce et on <strong>le garde appuyé</strong>, on glisse avec l'index, puis on relâche le pouce sur le dossier.<br>2. <strong>Le double-tap maintenu</strong> : deux taps, et au deuxième on <strong>laisse le doigt posé</strong> et on glisse ; on lève le doigt pour lâcher." },
+          { sim: "sourisGlisser", pave: true,
+            bacs: [["Documents", "dossier"], ["Images", "image"], ["Musique", "musique"], ["Corbeille", "corbeille"]],
+            fichiers: [
+              ["Lettre.docx", "word", 0, "Un fichier Word est un document."],
+              ["CV.pdf", "pdf", 0, "Un PDF est un document."],
+              ["Plage.jpg", "image", 1, "Le .jpg est une photo : elle va dans Images."],
+              ["Anniversaire.png", "image", 1, "Le .png est une image."],
+              ["Chanson.mp3", "musique", 2, "Le .mp3 est un fichier de musique."],
+              ["Vieux brouillon.txt", "texte", 3, "Un vieux brouillon dont on n'a plus besoin va à la Corbeille."]
+            ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Deux doigts : défiler et zoomer",
+      icone: "🔄",
+      resume: "Défiler et zoomer.",
+      ecrans: [
+        { t: "Défilez et zoomez", b: [
+          { p: "Sur le pavé, il n'y a pas de molette : on pose <strong>deux doigts</strong> et on les fait glisser pour monter ou descendre. Pour zoomer, on <strong>écarte</strong> deux doigts ; pour dézoomer, on les <strong>rapproche</strong> (on pince)." },
+          { sim: "sourisMolette", pave: true, titre: "🍽️ Les recettes de la semaine", lignes: [
+            "<strong>Lundi</strong> : soupe de légumes. Éplucher les carottes, les pommes de terre et le poireau, les couper en morceaux et les cuire 30 minutes.",
+            "<strong>Mardi</strong> : omelette aux champignons. Battre 4 œufs, ajouter les champignons dorés à la poêle, cuire à feu doux.",
+            "<strong>Mercredi</strong> : pâtes à la tomate. Faire revenir un oignon, ajouter la sauce tomate et le basilic, servir avec les pâtes.",
+            "<strong>Jeudi</strong> : poulet rôti et haricots verts. Cuire le poulet 1 heure au four, à 200 degrés.",
+            "<strong>Vendredi</strong> : poisson pané et riz. Cuire le riz 12 minutes dans l'eau bouillante salée.",
+            "<strong>Samedi</strong> : pizza maison. Étaler la pâte, ajouter la sauce, le jambon, le fromage, puis 15 minutes au four.",
+            "<strong>Dimanche</strong> : crêpes pour le goûter. Mélanger farine, œufs et lait, laisser reposer une heure.",
+            "<strong>Le conseil du chef</strong> : préparez la liste de courses le samedi, pour toute la semaine.",
+            "<strong>Pour les restes</strong> : une boîte bien fermée, au réfrigérateur, deux jours au plus.",
+            "Vous êtes presque en bas de la page… continuez encore un peu !"
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Sélectionner du texte",
+      icone: "🖍️",
+      resume: "Double-clic, triple-clic, glisser.",
+      ecrans: [
+        { t: "Sélectionnez à la souris", b: [
+          { p: "Pour modifier un texte, on le <strong>sélectionne</strong> d'abord (il devient surligné en bleu). <strong>Double-tap</strong> sur un mot : le mot. <strong>Triple-tap</strong> : tout le paragraphe. Pour choisir exactement ses mots : on garde le pouce appuyé en bas du pavé et on glisse avec l'index (ou double-tap maintenu, puis glisser)." },
+          { sim: "sourisSelection",
+            texte: [
+              "Pour bien démarrer sur un ordinateur, il faut apprivoiser le clavier et la souris. Avec un peu d'entraînement, chaque geste devient naturel.",
+              "La souris se tient dans le creux de la main, l'index sur le bouton gauche et le majeur sur le bouton droit."
+            ],
+            missions: [
+              { t: "faites un double-tap sur le mot <strong>ordinateur</strong>.", attendu: "ordinateur", ok: "Le double-tap sélectionne un mot entier.", aide: "Placez le pointeur au milieu du mot « ordinateur » et tapez deux fois rapidement sur le pavé." },
+              { t: "faites un double-tap sur le mot <strong>geste</strong>.", attendu: "geste", ok: "Encore un mot sélectionné d'un double-tap.", aide: "Le mot « geste » est à la fin du premier paragraphe." },
+              { t: "sélectionnez <strong>le clavier et la souris</strong> : pointez juste avant « le », gardez le pouce appuyé en bas du pavé et glissez l'index jusqu'après « souris ».", attendu: "le clavier et la souris", ok: "Pouce appuyé et index qui glisse : la sélection est exacte.", aide: "Commencez juste avant « le clavier » et arrêtez-vous juste après « souris »." },
+              { t: "faites un triple-tap dans le <strong>deuxième paragraphe</strong> pour le sélectionner en entier.", attendu: "La souris se tient dans le creux de la main, l'index sur le bouton gauche et le majeur sur le bouton droit.", ok: "Le triple-tap sélectionne tout le paragraphe.", aide: "Tapez trois fois rapidement sur le pavé, le pointeur dans le deuxième paragraphe." }
+            ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Tous les gestes d'un coup",
+      icone: "✌️",
+      resume: "Huit gestes à enchaîner.",
+      ecrans: [
+        { t: "Le parcours des gestes", b: [
+          { p: "Pour finir, les huit gestes du pavé tactile, l'un après l'autre : taper, double-taper, deux doigts, défiler, défiler sur le côté, zoomer, dézoomer, faire glisser." },
+          { sim: "paveTactile" }
+        ] }
+      ]
+    },
+    {
+      titre: "Le labyrinthe",
+      icone: "🌀",
+      resume: "Guider le pointeur avec précision.",
+      ecrans: [
+        { t: "Ne sortez pas du chemin", b: [
+          { p: "Glissez <strong>un seul doigt, doucement</strong>, sur le pavé, sans sortir du chemin. Si le doigt arrive au bord du pavé, levez-le et reposez-le : le pointeur ne bouge pas pendant ce temps." },
+          { sim: "labyrinthe", niveaux: [
+            { nom: "Le grand chemin", largeur: 56, chemin: [[8, 80], [8, 20], [50, 20], [50, 75], [90, 75]] },
+            { nom: "Les zigzags", largeur: 40, chemin: [[6, 15], [30, 15], [30, 80], [55, 80], [55, 20], [80, 20], [80, 82], [94, 82]] },
+            { nom: "Le serpent", largeur: 28, chemin: [[6, 85], [6, 12], [25, 12], [25, 60], [45, 60], [45, 12], [65, 12], [65, 85], [90, 85], [90, 15]] }
+          ] }
+        ] },
+        { t: "Pour aller plus loin", b: [
+          { activite: { fichier: "atelier-souris", titre: "L'atelier de la souris", texte: "Les mêmes jeux, avec une souris.", icone: "🖱️" } },
+          { activite: { fichier: "quiz-souris", titre: "Le quiz de la souris et du pavé tactile", texte: "Les clics, les gestes du pavé tactile et les formes du pointeur.", icone: "❓" } },
+          { activite: { fichier: "souris-pave-tactile", titre: "Revoir le guide de la souris et du pavé tactile", texte: "Chaque bouton et chaque zone expliqués.", icone: "🖱️" } }
+        ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

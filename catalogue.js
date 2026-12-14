@@ -53,7 +53,7 @@ const RUBRIQUES = [
     "Vrai ou faux": { icone: "✅", intro: "Des affirmations à juger, avec l'explication." },
     "Trouve l'intrus": { icone: "🕵️", intro: "Quatre propositions, un intrus, sur chaque module." },
     "Mots mêlés": { icone: "🔠", intro: "Le vocabulaire de chaque module caché dans une grille." },
-    "Les jeux": { icone: "🎲", intro: "La souris, les fenêtres et le double écran, Excel, PowerPoint, extensions, icônes, memory, chasse aux fautes, pendu…" }
+    "Les jeux": { icone: "🎲", intro: "La souris, le pavé tactile, les fenêtres et le double écran, Excel, PowerPoint, extensions, icônes, memory, chasse aux fautes, pendu…" }
   } },
   { id: "evaluations", titre: "Évaluations",  icone: "📝", couleur: "#4338ca", intro: "À faire à la demande du formateur.", horsParcours: true, groupes: {
     "L'évaluation générale": { icone: "🎓", intro: "Toutes les thématiques en une seule évaluation." },
@@ -274,12 +274,13 @@ const ACTIVITES = [
   {titre: "Quiz : Internet et communication",description: "Quiz de positionnement, quiz par thème et quiz final, 10 questions au moins.",icone: "🌐",rubrique: "jeux",groupe: "Les quiz des modules",theme: "Internet",fichier: "quiz-internet.html"},
   {titre: "Quiz : Les bonnes pratiques",description: "Quiz de positionnement, quiz par thème et quiz final, 10 questions au moins.",icone: "🛡️",rubrique: "jeux",groupe: "Les quiz des modules",theme: "Sécurité",fichier: "quiz-bonnes-pratiques.html"},
   {titre: "Le quiz de la police",description: "Quinze questions sur le groupe Police de Word.",icone: "🔤",rubrique: "jeux",theme: "Word",fichier: "jeu-police.html",groupe: "Les autres quiz"},
-  {titre: "Quiz : la souris et le pavé tactile",description: "Quel clic choisir, les gestes du pavé tactile et les formes du pointeur.",icone: "🖱️",rubrique: "jeux",theme: "Matériel",fichier: "quiz-souris.html",groupe: "Les autres quiz"},
+  {titre: "Quiz : la souris et le pavé tactile",description: "Un quiz sur la souris, un sur le pavé tactile, puis quel clic choisir, les gestes et les formes du pointeur.",icone: "🖱️",rubrique: "jeux",theme: "Matériel",fichier: "quiz-souris.html",groupe: "Les autres quiz"},
   {titre: "Quiz des raccourcis",description: "Dix questions au hasard sur Windows, les fichiers et Office.",icone: "⌨️",rubrique: "jeux",theme: "Raccourcis",fichier: "quiz-raccourcis.html",groupe: "Les autres quiz"},
   {titre: "L'environnement Windows 11",description: "Un quiz pour vérifier ses repères dans Windows 11.",icone: "🪟",rubrique: "jeux",theme: "Windows",fichier: "quiz-windows-11.html",groupe: "Les autres quiz"},
   {titre: "Quiz du retour de vacances",description: "Se remettre dans le bain après une pause.",icone: "🏖️",rubrique: "jeux",theme: "Révisions",fichier: "quiz-retour-vacances.html",groupe: "Les autres quiz"},
   {titre: "Double écran et fenêtres ancrées",description: "Quiz, jeux pour ancrer ses fenêtres et régler deux écrans, et exercices pratiques.",icone: "🧲",rubrique: "jeux",theme: "Windows",fichier: "fenetres-ecrans.html",groupe: "Les jeux"},
-  {titre: "L'atelier de la souris",description: "Six jeux pour s'entraîner : clic, double-clic, clic droit, glisser-déposer, molette et sélection.",icone: "🖱️",rubrique: "jeux",theme: "Matériel",fichier: "atelier-souris.html",groupe: "Les jeux"},
+  {titre: "L'atelier de la souris",description: "Sept jeux pour s'entraîner avec la souris : clic, double-clic, clic droit, glisser-déposer, molette, sélection et labyrinthe.",icone: "🖱️",rubrique: "jeux",theme: "Matériel",fichier: "atelier-souris.html",groupe: "Les jeux"},
+  {titre: "L'atelier du pavé tactile",description: "Les mêmes jeux sur le pavé tactile : taper, double-taper, deux doigts, faire glisser, défiler, zoomer, sélectionner et labyrinthe.",icone: "💻",rubrique: "jeux",theme: "Matériel",fichier: "atelier-pave-tactile.html",groupe: "Les jeux"},
   {titre: "Le jeu des intitulés du CV",description: "Transformer des phrases de tous les jours en intitulés professionnels.",icone: "✍️",rubrique: "jeux",theme: "CV",fichier: "jeu-cv-intitules.html",groupe: "Les jeux",sections: ["OPTIM"]},
   {titre: "La chasse aux fautes",description: "Cliquer sur chaque mot mal écrit, dans trois textes.",icone: "🔎",rubrique: "jeux",theme: "Français",fichier: "jeu-chasse-fautes.html",groupe: "Les jeux"},
   {titre: "Quel onglet ?",description: "Retrouver l'onglet de chaque commande dans Word, Excel et PowerPoint.",icone: "🎀",rubrique: "jeux",theme: "Ruban",fichier: "jeu-quel-onglet.html",groupe: "Les jeux"},

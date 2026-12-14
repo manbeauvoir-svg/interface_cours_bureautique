@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz : la souris et le pavé tactile</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612141000">
+<link rel="stylesheet" href="livret/livret.css?v=202612141406">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612141000"></script>
-<script src="livret/exercices.js?v=202612141000"></script>
-<script src="livret/export-resultat.js?v=202612141000"></script>
-<script src="livret/livret.js?v=202612141000"></script>
+<script src="livret/simulations.js?v=202612141406"></script>
+<script src="livret/exercices.js?v=202612141406"></script>
+<script src="livret/export-resultat.js?v=202612141406"></script>
+<script src="livret/livret.js?v=202612141406"></script>
 <script>
 Livret.demarrer({
   id: "quiz-souris",
@@ -25,31 +25,47 @@ Livret.demarrer({
   icone: "🖱️",
   couleur: "#2563a8",
   pale: "#e7f0fb",
-  accroche: "Un quiz, puis trois jeux : quel clic choisir, les gestes du pavé tactile et les formes du pointeur.",
+  accroche: "Un quiz sur la souris, un quiz sur le pavé tactile, puis trois jeux : quel clic choisir, les gestes du pavé tactile et les formes du pointeur.",
   etapes: [
     {
-      titre: "Le quiz",
-      icone: "❓",
-      resume: "15 questions sur les clics et les gestes.",
+      titre: "Le quiz de la souris",
+      icone: "🖱️",
+      resume: "10 questions sur la souris.",
       ecrans: [
         { t: "Le quiz de la souris", b: [
           { quiz: [
+            { q: "Comment tient-on la souris ?", r: ["L'index sur le bouton gauche, le majeur sur le bouton droit", "Le pouce sur la molette", "Du bout des doigts, la main levée"], e: "La paume posée sur le corps de la souris, l'index et le majeur sur les deux boutons." },
             { q: "Pour ouvrir un dossier sur le Bureau, on fait…", r: ["un double-clic", "un clic droit", "un seul clic"], e: "Un clic sélectionne le dossier, le double-clic l'ouvre." },
             { q: "Le clic droit sert à…", r: ["afficher un menu d'options", "ouvrir un fichier", "fermer une fenêtre"], e: "Le menu du clic droit propose ce qu'on peut faire : copier, renommer, supprimer…" },
-            { q: "Sur le pavé tactile, taper une fois avec un doigt, c'est…", r: ["un clic gauche", "un clic droit", "un défilement"], e: "Un petit tapotement = un clic gauche." },
-            { q: "Sur le pavé tactile, taper avec deux doigts en même temps, c'est…", r: ["un clic droit", "un double-clic", "un zoom"], e: "Deux doigts ensemble = le clic droit, qui ouvre le menu." },
-            { q: "Pour faire défiler une page avec le pavé tactile, on…", r: ["glisse deux doigts vers le haut ou le bas", "tape trois fois", "appuie longtemps avec un doigt"], e: "Deux doigts qui glissent remplacent la molette." },
             { q: "Pour agrandir l'affichage avec la souris, on…", r: ["maintient {Ctrl} et tourne la molette", "appuie sur la molette", "fait un clic droit"], e: "{Ctrl} + molette vers l'avant = zoom avant." },
             { q: "La souris arrive au bord du tapis. Que faites-vous ?", r: ["Je la soulève et je la repose plus loin", "Je continue hors du tapis", "Je redémarre l'ordinateur"], e: "Quand on soulève la souris, le pointeur ne bouge pas : on peut la recentrer." },
             { q: "Pour déplacer un fichier dans un dossier, on…", r: ["le glisse en gardant le bouton gauche enfoncé, puis on le lâche sur le dossier", "fait un double-clic dessus", "fait un clic droit puis Propriétés"], e: "C'est le glisser-déposer." },
             { q: "Pour sélectionner un seul mot dans Word, le plus rapide est…", r: ["un double-clic sur le mot", "un clic droit sur le mot", "un clic sur la marge"], e: "Double-clic = un mot ; triple-clic = le paragraphe." },
             { q: "Un lien sur une page Internet s'ouvre avec…", r: ["un seul clic", "un double-clic", "un clic droit"], e: "Sur Internet, un seul clic suffit. Le double-clic, c'est pour le Bureau et l'Explorateur." },
-            { q: "Le pointeur devient une petite main 👆 quand…", r: ["il passe sur un lien ou un bouton", "l'ordinateur est en panne", "on écrit du texte"], e: "La main dit : « ici, on peut cliquer »." },
-            { q: "Le pointeur en forme de I indique…", r: ["qu'on peut cliquer pour écrire ou sélectionner du texte", "que l'ordinateur travaille", "qu'on peut agrandir la fenêtre"], e: "C'est le curseur texte, dans Word ou dans une zone à remplir." },
-            { q: "Le cercle bleu qui tourne près du pointeur veut dire…", r: ["l'ordinateur travaille : on patiente", "il faut cliquer plus vite", "la souris est cassée"], e: "On attend sans cliquer partout : sinon, les clics s'accumulent." },
             { q: "Pour choisir plusieurs fichiers séparés, on clique dessus en maintenant…", r: ["{Ctrl}", "{Alt}", "{Échap}"], e: "{Ctrl} + clic ajoute un fichier à la sélection." },
             { q: "Pour choisir tous les fichiers du premier au dernier, on clique sur le premier, puis…", r: ["{Maj} + clic sur le dernier", "{Ctrl} + clic sur le dernier", "double-clic sur le dernier"], e: "{Maj} + clic sélectionne tout ce qui se trouve entre les deux." }
           ], titre: "Le quiz de la souris" }
+        ] }
+      ]
+    },
+    {
+      titre: "Le quiz du pavé tactile",
+      icone: "💻",
+      resume: "10 questions sur le pavé tactile.",
+      ecrans: [
+        { t: "Le quiz du pavé tactile", b: [
+          { quiz: [
+            { q: "Sur le pavé tactile, comment déplace-t-on le pointeur ?", r: ["En glissant un doigt sur le pavé", "En appuyant fort au milieu", "En tapant avec deux doigts"], e: "Un doigt qui glisse = la souris qui bouge." },
+            { q: "Taper une fois avec un doigt, c'est…", r: ["un clic gauche", "un clic droit", "un défilement"], e: "Un petit tapotement = un clic gauche." },
+            { q: "Pour faire un double-clic avec le pavé, on…", r: ["tape deux fois rapidement avec un doigt", "tape avec deux doigts", "glisse deux doigts"], e: "Deux taps rapides, sans faire glisser le doigt." },
+            { q: "Taper avec deux doigts en même temps, c'est…", r: ["un clic droit", "un double-clic", "un zoom"], e: "Deux doigts ensemble = le clic droit, qui ouvre le menu. On peut aussi appuyer en bas à droite du pavé." },
+            { q: "Pour faire défiler une page, on…", r: ["glisse deux doigts vers le haut ou le bas", "tape trois fois", "appuie longtemps avec un doigt"], e: "Deux doigts qui glissent remplacent la molette." },
+            { q: "Pour zoomer, on…", r: ["écarte deux doigts", "tape quatre fois", "glisse un doigt en rond"], e: "Écarter = zoomer ; rapprocher (pincer) = dézoomer." },
+            { q: "Pour déplacer un fichier avec le pavé, on peut…", r: ["garder le pouce appuyé en bas du pavé et glisser avec un autre doigt", "taper deux fois avec deux doigts", "glisser trois doigts"], e: "Autre façon : deux taps, et au deuxième on garde le doigt posé et on glisse." },
+            { q: "Le doigt arrive au bord du pavé, mais le pointeur n'est pas arrivé. Que faites-vous ?", r: ["Je lève le doigt et je le repose plus loin", "J'appuie plus fort", "Je recommence depuis le début"], e: "Quand le doigt est levé, le pointeur ne bouge pas : on reprend où on en était." },
+            { q: "Le pointeur saute tout seul pendant que vous tapez un texte. Pourquoi ?", r: ["La paume de la main frôle le pavé", "Le clavier est cassé", "Le fichier est trop long"], e: "Gardez les mains au-dessus du clavier, ou désactivez le pavé et branchez une souris." },
+            { q: "Où règle-t-on le pavé tactile (vitesse, gestes) ?", r: ["Paramètres > Bluetooth et appareils > Pavé tactile", "Dans Word, menu Fichier", "Dans la Corbeille"], e: "On y règle la vitesse du pointeur, les taps et les gestes à plusieurs doigts." }
+          ], titre: "Le quiz du pavé tactile" }
         ] }
       ]
     },
@@ -110,7 +126,8 @@ Livret.demarrer({
             ["↔ La double flèche", "Agrandir ou rétrécir une fenêtre"],
             ["✥ La croix fléchée", "Déplacer un élément"]
           ], titre: "Reliez chaque pointeur à son message" },
-          { activite: { fichier: "atelier-souris", titre: "Passer à la pratique : l'atelier de la souris", texte: "Six jeux pour cliquer, double-cliquer, glisser-déposer, défiler et sélectionner.", icone: "🖱️" } }
+          { activite: { fichier: "atelier-souris", titre: "Passer à la pratique : l'atelier de la souris", texte: "Sept jeux pour cliquer, double-cliquer, glisser-déposer, défiler, sélectionner et un labyrinthe.", icone: "🖱️" } },
+          { activite: { fichier: "atelier-pave-tactile", titre: "Passer à la pratique : l'atelier du pavé tactile", texte: "Les mêmes jeux avec les gestes du pavé tactile.", icone: "💻" } }
         ] }
       ]
     }

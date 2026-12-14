@@ -1599,7 +1599,7 @@ const Simulations = (() => {
     const nb = o.nombre || 12;
     function accueil() {
       r.replaceChildren(
-        el("div", { class: "mission" }, `🎯 ${nb} cibles vont apparaître l'une après l'autre. Cliquez dessus avec le bouton gauche, le plus vite possible. Elles rapetissent !`),
+        el("div", { class: "mission" }, o.pave ? `🎯 ${nb} cibles vont apparaître l'une après l'autre. Déplacez le pointeur avec un doigt, puis touchez le pavé une fois (un petit tap) pour cliquer dessus. Elles rapetissent !` : `🎯 ${nb} cibles vont apparaître l'une après l'autre. Cliquez dessus avec le bouton gauche, le plus vite possible. Elles rapetissent !`),
         el("div", { class: "souris-aire souris-depart" }, el("button", { class: "btn btn-fort", type: "button", onclick: partie }, "▶ Commencer")));
     }
     function partie() {
@@ -1624,7 +1624,7 @@ const Simulations = (() => {
         setTimeout(() => aire.querySelector(".souris-touche")?.remove(), 450);
         if (n >= nb) {
           const s = Math.round((Date.now() - debut) / 100) / 10;
-          return finPartie(r, ctx, { score: nb, total: nb + rates, unite: "clics réussis", type: "Clic gauche", message: `🌟 ${nb} cibles en ${String(s).replace(".", ",")} secondes${rates ? `, avec ${rates} clic${rates > 1 ? "s" : ""} à côté` : ", sans un seul raté"} ! ⭐`, detail: [{ q: "Cibles touchées", donne: String(nb), ok: true }, { q: "Clics à côté", donne: String(rates), ok: rates === 0, e: "Gardez la souris immobile au moment de cliquer." }], rejouer: accueil });
+          return finPartie(r, ctx, { score: nb, total: nb + rates, unite: o.pave ? "taps réussis" : "clics réussis", type: o.pave ? "Tap" : "Clic gauche", message: `🌟 ${nb} cibles en ${String(s).replace(".", ",")} secondes${rates ? `, avec ${rates} ${o.pave ? "tap" : "clic"}${rates > 1 ? "s" : ""} à côté` : ", sans un seul raté"} ! ⭐`, detail: [{ q: "Cibles touchées", donne: String(nb), ok: true }, { q: o.pave ? "Taps à côté" : "Clics à côté", donne: String(rates), ok: rates === 0, e: o.pave ? "Arrêtez le doigt sur la cible, puis tapez sans glisser." : "Gardez la souris immobile au moment de cliquer." }], rejouer: accueil });
         }
         maj(); place();
       });
@@ -1648,7 +1648,7 @@ const Simulations = (() => {
       const info = el("div", { class: "retour", role: "status" });
       const aire = el("div", { class: "souris-aire souris-bureau" });
       const fenetre = el("div", { class: "souris-fenetre", hidden: true });
-      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${missions.length} : ouvrez <strong>${missions[m]}</strong> par un double-clic.`); };
+      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${missions.length} : ouvrez <strong>${missions[m]}</strong> par un ${o.pave ? "double-tap (deux petits taps rapides sur le pavé)" : "double-clic"}.`); };
       let dernier = { b: null, t: 0 };
       o.fichiers.forEach(([nom, cle, contenu]) => {
         const b = el("button", { class: "souris-icone", type: "button" });
@@ -1656,8 +1656,8 @@ const Simulations = (() => {
         b.addEventListener("click", () => {
           aire.querySelectorAll(".souris-icone").forEach(x => x.classList.toggle("choisi", x === b));
           const t = Date.now();
-          if (dernier.b === b && t - dernier.t > 500 && t - dernier.t < 1600) { info.className = "retour ko"; info.textContent = "Presque ! Les deux clics étaient trop lents. Cliquez deux fois plus vite, sans bouger la souris."; }
-          else if (!aideClic && t - dernier.t > 1600) { aideClic = true; info.className = "retour info"; info.textContent = "Un seul clic sélectionne l'icône (elle devient bleue). Pour ouvrir, faites un double-clic : deux clics rapides, sans bouger."; }
+          if (dernier.b === b && t - dernier.t > 500 && t - dernier.t < 1600) { info.className = "retour ko"; info.textContent = o.pave ? "Presque ! Les deux taps étaient trop lents. Tapez deux fois plus vite, sans faire glisser le doigt." : "Presque ! Les deux clics étaient trop lents. Cliquez deux fois plus vite, sans bouger la souris."; }
+          else if (!aideClic && t - dernier.t > 1600) { aideClic = true; info.className = "retour info"; info.textContent = o.pave ? "Un seul tap sélectionne l'icône (elle devient bleue). Pour ouvrir : deux petits taps rapides, sans faire glisser le doigt." : "Un seul clic sélectionne l'icône (elle devient bleue). Pour ouvrir, faites un double-clic : deux clics rapides, sans bouger."; }
           dernier = { b, t };
         });
         b.addEventListener("dblclick", () => {
@@ -1670,13 +1670,13 @@ const Simulations = (() => {
             return;
           }
           info.className = "retour ok";
-          info.textContent = "✅ Bravo, le double-clic a ouvert « " + nom + " ». Fermez la fenêtre avec la croix ✕.";
+          info.textContent = "✅ Bravo, le " + (o.pave ? "double-tap" : "double-clic") + " a ouvert « " + nom + " ». Fermez la fenêtre avec la croix ✕" + (o.pave ? " (un tap dessus)." : ".");
           detail.push({ q: `Ouvrir ${missions[m]}`, donne: nom, ok: true });
           fenetre.replaceChildren(
             el("div", { class: "souris-fenetre-barre" }, el("span", { html: dessinIcone(cle, "", 18) + " " + nom }), el("button", { type: "button", class: "souris-fermer", "aria-label": "Fermer", onclick: () => {
               fenetre.hidden = true;
               m++;
-              if (m >= missions.length) return finPartie(r, ctx, { score: missions.length, total: missions.length + erreurs, unite: "ouvertures réussies", type: "Double-clic", detail, message: "🌟 Vous maîtrisez le double-clic ! ⭐", rejouer: partie });
+              if (m >= missions.length) return finPartie(r, ctx, { score: missions.length, total: missions.length + erreurs, unite: "ouvertures réussies", type: o.pave ? "Double-tap" : "Double-clic", detail, message: o.pave ? "🌟 Vous maîtrisez le double-tap ! ⭐" : "🌟 Vous maîtrisez le double-clic ! ⭐", rejouer: partie });
               info.className = "retour"; info.textContent = "";
               maj();
             } }, "✕")),
@@ -1715,7 +1715,7 @@ const Simulations = (() => {
           e.stopPropagation();
           menu.hidden = true;
           aire.querySelectorAll(".souris-icone").forEach(x => x.classList.toggle("choisi", x === b));
-          if (!aideGauche) { aideGauche = true; info.className = "retour info"; info.innerHTML = "C'est un clic <strong>gauche</strong> : il sélectionne seulement. Pour le menu, cliquez avec le bouton <strong>droit</strong> (sur le pavé tactile : touchez avec deux doigts en même temps)."; }
+          if (!aideGauche) { aideGauche = true; info.className = "retour info"; info.innerHTML = o.pave ? "C'est un tap à <strong>un</strong> doigt : il sélectionne seulement. Pour le menu, touchez le pavé avec <strong>deux doigts en même temps</strong> (ou appuyez en bas à droite du pavé)." : "C'est un clic <strong>gauche</strong> : il sélectionne seulement. Pour le menu, cliquez avec le bouton <strong>droit</strong> (sur le pavé tactile : touchez avec deux doigts en même temps)."; }
         });
         b.addEventListener("contextmenu", e => { e.preventDefault(); e.stopPropagation(); ouvre(e, nom); });
         icones.set(nom, b);
@@ -1740,7 +1740,7 @@ const Simulations = (() => {
           erreurs++;
           info.className = "retour ko";
           info.innerHTML = !bonneCible
-            ? (x.cible ? `❌ Ce clic droit était sur ${nom ? "« " + nom + " »" : "le fond du bureau"}. Faites le clic droit sur <strong>${x.cible}</strong>.` : "❌ Pour créer un dossier, faites le clic droit sur le <strong>fond du bureau</strong>, là où il n'y a pas d'icône.")
+            ? (x.cible ? `❌ Ce ${o.pave ? "tap à deux doigts" : "clic droit"} était sur ${nom ? "« " + nom + " »" : "le fond du bureau"}. Pointez <strong>${x.cible}</strong>, puis ${o.pave ? "tapez avec deux doigts" : "faites le clic droit"}.` : `❌ Pour créer un dossier, pointez le <strong>fond du bureau</strong>, là où il n'y a pas d'icône, puis ${o.pave ? "tapez avec deux doigts" : "faites le clic droit"}.`)
             : `❌ Le menu est le bon, mais il fallait choisir <strong>${x.action}</strong>.`;
           detail.push({ q: x.t.replace(/<[^>]+>/g, ""), donne: (nom || "Fond du bureau") + " › " + action, bonne: (x.cible || "Fond du bureau") + " › " + x.action, ok: false });
           return;
@@ -1752,7 +1752,7 @@ const Simulations = (() => {
         if (action === "Supprimer") { icones.get(nom).remove(); icones.delete(nom); }
         if (action === "Nouveau dossier") ajoute(["Nouveau dossier", "dossier"]);
         m++;
-        if (m >= missions.length) return setTimeout(() => finPartie(r, ctx, { score: missions.length, total: missions.length + erreurs, unite: "actions réussies", type: "Clic droit", detail, message: "🌟 Le clic droit n'a plus de secret pour vous ! ⭐", rejouer: partie }), 1400);
+        if (m >= missions.length) return setTimeout(() => finPartie(r, ctx, { score: missions.length, total: missions.length + erreurs, unite: "actions réussies", type: o.pave ? "Tap à deux doigts" : "Clic droit", detail, message: o.pave ? "🌟 Le tap à deux doigts n'a plus de secret pour vous ! ⭐" : "🌟 Le clic droit n'a plus de secret pour vous ! ⭐", rejouer: partie }), 1400);
         maj();
       }
       aire.append(menu);
@@ -1778,7 +1778,7 @@ const Simulations = (() => {
       const aire = el("div", { class: "souris-aire souris-glisser" });
       const pile = el("div", { class: "souris-pile" });
       const bacs = el("div", { class: "souris-bacs" });
-      const maj = () => { etat.textContent = `🎯 Rangez chaque fichier dans le bon dossier : maintenez le bouton gauche enfoncé sur le fichier, déplacez-le, puis lâchez. Encore ${fichiers.length - ranges}.`; };
+      const maj = () => { etat.textContent = o.pave ? `🎯 Rangez chaque fichier dans le bon dossier : pointez le fichier, appuyez en bas à gauche du pavé avec le pouce et gardez-le appuyé, glissez avec un autre doigt, puis relâchez le pouce sur le dossier. Encore ${fichiers.length - ranges}.` : `🎯 Rangez chaque fichier dans le bon dossier : maintenez le bouton gauche enfoncé sur le fichier, déplacez-le, puis lâchez. Encore ${fichiers.length - ranges}.`; };
       const zones = o.bacs.map(([nom, cle], k) => {
         const z = el("div", { class: "souris-bac", "data-k": k });
         z.innerHTML = dessinIcone(cle, "📁", 52) + `<strong>${nom}</strong><small>0 fichier</small>`;
@@ -1812,7 +1812,7 @@ const Simulations = (() => {
           f.classList.remove("prise");
           f.style.transform = "";
           zones.forEach(z => z.classList.remove("survol"));
-          if (!bouge) { info.className = "retour info"; info.textContent = "Ce n'était qu'un clic. Gardez le bouton gauche enfoncé pendant que vous déplacez le fichier, puis lâchez-le sur le dossier."; return; }
+          if (!bouge) { info.className = "retour info"; info.textContent = o.pave ? "Ce n'était qu'un tap. Gardez le pouce appuyé en bas du pavé pendant que l'autre doigt glisse (ou : deux taps, et au deuxième gardez le doigt posé et glissez)." : "Ce n'était qu'un clic. Gardez le bouton gauche enfoncé pendant que vous déplacez le fichier, puis lâchez-le sur le dossier."; return; }
           const sous = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains("souris-bac"));
           if (!sous) { info.className = "retour info"; info.textContent = "Le fichier est revenu à sa place : lâchez-le bien au-dessus d'un dossier."; return; }
           const kb = +sous.dataset.k;
@@ -1852,7 +1852,12 @@ const Simulations = (() => {
       let m = 0, zoom = 100;
       const etat = el("div", { class: "mission", role: "status" });
       const info = el("div", { class: "retour", role: "status" });
-      const missions = [
+      const missions = o.pave ? [
+        "Posez <strong>deux doigts</strong> sur le pavé et faites-les glisser pour descendre dans la page jusqu'au trésor 💎, puis tapez dessus.",
+        "Remontez tout en haut de la page avec deux doigts et tapez sur le bouton <strong>⬆ J'y suis</strong>.",
+        "Le pointeur au-dessus de la page, <strong>écartez deux doigts</strong> sur le pavé pour agrandir le texte jusqu'à <strong>150 %</strong>.",
+        "<strong>Rapprochez deux doigts</strong> pour revenir à <strong>100 %</strong>."
+      ] : [
         "Descendez dans la page avec la <strong>molette</strong> (ou en glissant <strong>deux doigts</strong> sur le pavé tactile) jusqu'au trésor 💎, puis cliquez dessus.",
         "Remontez tout en haut de la page et cliquez sur le bouton <strong>⬆ J'y suis</strong>.",
         "La souris au-dessus de la page, agrandissez le texte jusqu'à <strong>150 %</strong> : maintenez {Ctrl} et tournez la molette vers l'avant (sur le pavé tactile : écartez deux doigts).",
@@ -1869,19 +1874,22 @@ const Simulations = (() => {
       contenu.append(tresor);
       page.append(contenu);
       const zoomer = () => { contenu.style.fontSize = zoom + "%"; loupe.textContent = "🔍 " + zoom + " %"; };
-      page.addEventListener("wheel", e => {
+      const surZoom = e => {
+        if (!page.isConnected) { window.removeEventListener("wheel", surZoom); return; }
         if (!e.ctrlKey) return;
         e.preventDefault();
         zoom = Math.max(50, Math.min(250, zoom + (e.deltaY < 0 ? 10 : -10)));
         zoomer();
         if (m === 2 && zoom >= 150) suivante("✅ Le texte est agrandi : {Ctrl} + molette, c'est le zoom.");
         else if (m === 3 && zoom <= 100) suivante("✅ Retour à la taille normale.");
-      }, { passive: false });
+      };
+      // Sur toute la fenêtre : {Ctrl} + molette (ou pincer) zoome la page d'exercice, jamais tout le site.
+      window.addEventListener("wheel", surZoom, { passive: false });
       function suivante(t) {
         info.className = "retour ok";
         info.innerHTML = ctx.riche(t);
         m++;
-        if (m >= missions.length) return setTimeout(() => finPartie(r, ctx, { score: 4, total: 4, unite: "missions réussies", type: "Molette", detail: [{ q: "Descendre avec la molette", ok: true }, { q: "Remonter en haut de la page", ok: true }, { q: "Zoomer avec Ctrl + molette", ok: true }, { q: "Dézoomer", ok: true }], message: "🌟 Défiler et zoomer : c'est acquis ! ⭐", rejouer: partie }), 1200);
+        if (m >= missions.length) return setTimeout(() => finPartie(r, ctx, { score: 4, total: 4, unite: "missions réussies", type: "Molette", detail: [{ q: o.pave ? "Descendre à deux doigts" : "Descendre avec la molette", ok: true }, { q: "Remonter en haut de la page", ok: true }, { q: o.pave ? "Zoomer en écartant deux doigts" : "Zoomer avec Ctrl + molette", ok: true }, { q: o.pave ? "Dézoomer en rapprochant deux doigts" : "Dézoomer", ok: true }], message: o.pave ? "🌟 Défiler et zoomer à deux doigts : c'est acquis ! ⭐" : "🌟 Défiler et zoomer : c'est acquis ! ⭐", rejouer: partie }), 1200);
         maj();
       }
       r.replaceChildren(etat, el("div", { class: "souris-molette" }, loupe, page), info);
@@ -2213,6 +2221,211 @@ const Simulations = (() => {
           el("div", { class: "barre-btn" }, appliquer)),
         info);
       maj();
+    }
+    partie();
+  };
+
+  /* ---------- Le pavé tactile : un parcours de gestes ---------- */
+  // Le navigateur reçoit les gestes du pavé comme ceux d'une souris : tap = clic, deux doigts = clic droit ou défilement, pincer = Ctrl + molette.
+  S.paveTactile = (r, o, ctx) => {
+    const { el } = ctx;
+    const ETAPES = [
+      { titre: "Taper pour cliquer", geste: "☝️ 1 doigt, un petit tap", t: "Touchez <strong>une fois</strong> le pavé avec un doigt sur chaque étoile ⭐ (sans appuyer fort). Il y en a 5." },
+      { titre: "Double-tap pour ouvrir", geste: "☝️☝️ 1 doigt, deux taps rapides", t: "Ouvrez le dossier <strong>Photos</strong> : deux petits taps rapides, sans bouger le doigt." },
+      { titre: "Taper à deux doigts", geste: "✌️ 2 doigts ensemble, un tap", t: "Pointez le fichier <strong>Lettre.docx</strong>, puis touchez le pavé avec <strong>deux doigts en même temps</strong> : c'est le clic droit. Choisissez ensuite <strong>Renommer</strong>." },
+      { titre: "Défiler à deux doigts", geste: "✌️ 2 doigts qui glissent vers le haut ou le bas", t: "Posez deux doigts sur le pavé et faites-les glisser pour descendre jusqu'au 🎁 cadeau, puis tapez dessus." },
+      { titre: "Défiler sur le côté", geste: "✌️ 2 doigts qui glissent vers la gauche ou la droite", t: "Avec deux doigts, glissez sur le côté pour faire défiler les photos jusqu'à la dernière, le 🌈 arc-en-ciel, et tapez dessus." },
+      { titre: "Pincer pour zoomer", geste: "🤏 Écarter ou rapprocher deux doigts", t: "Pointez l'image, puis <strong>écartez deux doigts</strong> sur le pavé pour l'agrandir jusqu'à <strong>200 %</strong>. (Sans pavé : {Ctrl} + molette.)" },
+      { titre: "Revenir à 100 %", geste: "🤏 Rapprocher deux doigts", t: "Maintenant, <strong>rapprochez deux doigts</strong> pour revenir à <strong>100 %</strong>." },
+      { titre: "Faire glisser", geste: "👍 Appuyer avec le pouce + ☝️ glisser avec un doigt", t: "Glissez la photo dans le dossier : appuyez sur le bas du pavé avec le pouce et <strong>gardez-le appuyé</strong>, glissez avec l'autre doigt, puis relâchez au-dessus du dossier. Autre façon : deux taps, et au deuxième, on garde le doigt posé et on glisse." }
+    ];
+    function partie() {
+      let k = 0, erreurs = 0;
+      const detail = [];
+      const etat = el("div", { class: "mission", role: "status" });
+      const geste = el("div", { class: "pave-geste" });
+      const info = el("div", { class: "retour", role: "status" });
+      const aire = el("div", { class: "souris-aire pave-aire" });
+      const reussi = texte => {
+        detail.push({ q: ETAPES[k].titre, ok: true });
+        info.className = "retour ok";
+        info.innerHTML = ctx.riche("✅ " + texte);
+        k++;
+        if (k >= ETAPES.length) return setTimeout(() => finPartie(r, ctx, { score: ETAPES.length, total: ETAPES.length + erreurs, unite: "gestes réussis", type: "Pavé tactile", detail, message: "🌟 Vous maîtrisez les gestes du pavé tactile ! ⭐", rejouer: partie }), 1200);
+        setTimeout(montre, 900);
+      };
+      const conseil = (texte, compte = true) => { if (compte) erreurs++; info.className = compte ? "retour ko" : "retour info"; info.innerHTML = ctx.riche(texte); };
+      let zoom = 100;
+      function montre() {
+        const x = ETAPES[k];
+        etat.innerHTML = ctx.riche(`🎯 Geste ${k + 1} / ${ETAPES.length} : ${x.titre}`);
+        geste.innerHTML = ctx.riche(`<b>${x.geste}</b><span>${x.t}</span>`);
+        info.className = "retour"; info.textContent = "";
+        aire.className = "souris-aire pave-aire";
+        aire.replaceChildren();
+        aire.oncontextmenu = null;
+        if (k === 0) {
+          let reste = 5;
+          const place = b => { b.style.left = (8 + Math.random() * 80) + "%"; b.style.top = (10 + Math.random() * 72) + "%"; };
+          const b = el("button", { class: "pave-etoile", type: "button", "aria-label": "Étoile" }, "⭐");
+          b.addEventListener("click", () => { reste--; if (reste <= 0) reussi("Un petit tap = un clic gauche."); else { info.className = "retour info"; info.textContent = `Bien ! Encore ${reste}.`; place(b); } });
+          place(b);
+          aire.append(b);
+        } else if (k === 1) {
+          aire.classList.add("souris-bureau");
+          let dernier = 0;
+          ["Photos", "Musique", "Documents"].forEach(nom => {
+            const b = el("button", { class: "souris-icone", type: "button" });
+            b.innerHTML = dessinIcone(nom === "Musique" ? "musique" : "dossier", "", 48) + `<span>${nom}</span>`;
+            b.addEventListener("click", () => {
+              aire.querySelectorAll(".souris-icone").forEach(i => i.classList.toggle("choisi", i === b));
+              const t = Date.now();
+              if (nom === "Photos" && t - dernier > 500 && t - dernier < 1600) conseil("Presque : les deux taps étaient trop lents. Tapez deux fois plus vite.", false);
+              else if (t - dernier > 1600) conseil("Un seul tap sélectionne seulement. Pour ouvrir : deux taps rapides.", false);
+              dernier = t;
+            });
+            b.addEventListener("dblclick", () => { if (nom === "Photos") reussi("Deux taps rapides = un double-clic : le dossier est ouvert."); else conseil(`Vous avez ouvert « ${nom} ». C'est <strong>Photos</strong> qu'il faut ouvrir.`); });
+            aire.append(b);
+          });
+        } else if (k === 2) {
+          aire.classList.add("souris-bureau");
+          const menu = el("div", { class: "souris-menu", hidden: true });
+          [["Lettre.docx", "word"], ["Vacances.jpg", "image"]].forEach(([nom, cle]) => {
+            const b = el("button", { class: "souris-icone", type: "button" });
+            b.innerHTML = dessinIcone(cle, "", 48) + `<span>${nom}</span>`;
+            b.addEventListener("click", e => { e.stopPropagation(); menu.hidden = true; conseil("Ça, c'est un tap à <strong>un</strong> doigt : il sélectionne. Pour le menu, tapez avec <strong>deux doigts en même temps</strong>.", false); });
+            b.addEventListener("contextmenu", e => {
+              e.preventDefault(); e.stopPropagation();
+              if (nom !== "Lettre.docx") { conseil("Bon geste, mais sur le mauvais fichier : pointez <strong>Lettre.docx</strong>."); return; }
+              menu.replaceChildren(...["Ouvrir", "Copier", "Renommer", "Supprimer", "Propriétés"].map(a => el("button", { type: "button", onclick: ev => {
+                ev.stopPropagation(); menu.hidden = true;
+                if (a === "Renommer") { b.querySelector("span").textContent = "Lettre de motivation.docx"; reussi("Deux doigts = un clic droit, et son menu."); }
+                else conseil(`Le menu est bien ouvert, mais il fallait choisir <strong>Renommer</strong>.`);
+              } }, a)));
+              const box = aire.getBoundingClientRect();
+              menu.hidden = false;
+              menu.style.left = Math.min(e.clientX - box.left, box.width - 190) + "px";
+              menu.style.top = Math.min(e.clientY - box.top, box.height - 200) + "px";
+            });
+            aire.append(b);
+          });
+          aire.append(menu);
+          aire.oncontextmenu = e => e.preventDefault();
+          aire.onclick = () => { menu.hidden = true; };
+        } else if (k === 3) {
+          const page = el("div", { class: "pave-defile" });
+          for (let i = 1; i <= 14; i++) page.append(el("p", {}, `Ligne ${i} : continuez à glisser vers le bas avec deux doigts… 👇`));
+          page.append(el("button", { class: "souris-tresor", type: "button", onclick: () => reussi("Deux doigts qui glissent = la molette.") }, "🎁 Le cadeau !"));
+          aire.classList.add("pave-plein");
+          aire.append(page);
+        } else if (k === 4) {
+          const bande = el("div", { class: "pave-bande" });
+          ["🏖️", "🏔️", "🌻", "🐶", "🍰", "🚲", "🎈", "🌙", "🍉"].forEach(e => bande.append(el("button", { class: "pave-photo", type: "button", onclick: () => conseil("Continuez à glisser sur le côté : l'arc-en-ciel est tout au bout.", false) }, e)));
+          bande.append(el("button", { class: "pave-photo dernier", type: "button", onclick: () => reussi("Deux doigts sur le côté = défiler vers la gauche ou la droite.") }, "🌈"));
+          aire.classList.add("pave-plein", "pave-centre");
+          aire.append(bande, el("p", { class: "pave-astuce" }, "↔️ Sans pavé tactile : {Maj} + molette fait défiler sur le côté."));
+          aire.querySelector(".pave-astuce").innerHTML = ctx.riche(aire.querySelector(".pave-astuce").textContent);
+        } else if (k === 5 || k === 6) {
+          const loupe = el("div", { class: "souris-loupe" }, "🔍 " + zoom + " %");
+          const img = el("div", { class: "pave-image", style: `font-size:${zoom * 0.9}px` }, "🦋");
+          aire.classList.add("pave-centre");
+          aire.append(loupe, img);
+          const surZoom = e => {
+            if (!aire.isConnected || (k !== 5 && k !== 6)) { window.removeEventListener("wheel", surZoom); return; }
+            if (!e.ctrlKey && !aire.contains(e.target)) return;
+            if (!e.ctrlKey) { if (Math.abs(e.deltaY) > 0) conseil("C'est un défilement. Pour zoomer, <strong>écartez</strong> ou <strong>rapprochez</strong> deux doigts (ou {Ctrl} + molette).", false); return; }
+            e.preventDefault();
+            zoom = Math.max(50, Math.min(300, Math.round(zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08))));
+            loupe.textContent = "🔍 " + zoom + " %";
+            img.style.fontSize = zoom * 0.9 + "px";
+            if (k === 5 && zoom >= 200) reussi("Écarter deux doigts = zoomer.");
+            else if (k === 6 && zoom <= 100) { zoom = 100; reussi("Rapprocher deux doigts = dézoomer."); }
+          };
+          // Sur toute la fenêtre : même si le pointeur est à côté de l'image, la page ne zoome pas et ne saute pas.
+          window.addEventListener("wheel", surZoom, { passive: false });
+        } else if (k === 7) {
+          aire.classList.add("pave-glisse");
+          const photo = el("div", { class: "souris-fichier", role: "button", "aria-label": "Plage.jpg" });
+          photo.innerHTML = dessinIcone("image", "🖼️", 44) + "<span>Plage.jpg</span>";
+          const dossier = el("div", { class: "souris-bac" });
+          dossier.innerHTML = dessinIcone("dossier", "📁", 56) + "<strong>Images</strong>";
+          let depart = null, bouge = false;
+          photo.addEventListener("pointerdown", e => { if (e.button !== 0) return; e.preventDefault(); photo.setPointerCapture(e.pointerId); depart = { x: e.clientX, y: e.clientY }; bouge = false; photo.classList.add("prise"); });
+          photo.addEventListener("pointermove", e => {
+            if (!depart) return;
+            const dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+            if (Math.abs(dx) + Math.abs(dy) > 4) bouge = true;
+            photo.style.transform = `translate(${dx}px, ${dy}px)`;
+            const sous = document.elementsFromPoint(e.clientX, e.clientY).includes(dossier);
+            dossier.classList.toggle("survol", sous);
+          });
+          photo.addEventListener("pointerup", e => {
+            if (!depart) return;
+            depart = null; photo.classList.remove("prise"); photo.style.transform = ""; dossier.classList.remove("survol");
+            if (!bouge) { conseil("Ce n'était qu'un tap. Gardez le bouton (ou le doigt) appuyé pendant que vous glissez.", false); return; }
+            if (document.elementsFromPoint(e.clientX, e.clientY).includes(dossier)) { photo.remove(); dossier.classList.add("recu"); reussi("Appuyer, glisser, relâcher : la photo est rangée."); }
+            else conseil("La photo est revenue : relâchez-la bien au-dessus du dossier.", false);
+          });
+          aire.append(photo, dossier);
+        }
+      }
+      r.replaceChildren(etat, geste, aire, info);
+      montre();
+    }
+    partie();
+  };
+
+  /* ---------- Le labyrinthe : guider le pointeur sans sortir du chemin ---------- */
+  // o.niveaux : [{ nom, largeur, chemin: [[x, y], …] }] en % de l'aire ; le chemin relie les points par des segments droits.
+  S.labyrinthe = (r, o, ctx) => {
+    const { el } = ctx;
+    function partie() {
+      let n = 0, sorties = 0;
+      const detail = [];
+      const etat = el("div", { class: "mission", role: "status" });
+      const info = el("div", { class: "retour", role: "status" });
+      const aire = el("div", { class: "souris-aire laby" });
+      function niveau() {
+        const x = o.niveaux[n];
+        let actif = false, sortiesNiveau = 0;
+        etat.innerHTML = ctx.riche(`🎯 Niveau ${n + 1} / ${o.niveaux.length} : ${x.nom}. Posez le pointeur sur 🟢 <strong>Départ</strong>, puis suivez le chemin jusqu'à 🏁 <strong>Arrivée</strong> sans en sortir.`);
+        aire.replaceChildren();
+        const segs = [];
+        for (let i = 0; i < x.chemin.length - 1; i++) {
+          const [x1, y1] = x.chemin[i], [x2, y2] = x.chemin[i + 1];
+          const s = el("div", { class: "laby-seg", style: `left:calc(${Math.min(x1, x2)}% - ${x.largeur / 2}px);top:calc(${Math.min(y1, y2)}% - ${x.largeur / 2}px);width:calc(${Math.abs(x2 - x1)}% + ${x.largeur}px);height:calc(${Math.abs(y2 - y1)}% + ${x.largeur}px)` });
+          segs.push(s);
+          aire.append(s);
+        }
+        const [dx, dy] = x.chemin[0], [ax, ay] = x.chemin[x.chemin.length - 1];
+        const depart = el("div", { class: "laby-bout depart", style: `left:${dx}%;top:${dy}%;width:${x.largeur + 14}px;height:${x.largeur + 14}px` }, "🟢");
+        const arrivee = el("div", { class: "laby-bout arrivee", style: `left:${ax}%;top:${ay}%;width:${x.largeur + 14}px;height:${x.largeur + 14}px` }, "🏁");
+        aire.append(depart, arrivee);
+        depart.addEventListener("pointerenter", () => { if (!actif) { actif = true; aire.classList.add("actif"); info.className = "retour info"; info.textContent = "C'est parti ! Doucement…"; } });
+        arrivee.addEventListener("pointerenter", () => {
+          if (!actif) return;
+          actif = false; aire.classList.remove("actif");
+          detail.push({ q: x.nom, ok: sortiesNiveau === 0, e: sortiesNiveau ? `${sortiesNiveau} sortie${sortiesNiveau > 1 ? "s" : ""} du chemin avant de réussir.` : "" });
+          info.className = "retour ok";
+          info.textContent = sortiesNiveau ? `✅ Arrivé ! (${sortiesNiveau} sortie${sortiesNiveau > 1 ? "s" : ""} du chemin)` : "✅ Arrivé sans sortir du chemin, bravo !";
+          n++;
+          if (n >= o.niveaux.length) return setTimeout(() => finPartie(r, ctx, { score: detail.filter(d => d.ok).length, total: detail.length, unite: "niveaux sans sortir du chemin", type: "Labyrinthe", detail, message: "🌟 Quelle précision ! Le pointeur vous obéit. ⭐", rejouer: partie }), 1200);
+          setTimeout(niveau, 1000);
+        });
+        aire.onpointermove = e => {
+          if (!actif) return;
+          const sur = document.elementsFromPoint(e.clientX, e.clientY).some(m => segs.includes(m) || m === depart || m === arrivee);
+          if (!sur) {
+            actif = false; sorties++; sortiesNiveau++;
+            aire.classList.remove("actif");
+            aire.classList.add("rate"); setTimeout(() => aire.classList.remove("rate"), 300);
+            info.className = "retour ko";
+            info.textContent = "💥 Oups, sorti du chemin ! Revenez sur 🟢 Départ pour recommencer. Astuce : bougez lentement.";
+          }
+        };
+      }
+      r.replaceChildren(etat, aire, info);
+      niveau();
     }
     partie();
   };

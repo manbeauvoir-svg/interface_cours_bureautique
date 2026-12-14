@@ -636,3 +636,24 @@ ul.liste li { margin-bottom: 6px; }
 .anc-tache:hover { background: #d0d9e4; }
 .anc-aide { margin: 0 0 8px; font-size: .92rem; color: var(--doux); }
 .anc-plan { position: absolute; left: 0; right: 0; top: 0; bottom: max(9%, 16px); }
+
+/* Spécial pavé tactile et labyrinthe */
+.pave-geste { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; padding: 9px 12px; border-radius: 11px; background: var(--bleu-pale); }
+.pave-geste b { font-size: 1.15rem; }
+.pave-aire { height: 300px; }
+.pave-plein { overflow: visible; }
+.pave-centre { display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
+.pave-etoile { position: absolute; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: #fff3cf; font-size: 30px; cursor: pointer; box-shadow: 0 3px 8px #0003; }
+.pave-defile { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 10px 16px; background: #fff; border-radius: 12px; }
+.pave-bande { display: flex; gap: 12px; width: 100%; padding: 14px; overflow-x: auto; overscroll-behavior: contain; }
+.pave-photo { flex: 0 0 150px; height: 150px; border: 2px solid #c8d1d6; border-radius: 12px; background: #fff; font-size: 70px; cursor: pointer; }
+.pave-photo.dernier { border-color: var(--soleil-bord); background: var(--jaune-pale); }
+.pave-astuce { margin: 4px 0 0; font-size: .9rem; color: var(--doux); }
+.pave-image { line-height: 1; transition: font-size .08s; user-select: none; }
+.pave-glisse { display: flex; justify-content: space-around; align-items: center; }
+.laby { height: 340px; background: #1f2933; cursor: crosshair; }
+.laby-seg { position: absolute; background: #e6edf3; border-radius: 6px; }
+.laby.actif .laby-seg { background: #d3f0dd; }
+.laby.rate { background: #7f1d1d; }
+.laby-bout { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 1.2rem; box-shadow: 0 0 0 3px #ffffff80; }
+.laby-bout.arrivee { background: #fff3cf; }
