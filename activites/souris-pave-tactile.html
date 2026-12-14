@@ -84,6 +84,17 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
   padding: 2px 8px; margin-top: 5px; font-weight: 700;
 }
 
+/* ══ CE QU'IL FAUT SAVOIR ══ */
+.savoir { display: flex; flex-wrap: wrap; gap: 14px; width: 100%; max-width: 860px; margin-top: 16px; }
+.savoir section { flex: 1 1 300px; padding: 12px 16px; border: 1.5px solid #c8d8f0; border-radius: 12px; background: #fff; }
+.savoir h2 { font-size: 15px; color: #17324d; margin-bottom: 8px; }
+.savoir ul { list-style: none; display: grid; gap: 4px; }
+.savoir li { display: flex; gap: 8px; padding: 5px 8px; border-radius: 8px; font-size: 13px; line-height: 1.45; color: #333; transition: background .15s; }
+.savoir li > span:first-child { flex: 0 0 22px; text-align: center; }
+.savoir li b { color: #111; }
+.savoir li.vu { background: #fff3cf; }
+.savoir kbd { display: inline-block; padding: 0 5px; border: 1px solid #b8c2cc; border-bottom-width: 2px; border-radius: 4px; background: #f7f9fb; font: 600 .95em "Segoe UI", sans-serif; }
+
 /* ══ S'ENTRAÎNER ══ */
 .entrainer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px; width: 100%; max-width: 860px; }
 .entrainer a { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border: 2px solid #3a7bd5; border-radius: 12px; background: #fff; color: #17324d; text-decoration: none; font-size: 22px; }
@@ -119,13 +130,17 @@ kbd { display: inline-block; padding: 0 6px; border: 1px solid #b8c2cc; border-b
 
 /* ══ ZONES HOVER ══ */
 .mouse-zone, .pad-zone { cursor: pointer; transition: opacity .15s; }
+#svg-mouse :not(.mouse-zone), #svg-pad :not(.pad-zone) { pointer-events: none; }
+#svg-mouse .mouse-zone, #svg-pad .pad-zone { pointer-events: auto; }
+.info-text kbd { display: inline-block; padding: 0 5px; border: 1px solid #b8c2cc; border-bottom-width: 2px; border-radius: 4px; background: #f7f9fb; font: 600 .95em "Segoe UI", sans-serif; }
+.info-panel { align-items: flex-start; }
 .mouse-zone:hover, .pad-zone:hover { opacity: 0.82; }
 </style>
 </head>
 <body>
 
 <h1>Souris &amp; Pavé tactile — guide interactif</h1>
-<p class="subtitle">Passez la souris sur chaque zone pour découvrir son rôle et ses fonctionnalités.</p>
+<p class="subtitle">Passez la souris sur une zone du dessin : les lignes qui en parlent s'allument en dessous.</p>
 
 <div class="two-cols">
 
@@ -330,12 +345,34 @@ kbd { display: inline-block; padding: 0 6px; border: 1px solid #b8c2cc; border-b
 </div>
 
 <!-- BARRE INFO -->
-<div class="info-panel" id="info-panel">
-  <div class="info-icon" id="info-icon">👆</div>
-  <div class="info-text" id="info-text">
-    <strong>Passez la souris sur une zone pour en savoir plus</strong>
-    Survolez le bouton gauche, le bouton droit, la molette, le corps de la souris ou les zones du pavé tactile.
-  </div>
+<!-- CE QU'IL FAUT SAVOIR : toujours visible, les réponses du quiz y sont toutes -->
+<div class="savoir">
+  <section>
+    <h2>🖱️ La souris</h2>
+    <ul>
+      <li data-zone="mz-body"><span aria-hidden="true">✋</span><span><b>Tenir la souris</b> : la paume posée dessus, l'index sur le bouton gauche, le majeur sur le bouton droit.</span></li>
+      <li data-zone="mz-left"><span aria-hidden="true">👆</span><span><b>Un clic</b> (bouton gauche) : sélectionner, appuyer sur un bouton, ouvrir un lien Internet.</span></li>
+      <li data-zone="mz-left"><span aria-hidden="true">👆👆</span><span><b>Un double-clic</b> : ouvrir un fichier ou un dossier du Bureau ou de l'Explorateur. Dans un texte : sélectionner un mot.</span></li>
+      <li data-zone="mz-right"><span aria-hidden="true">📋</span><span><b>Un clic droit</b> : ouvrir le menu (copier, renommer, supprimer…).</span></li>
+      <li data-zone="mz-left"><span aria-hidden="true">✊</span><span><b>Glisser-déposer</b> : garder le bouton gauche enfoncé, déplacer, puis lâcher sur le dossier.</span></li>
+      <li data-zone="mz-wheel"><span aria-hidden="true">🔄</span><span><b>La molette</b> : faire défiler la page. <kbd>Ctrl</kbd> + molette : zoomer ou dézoomer.</span></li>
+      <li data-zone="mz-body"><span aria-hidden="true">↕️</span><span><b>Au bord du tapis</b> : soulever la souris et la reposer plus loin.</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>💻 Le pavé tactile</h2>
+    <ul>
+      <li data-zone="pz-surface"><span aria-hidden="true">☝️</span><span><b>Un doigt qui glisse</b> : déplacer le pointeur.</span></li>
+      <li data-zone="pz-surface"><span aria-hidden="true">👆</span><span><b>Un tap</b> (toucher une fois, sans appuyer fort) : un clic gauche. <b>Deux taps rapides</b> : un double-clic.</span></li>
+      <li data-zone="pz-right"><span aria-hidden="true">✌️</span><span><b>Un tap à deux doigts</b> en même temps (ou appuyer en bas à droite) : un clic droit.</span></li>
+      <li data-zone="pz-scroll"><span aria-hidden="true">↕️</span><span><b>Deux doigts qui glissent</b> : faire défiler la page.</span></li>
+      <li data-zone="pz-scroll"><span aria-hidden="true">🤏</span><span><b>Écarter deux doigts</b> : zoomer. <b>Les rapprocher</b> : dézoomer.</span></li>
+      <li data-zone="pz-left"><span aria-hidden="true">👍</span><span><b>Faire glisser un fichier</b> : garder le pouce appuyé en bas à gauche du pavé et glisser avec un autre doigt.</span></li>
+      <li data-zone="pz-surface"><span aria-hidden="true">🔁</span><span><b>Au bord du pavé</b> : lever le doigt et le reposer plus loin.</span></li>
+      <li data-zone="pz-surface"><span aria-hidden="true">⚠️</span><span><b>Le pointeur saute</b> pendant qu'on écrit : la paume frôle le pavé. Gardez les mains au-dessus du clavier.</span></li>
+      <li data-zone="pz-surface"><span aria-hidden="true">⚙️</span><span><b>Régler le pavé</b> : Paramètres › Bluetooth et appareils › Pavé tactile.</span></li>
+    </ul>
+  </section>
 </div>
 
 <!-- S'ENTRAÎNER -->
@@ -345,32 +382,30 @@ kbd { display: inline-block; padding: 0 6px; border: 1px solid #b8c2cc; border-b
   <a href="../index.html#/atelier-pave-tactile" target="_top">💻 <strong>L'atelier du pavé tactile</strong><small>Les mêmes jeux avec les gestes du pavé</small></a>
 </div>
 
-<script src="livret/export-resultat.js?v=202612141414"></script>
-<script src="livret/resultat-activite.js?v=202612141414"></script>
+<script src="livret/export-resultat.js?v=202612141420"></script>
+<script src="livret/resultat-activite.js?v=202612141420"></script>
 <script>
 // Le quiz de la souris et du pavé tactile : il s'ouvre ici, sans changer de page.
 (function () {
   var QUESTIONS = [
-  { q: "Comment tient-on la souris ?", r: ["L'index sur le bouton gauche, le majeur sur le bouton droit", "Le pouce sur la molette", "Du bout des doigts, la main levée"], e: "La paume posée sur le corps de la souris, l'index et le majeur sur les deux boutons." },
-  { q: "Pour ouvrir un dossier sur le Bureau, on fait…", r: ["un double-clic", "un clic droit", "un seul clic"], e: "Un clic sélectionne le dossier, le double-clic l'ouvre." },
-  { q: "Le clic droit sert à…", r: ["afficher un menu d'options", "ouvrir un fichier", "fermer une fenêtre"], e: "Le menu du clic droit propose ce qu'on peut faire : copier, renommer, supprimer…" },
-  { q: "Pour agrandir l'affichage avec la souris, on…", r: ["maintient {Ctrl} et tourne la molette", "appuie sur la molette", "fait un clic droit"], e: "{Ctrl} + molette vers l'avant = zoom avant." },
-  { q: "La souris arrive au bord du tapis. Que faites-vous ?", r: ["Je la soulève et je la repose plus loin", "Je continue hors du tapis", "Je redémarre l'ordinateur"], e: "Quand on soulève la souris, le pointeur ne bouge pas : on peut la recentrer." },
-  { q: "Pour déplacer un fichier dans un dossier, on…", r: ["le glisse en gardant le bouton gauche enfoncé, puis on le lâche sur le dossier", "fait un double-clic dessus", "fait un clic droit puis Propriétés"], e: "C'est le glisser-déposer." },
-  { q: "Pour sélectionner un seul mot dans Word, le plus rapide est…", r: ["un double-clic sur le mot", "un clic droit sur le mot", "un clic sur la marge"], e: "Double-clic = un mot ; triple-clic = le paragraphe." },
-  { q: "Un lien sur une page Internet s'ouvre avec…", r: ["un seul clic", "un double-clic", "un clic droit"], e: "Sur Internet, un seul clic suffit. Le double-clic, c'est pour le Bureau et l'Explorateur." },
-  { q: "Pour choisir plusieurs fichiers séparés, on clique dessus en maintenant…", r: ["{Ctrl}", "{Alt}", "{Échap}"], e: "{Ctrl} + clic ajoute un fichier à la sélection." },
-  { q: "Pour choisir tous les fichiers du premier au dernier, on clique sur le premier, puis…", r: ["{Maj} + clic sur le dernier", "{Ctrl} + clic sur le dernier", "double-clic sur le dernier"], e: "{Maj} + clic sélectionne tout ce qui se trouve entre les deux." },
-  { q: "Sur le pavé tactile, comment déplace-t-on le pointeur ?", r: ["En glissant un doigt sur le pavé", "En appuyant fort au milieu", "En tapant avec deux doigts"], e: "Un doigt qui glisse = la souris qui bouge." },
-  { q: "Taper une fois avec un doigt, c'est…", r: ["un clic gauche", "un clic droit", "un défilement"], e: "Un petit tapotement = un clic gauche." },
-  { q: "Pour faire un double-clic avec le pavé, on…", r: ["tape deux fois rapidement avec un doigt", "tape avec deux doigts", "glisse deux doigts"], e: "Deux taps rapides, sans faire glisser le doigt." },
-  { q: "Taper avec deux doigts en même temps, c'est…", r: ["un clic droit", "un double-clic", "un zoom"], e: "Deux doigts ensemble = le clic droit, qui ouvre le menu. On peut aussi appuyer en bas à droite du pavé." },
-  { q: "Pour faire défiler une page, on…", r: ["glisse deux doigts vers le haut ou le bas", "tape trois fois", "appuie longtemps avec un doigt"], e: "Deux doigts qui glissent remplacent la molette." },
-  { q: "Pour zoomer, on…", r: ["écarte deux doigts", "tape quatre fois", "glisse un doigt en rond"], e: "Écarter = zoomer ; rapprocher (pincer) = dézoomer." },
-  { q: "Pour déplacer un fichier avec le pavé, on peut…", r: ["garder le pouce appuyé en bas du pavé et glisser avec un autre doigt", "taper deux fois avec deux doigts", "glisser trois doigts"], e: "Autre façon : deux taps, et au deuxième on garde le doigt posé et on glisse." },
-  { q: "Le doigt arrive au bord du pavé, mais le pointeur n'est pas arrivé. Que faites-vous ?", r: ["Je lève le doigt et je le repose plus loin", "J'appuie plus fort", "Je recommence depuis le début"], e: "Quand le doigt est levé, le pointeur ne bouge pas : on reprend où on en était." },
-  { q: "Le pointeur saute tout seul pendant que vous tapez un texte. Pourquoi ?", r: ["La paume de la main frôle le pavé", "Le clavier est cassé", "Le fichier est trop long"], e: "Gardez les mains au-dessus du clavier, ou désactivez le pavé et branchez une souris." },
-  { q: "Où règle-t-on le pavé tactile (vitesse, gestes) ?", r: ["Paramètres > Bluetooth et appareils > Pavé tactile", "Dans Word, menu Fichier", "Dans la Corbeille"], e: "On y règle la vitesse du pointeur, les taps et les gestes à plusieurs doigts." }
+  { q: "Vous posez la main sur la souris. Où placez-vous vos doigts ?", r: ["L'index sur le bouton gauche, le majeur sur le bouton droit, la paume sur le corps de la souris", "Le pouce sur la molette et les autres doigts levés", "Tous les doigts sur le bouton gauche"], e: "La paume posée sur la souris, l'index sur le bouton gauche, le majeur sur le bouton droit." },
+  { q: "Sur le Bureau, vous voulez ouvrir le dossier « Photos ». Avec l'index, sur le bouton gauche de la souris, vous faites…", r: ["un double-clic : deux clics rapides", "un seul clic", "un clic sur le bouton droit"], e: "Un clic sélectionne le dossier, le double-clic l'ouvre." },
+  { q: "Vous appuyez avec le majeur sur le bouton droit de la souris, au-dessus d'un fichier. Que se passe-t-il ?", r: ["Un menu s'ouvre : copier, renommer, supprimer…", "Le fichier s'ouvre", "La fenêtre se ferme"], e: "C'est le clic droit : il ouvre le menu des actions possibles sur le fichier." },
+  { q: "Le texte d'une page Internet est trop petit. Avec la souris, comment l'agrandir ?", r: ["Maintenir {Ctrl} enfoncée avec la main gauche et tourner la molette vers l'avant avec l'index", "Appuyer sur la molette", "Faire un clic droit sur le texte"], e: "{Ctrl} + molette vers l'avant = zoom avant ; vers vous = zoom arrière." },
+  { q: "Vous déplacez la souris vers la droite, mais elle arrive au bord du tapis alors que le pointeur n'est pas arrivé. Que faites-vous ?", r: ["Je soulève la souris et je la repose plus à gauche sur le tapis, puis je continue", "Je continue à la glisser hors du tapis", "Je redémarre l'ordinateur"], e: "Quand on soulève la souris, le pointeur ne bouge pas : on peut la recentrer." },
+  { q: "Vous voulez mettre un fichier dans un dossier avec la souris. Comment faites-vous ?", r: ["J'appuie avec l'index sur le bouton gauche, je le garde enfoncé en déplaçant la souris jusqu'au dossier, puis je lâche", "Je fais un double-clic sur le fichier", "Je fais un clic droit, puis Propriétés"], e: "C'est le glisser-déposer : appuyer, garder enfoncé, déplacer, lâcher." },
+  { q: "Dans Word, vous voulez sélectionner un seul mot. Avec la souris, le plus rapide est…", r: ["un double-clic (bouton gauche) sur le mot", "un clic droit sur le mot", "un seul clic dans la marge"], e: "Double-clic = un mot ; triple-clic = tout le paragraphe." },
+  { q: "Sur une page Internet, vous voulez ouvrir un lien. Avec l'index, sur le bouton gauche, vous faites…", r: ["un seul clic", "un double-clic", "un clic droit"], e: "Sur Internet, un seul clic suffit. Le double-clic, c'est pour le Bureau et l'Explorateur." },
+  { q: "Sur le pavé tactile d'un ordinateur portable, comment déplace-t-on le pointeur ?", r: ["En faisant glisser un doigt (l'index) sur la surface du pavé", "En appuyant fort au milieu du pavé", "En tapant avec deux doigts"], e: "Un doigt qui glisse sur le pavé = la souris qui bouge." },
+  { q: "Sur le pavé tactile, vous touchez une fois la surface avec l'index, légèrement, sans appuyer fort. C'est…", r: ["un clic gauche", "un clic droit", "un défilement"], e: "Ce petit toucher s'appelle un tap : il remplace le clic gauche." },
+  { q: "Sur le pavé tactile, comment ouvrir un dossier du Bureau (l'équivalent du double-clic) ?", r: ["Je touche deux fois rapidement la surface avec l'index, sans faire glisser le doigt", "Je touche une fois avec deux doigts", "Je fais glisser deux doigts"], e: "Deux taps rapides avec un doigt = un double-clic." },
+  { q: "Sur le pavé tactile, vous touchez la surface avec deux doigts en même temps (l'index et le majeur). C'est…", r: ["un clic droit : le menu s'ouvre", "un double-clic", "un zoom"], e: "Deux doigts ensemble = le clic droit. On peut aussi appuyer en bas à droite du pavé." },
+  { q: "Sur le pavé tactile, comment faire défiler une longue page vers le bas ?", r: ["Je pose deux doigts (l'index et le majeur) sur le pavé et je les fais glisser ensemble", "Je tape trois fois avec un doigt", "J'appuie longtemps avec le pouce"], e: "Deux doigts qui glissent remplacent la molette de la souris." },
+  { q: "Sur le pavé tactile, comment agrandir une image ou une page ?", r: ["Je pose deux doigts (le pouce et l'index) et je les écarte", "Je tape quatre fois avec un doigt", "Je fais glisser un doigt en rond"], e: "Écarter deux doigts = zoomer ; les rapprocher (pincer) = dézoomer." },
+  { q: "Avec le pavé tactile, vous voulez déplacer un fichier dans un dossier. Comment faites-vous ?", r: ["Le pointeur sur le fichier, j'appuie en bas à gauche du pavé avec le pouce, je le garde appuyé et je glisse l'index jusqu'au dossier", "Je tape deux fois avec deux doigts", "Je fais glisser trois doigts vers le haut"], e: "Autre façon : deux taps, et au deuxième on garde le doigt posé et on glisse." },
+  { q: "Votre index arrive au bord du pavé tactile, mais le pointeur n'est pas encore arrivé. Que faites-vous ?", r: ["Je lève le doigt, je le repose de l'autre côté du pavé et je continue", "J'appuie plus fort sur le bord", "Je recommence depuis le début"], e: "Quand le doigt est levé, le pointeur ne bouge pas : on reprend où on en était." },
+  { q: "Pendant que vous tapez un texte au clavier, le pointeur saute tout seul ailleurs dans la page. Pourquoi ?", r: ["La paume de ma main frôle le pavé tactile", "Le clavier est cassé", "Le fichier est trop long"], e: "Gardez les mains au-dessus du clavier, ou désactivez le pavé et branchez une souris." },
+  { q: "Le pointeur bouge trop vite quand vous faites glisser le doigt sur le pavé. Où régler sa vitesse ?", r: ["Paramètres › Bluetooth et appareils › Pavé tactile", "Dans Word, menu Fichier", "Dans la Corbeille"], e: "On y règle la vitesse du pointeur, les taps et les gestes à plusieurs doigts." }
   ];
   var zone = document.getElementById('quiz');
   function riche(t) { return String(t).replace(/\{([^{}]+)\}/g, function (m, x) { return x.split('+').map(function (k) { return '<kbd>' + k.trim() + '</kbd>'; }).join(' + '); }); }
@@ -421,25 +456,25 @@ var zones = {
   "mz-left": {
     icon: "👆",
     name: "Bouton gauche — Clic principal",
-    desc: "C'est le bouton le plus utilisé. Un clic simple sélectionne un élément ou place le curseur. Un double-clic ouvre un fichier ou un programme. Maintenu enfoncé, il permet de glisser-déposer des fichiers ou de sélectionner du texte.",
+    desc: "C'est le bouton le plus utilisé : on le presse avec l'<strong>index</strong>. <strong>Un clic</strong> sélectionne un fichier, appuie sur un bouton ou ouvre un lien Internet (sur Internet, un seul clic suffit). <strong>Un double-clic</strong> ouvre un fichier ou un dossier du Bureau et de l'Explorateur. Dans un texte : double-clic = un mot, triple-clic = tout le paragraphe. Bouton <strong>maintenu enfoncé</strong> : on glisse-dépose un fichier ou on sélectionne du texte.",
     badge: "Action principale", bg: "background:#ddeeff;color:#0C447C"
   },
   "mz-right": {
     icon: "🖱️",
     name: "Bouton droit — Menu contextuel",
-    desc: "Un clic droit ouvre toujours un menu avec des options adaptées à l'élément cliqué : copier, coller, renommer un fichier, créer un raccourci, accéder aux propriétés, etc. Indispensable pour gagner du temps !",
+    desc: "On le presse avec le <strong>majeur</strong>. Un clic droit ouvre toujours un menu avec ce qu'on peut faire sur l'élément pointé : copier, coller, renommer, supprimer, créer un dossier, propriétés… Indispensable pour gagner du temps !",
     badge: "Menu contextuel", bg: "background:#d8f2ea;color:#085041"
   },
   "mz-wheel": {
     icon: "🔄",
     name: "Molette — Défilement et zoom",
-    desc: "Faites tourner la molette vers le haut pour remonter dans une page, vers le bas pour descendre. Maintenez Ctrl enfoncé et tournez la molette pour zoomer (agrandir) ou dézoomer (réduire) dans un document ou une page web. On peut aussi cliquer dessus pour ouvrir un lien dans un nouvel onglet.",
+    desc: "Tournez la molette vers vous pour <strong>descendre</strong> dans la page, vers l'avant pour <strong>remonter</strong>.<br><strong>Zoomer</strong> : maintenez <kbd>Ctrl</kbd> enfoncée et tournez la molette vers l'avant pour agrandir l'affichage, vers vous pour le réduire. Ça marche dans Word, sur Internet, dans l'Explorateur…<br>On peut aussi cliquer sur la molette pour ouvrir un lien dans un nouvel onglet.",
     badge: "Défilement / Zoom", bg: "background:#eceae3;color:#3a3a37"
   },
   "mz-body": {
     icon: "✋",
     name: "Corps de la souris — Déplacement du curseur",
-    desc: "Posez la paume sur le corps de la souris et faites-la glisser sur le bureau pour déplacer le curseur à l'écran. Plus vous déplacez la souris, plus le curseur se déplace. Si vous manquez de place, soulevez la souris et reposez-la.",
+    desc: "Posez la <strong>paume</strong> sur le corps de la souris, l'index sur le bouton gauche, le majeur sur le bouton droit. Faites-la glisser sur le tapis pour déplacer le pointeur.<br>La souris arrive au <strong>bord du tapis</strong> ? <strong>Soulevez-la</strong> et reposez-la plus loin : pendant ce temps, le pointeur ne bouge pas.",
     badge: "Déplacement", bg: "background:#fde8c0;color:#633806"
   },
 
@@ -447,50 +482,34 @@ var zones = {
   "pz-surface": {
     icon: "☝️",
     name: "Surface tactile — Déplacer le curseur",
-    desc: "Faites glisser un doigt sur la surface pour déplacer le curseur à l'écran. Un tapotement rapide (tap) équivaut à un clic gauche. Deux tapotements rapides équivalent à un double-clic pour ouvrir un fichier.",
+    desc: "<strong>Un doigt qui glisse</strong> déplace le pointeur. <strong>Un petit tap</strong> (toucher une fois, sans appuyer fort) = un clic gauche. <strong>Deux taps rapides</strong> = un double-clic.<br>Le doigt arrive au <strong>bord du pavé</strong> ? Levez-le et reposez-le : le pointeur ne bouge pas pendant ce temps.<br>Le pointeur <strong>saute tout seul</strong> quand vous tapez un texte ? C'est la paume qui frôle le pavé : gardez les mains au-dessus du clavier.<br>Réglages (vitesse, gestes) : <strong>Paramètres › Bluetooth et appareils › Pavé tactile</strong>.",
     badge: "Déplacement / Tap", bg: "background:#e8e8ff;color:#3030a0"
   },
   "pz-scroll": {
     icon: "✌️",
     name: "Défilement à 2 doigts",
-    desc: "Placez deux doigts sur le pavé et faites-les glisser vers le haut ou le bas pour défiler dans une page. Faites-les glisser à gauche ou droite pour défiler horizontalement. Rapprochez ou écartez deux doigts pour zoomer / dézoomer (pinch to zoom).",
+    desc: "<strong>Défiler</strong> : posez deux doigts sur le pavé et faites-les glisser vers le haut ou le bas (ou sur le côté). C'est la molette du pavé.<br><strong>Zoomer</strong> : écartez deux doigts. <strong>Dézoomer</strong> : rapprochez-les (on pince).<br><strong>Trois doigts</strong> vers le bas : afficher le Bureau.",
     badge: "Geste 2 doigts", bg: "background:#ede8ff;color:#5040a0"
   },
   "pz-left": {
     icon: "👆",
     name: "Bouton gauche du pavé tactile",
-    desc: "Appuyez sur la partie gauche du bas du pavé pour effectuer un clic gauche. Équivalent au bouton gauche de la souris : sélectionner, ouvrir, activer. Astuce : un simple tapotement sur la surface fait aussi un clic gauche.",
+    desc: "Appuyez en bas à gauche du pavé pour faire un clic gauche (ou tapez une fois sur la surface).<br><strong>Déplacer un fichier</strong> : pointez-le, gardez le <strong>pouce appuyé</strong> en bas à gauche et glissez avec un autre doigt, puis relâchez sur le dossier. Autre façon : deux taps, et au deuxième on garde le doigt posé et on glisse.",
     badge: "Clic gauche", bg: "background:#ddeeff;color:#0C447C"
   },
   "pz-right": {
     icon: "🖱️",
     name: "Bouton droit du pavé tactile",
-    desc: "Appuyez sur la partie droite du bas du pavé pour effectuer un clic droit et afficher le menu contextuel. Astuce : tapoter la surface avec deux doigts simultanément équivaut aussi à un clic droit.",
+    desc: "Appuyez en bas à droite du pavé pour faire un clic droit et ouvrir le menu.<br>Autre façon : <strong>touchez la surface avec deux doigts en même temps</strong>.",
     badge: "Clic droit", bg: "background:#d8f2ea;color:#085041"
   }
 };
 
-var panel  = document.getElementById('info-panel');
-var iIcon  = document.getElementById('info-icon');
-var iText  = document.getElementById('info-text');
-
-function show(info) {
-  iIcon.textContent = info.icon;
-  iText.innerHTML = '<strong>' + info.name + '</strong>' + info.desc +
-    '<br><span class="info-badge" style="' + info.bg + '">' + info.badge + '</span>';
-  panel.classList.add('active');
-}
-function reset() {
-  panel.classList.remove('active');
-  iIcon.textContent = '👆';
-  iText.innerHTML = '<strong>Passez la souris sur une zone pour en savoir plus</strong>Survolez le bouton gauche, le bouton droit, la molette, le corps de la souris ou les zones du pavé tactile.';
-}
-
+// Survoler une zone du dessin allume les lignes qui en parlent.
 document.querySelectorAll('.mouse-zone, .pad-zone').forEach(function(el) {
-  var info = zones[el.id];
-  if (!info) return;
-  el.addEventListener('mouseenter', function() { show(info); });
-  el.addEventListener('mouseleave', reset);
+  function allume() { document.querySelectorAll('.savoir li').forEach(function(li) { li.classList.toggle('vu', li.dataset.zone === el.id); }); }
+  el.addEventListener('mouseenter', allume);
+  el.addEventListener('click', allume);
 });
 </script>
 </body>
