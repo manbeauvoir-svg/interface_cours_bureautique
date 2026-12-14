@@ -30,7 +30,7 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
   justify-content: center;
   flex-wrap: wrap;
   width: 100%;
-  max-width: 900px;
+  max-width: 1000px;
 }
 
 /* ══ COLONNE ══ */
@@ -90,6 +90,32 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
 .entrainer a strong { font-size: 15px; }
 .entrainer a small { font-size: 12px; color: #555; }
 .entrainer a:hover { background: #f4f8ff; }
+.entrainer > button { flex: 1 1 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 16px; border: 2px solid #3a7bd5; border-radius: 12px; background: #fff; color: #17324d; font: inherit; font-size: 22px; cursor: pointer; }
+.entrainer > button strong { font-size: 15px; }
+.entrainer > button small { font-size: 12px; color: #555; }
+.entrainer > button:hover, .entrainer > button[aria-expanded="true"] { background: #f4f8ff; }
+
+/* ══ LE QUIZ ══ */
+.quiz[hidden] { display: none; }
+.quiz { flex: 1 1 100%; padding: 16px 18px; border: 2px solid #3a7bd5; border-radius: 14px; background: #fff; }
+.quiz-tete { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; color: #17324d; }
+.quiz-tete span { color: #555; font-weight: 700; font-size: 13px; }
+.quiz-jauge { height: 8px; margin: 8px 0 12px; border-radius: 99px; background: #e6e6e1; overflow: hidden; }
+.quiz-jauge i { display: block; height: 100%; background: #3a7bd5; }
+.quiz-q { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: #111; }
+.quiz-choix { display: grid; gap: 8px; }
+.quiz-rep { text-align: left; padding: 10px 14px; border: 2px solid #d8dde3; border-radius: 10px; background: #fafbfc; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.quiz-rep:hover:not(:disabled) { border-color: #3a7bd5; background: #f4f8ff; }
+.quiz-rep:disabled { cursor: default; color: #1a1a1a; }
+.quiz-rep.ok { background: #e2f6ea; border-color: #1a7f4b; }
+.quiz-rep.ko { background: #fdeceb; border-color: #b42318; }
+.quiz-retour { margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; }
+.quiz-retour.ok { background: #e2f6ea; color: #0f5132; }
+.quiz-retour.ko { background: #fdeceb; color: #8c1d13; }
+.quiz-bas { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.quiz-bas button { padding: 8px 16px; border: 2px solid #17324d; border-radius: 10px; background: #fff; color: #17324d; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.quiz-bas .quiz-suivant { background: #ffc83d; border-color: #c98a00; color: #2f2300; }
+kbd { display: inline-block; padding: 0 6px; border: 1px solid #b8c2cc; border-bottom-width: 2px; border-radius: 5px; background: #f7f9fb; font: 600 .9em "Segoe UI", sans-serif; }
 
 /* ══ ZONES HOVER ══ */
 .mouse-zone, .pad-zone { cursor: pointer; transition: opacity .15s; }
@@ -106,7 +132,7 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
   <!-- ══ SOURIS ══ -->
   <div class="col">
     <div class="col-title">🖱️ Souris classique</div>
-    <svg id="svg-mouse" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" width="210">
+    <svg id="svg-mouse" viewBox="-45 0 320 330" xmlns="http://www.w3.org/2000/svg" width="340" style="max-width:100%;height:auto">
       <defs>
         <linearGradient id="bodyG" x1="0" y1="0" x2="0.6" y2="1">
           <stop offset="0%" stop-color="#e8e8e4"/>
@@ -200,7 +226,7 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
   <!-- ══ PAVÉ TACTILE ══ -->
   <div class="col">
     <div class="col-title">💻 Pavé tactile (Touchpad)</div>
-    <svg id="svg-pad" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" width="260">
+    <svg id="svg-pad" viewBox="-45 0 375 305" xmlns="http://www.w3.org/2000/svg" width="420" style="max-width:100%;height:auto">
       <defs>
         <linearGradient id="padG" x1="0" y1="0" x2="0.3" y2="1">
           <stop offset="0%" stop-color="#e0e0dc"/>
@@ -314,12 +340,82 @@ h1 { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; text
 
 <!-- S'ENTRAÎNER -->
 <div class="entrainer">
-  <a href="../index.html#/quiz-souris" target="_top">❓ <strong>1. Le quiz</strong><small>La souris, puis le pavé tactile</small></a>
-  <a href="../index.html#/atelier-souris" target="_top">🖱️ <strong>2. L'atelier de la souris</strong><small>7 jeux pour s'entraîner</small></a>
-  <a href="../index.html#/atelier-pave-tactile" target="_top">💻 <strong>3. L'atelier du pavé tactile</strong><small>Les mêmes jeux avec les gestes du pavé</small></a>
+  <section class="quiz" id="quiz" aria-live="polite"></section>
+  <a href="../index.html#/atelier-souris" target="_top">🖱️ <strong>L'atelier de la souris</strong><small>7 jeux pour s'entraîner</small></a>
+  <a href="../index.html#/atelier-pave-tactile" target="_top">💻 <strong>L'atelier du pavé tactile</strong><small>Les mêmes jeux avec les gestes du pavé</small></a>
 </div>
 
+<script src="livret/export-resultat.js?v=202612141414"></script>
+<script src="livret/resultat-activite.js?v=202612141414"></script>
 <script>
+// Le quiz de la souris et du pavé tactile : il s'ouvre ici, sans changer de page.
+(function () {
+  var QUESTIONS = [
+  { q: "Comment tient-on la souris ?", r: ["L'index sur le bouton gauche, le majeur sur le bouton droit", "Le pouce sur la molette", "Du bout des doigts, la main levée"], e: "La paume posée sur le corps de la souris, l'index et le majeur sur les deux boutons." },
+  { q: "Pour ouvrir un dossier sur le Bureau, on fait…", r: ["un double-clic", "un clic droit", "un seul clic"], e: "Un clic sélectionne le dossier, le double-clic l'ouvre." },
+  { q: "Le clic droit sert à…", r: ["afficher un menu d'options", "ouvrir un fichier", "fermer une fenêtre"], e: "Le menu du clic droit propose ce qu'on peut faire : copier, renommer, supprimer…" },
+  { q: "Pour agrandir l'affichage avec la souris, on…", r: ["maintient {Ctrl} et tourne la molette", "appuie sur la molette", "fait un clic droit"], e: "{Ctrl} + molette vers l'avant = zoom avant." },
+  { q: "La souris arrive au bord du tapis. Que faites-vous ?", r: ["Je la soulève et je la repose plus loin", "Je continue hors du tapis", "Je redémarre l'ordinateur"], e: "Quand on soulève la souris, le pointeur ne bouge pas : on peut la recentrer." },
+  { q: "Pour déplacer un fichier dans un dossier, on…", r: ["le glisse en gardant le bouton gauche enfoncé, puis on le lâche sur le dossier", "fait un double-clic dessus", "fait un clic droit puis Propriétés"], e: "C'est le glisser-déposer." },
+  { q: "Pour sélectionner un seul mot dans Word, le plus rapide est…", r: ["un double-clic sur le mot", "un clic droit sur le mot", "un clic sur la marge"], e: "Double-clic = un mot ; triple-clic = le paragraphe." },
+  { q: "Un lien sur une page Internet s'ouvre avec…", r: ["un seul clic", "un double-clic", "un clic droit"], e: "Sur Internet, un seul clic suffit. Le double-clic, c'est pour le Bureau et l'Explorateur." },
+  { q: "Pour choisir plusieurs fichiers séparés, on clique dessus en maintenant…", r: ["{Ctrl}", "{Alt}", "{Échap}"], e: "{Ctrl} + clic ajoute un fichier à la sélection." },
+  { q: "Pour choisir tous les fichiers du premier au dernier, on clique sur le premier, puis…", r: ["{Maj} + clic sur le dernier", "{Ctrl} + clic sur le dernier", "double-clic sur le dernier"], e: "{Maj} + clic sélectionne tout ce qui se trouve entre les deux." },
+  { q: "Sur le pavé tactile, comment déplace-t-on le pointeur ?", r: ["En glissant un doigt sur le pavé", "En appuyant fort au milieu", "En tapant avec deux doigts"], e: "Un doigt qui glisse = la souris qui bouge." },
+  { q: "Taper une fois avec un doigt, c'est…", r: ["un clic gauche", "un clic droit", "un défilement"], e: "Un petit tapotement = un clic gauche." },
+  { q: "Pour faire un double-clic avec le pavé, on…", r: ["tape deux fois rapidement avec un doigt", "tape avec deux doigts", "glisse deux doigts"], e: "Deux taps rapides, sans faire glisser le doigt." },
+  { q: "Taper avec deux doigts en même temps, c'est…", r: ["un clic droit", "un double-clic", "un zoom"], e: "Deux doigts ensemble = le clic droit, qui ouvre le menu. On peut aussi appuyer en bas à droite du pavé." },
+  { q: "Pour faire défiler une page, on…", r: ["glisse deux doigts vers le haut ou le bas", "tape trois fois", "appuie longtemps avec un doigt"], e: "Deux doigts qui glissent remplacent la molette." },
+  { q: "Pour zoomer, on…", r: ["écarte deux doigts", "tape quatre fois", "glisse un doigt en rond"], e: "Écarter = zoomer ; rapprocher (pincer) = dézoomer." },
+  { q: "Pour déplacer un fichier avec le pavé, on peut…", r: ["garder le pouce appuyé en bas du pavé et glisser avec un autre doigt", "taper deux fois avec deux doigts", "glisser trois doigts"], e: "Autre façon : deux taps, et au deuxième on garde le doigt posé et on glisse." },
+  { q: "Le doigt arrive au bord du pavé, mais le pointeur n'est pas arrivé. Que faites-vous ?", r: ["Je lève le doigt et je le repose plus loin", "J'appuie plus fort", "Je recommence depuis le début"], e: "Quand le doigt est levé, le pointeur ne bouge pas : on reprend où on en était." },
+  { q: "Le pointeur saute tout seul pendant que vous tapez un texte. Pourquoi ?", r: ["La paume de la main frôle le pavé", "Le clavier est cassé", "Le fichier est trop long"], e: "Gardez les mains au-dessus du clavier, ou désactivez le pavé et branchez une souris." },
+  { q: "Où règle-t-on le pavé tactile (vitesse, gestes) ?", r: ["Paramètres > Bluetooth et appareils > Pavé tactile", "Dans Word, menu Fichier", "Dans la Corbeille"], e: "On y règle la vitesse du pointeur, les taps et les gestes à plusieurs doigts." }
+  ];
+  var zone = document.getElementById('quiz');
+  function riche(t) { return String(t).replace(/\{([^{}]+)\}/g, function (m, x) { return x.split('+').map(function (k) { return '<kbd>' + k.trim() + '</kbd>'; }).join(' + '); }); }
+  function melange(t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+  var serie, n, bonnes, detail;
+  function demarrer() {
+    serie = melange(QUESTIONS); n = 0; bonnes = 0; detail = [];
+    poser();
+  }
+  function poser() {
+    var x = serie[n];
+    zone.innerHTML = '<div class="quiz-tete"><strong>❓ Le quiz de la souris et du pavé tactile</strong><span>Question ' + (n + 1) + ' / ' + serie.length + ' · ⭐ ' + bonnes + '</span></div>' +
+      '<div class="quiz-jauge"><i style="width:' + (n / serie.length * 100) + '%"></i></div>' +
+      '<p class="quiz-q">' + riche(x.q) + '</p><div class="quiz-choix"></div><div class="quiz-retour" hidden></div>' +
+      '<div class="quiz-bas"><span></span><button type="button" class="quiz-suivant" hidden>' + (n + 1 < serie.length ? 'Suivant ➜' : 'Voir mon score') + '</button></div>';
+    var choix = zone.querySelector('.quiz-choix'), retour = zone.querySelector('.quiz-retour'), suivant = zone.querySelector('.quiz-suivant');
+    melange(x.r.map(function (t, k) { return { t: t, k: k }; })).forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'quiz-rep'; b.innerHTML = riche(c.t);
+      b.addEventListener('click', function () {
+        if (!suivant.hidden) return;
+        var ok = c.k === 0;
+        if (ok) bonnes++;
+        choix.querySelectorAll('button').forEach(function (y, i) { y.disabled = true; });
+        [].forEach.call(choix.children, function (y) { if (y.innerHTML === riche(x.r[0])) y.classList.add('ok'); });
+        if (!ok) b.classList.add('ko');
+        retour.hidden = false;
+        retour.className = 'quiz-retour ' + (ok ? 'ok' : 'ko');
+        retour.innerHTML = (ok ? '✅ Bonne réponse. ' : '❌ La bonne réponse : <strong>' + riche(x.r[0]) + '</strong>. ') + riche(x.e || '');
+        detail.push({ q: x.q.replace(/[{}]/g, ''), donne: c.t.replace(/[{}]/g, ''), bonne: x.r[0].replace(/[{}]/g, ''), ok: ok, e: ok ? '' : (x.e || '').replace(/[{}]/g, '') });
+        suivant.hidden = false; suivant.focus();
+      });
+      choix.appendChild(b);
+    });
+    suivant.addEventListener('click', function () { n++; if (n < serie.length) poser(); else fin(); });
+  }
+  function fin() {
+    zone.innerHTML = '<div class="quiz-tete"><strong>❓ Le quiz de la souris et du pavé tactile</strong></div><div class="quiz-res"></div>' +
+      '<div class="quiz-bas"><span></span><button type="button" class="quiz-suivant">🔁 Recommencer</button></div>';
+    ResultatActivite.terminer({ zone: zone.querySelector('.quiz-res'), titre: 'Le quiz de la souris et du pavé tactile', type: 'Quiz', cle: 'quiz', score: bonnes, total: serie.length, detail: detail });
+    zone.querySelector('.quiz-suivant').addEventListener('click', demarrer);
+  }
+  demarrer();
+})();
+
 var zones = {
   /* ── SOURIS ── */
   "mz-left": {

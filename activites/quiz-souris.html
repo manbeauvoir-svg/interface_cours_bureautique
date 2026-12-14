@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz : la souris et le pavé tactile</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612141406">
+<link rel="stylesheet" href="livret/livret.css?v=202612141414">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612141406"></script>
-<script src="livret/exercices.js?v=202612141406"></script>
-<script src="livret/export-resultat.js?v=202612141406"></script>
-<script src="livret/livret.js?v=202612141406"></script>
+<script src="livret/simulations.js?v=202612141414"></script>
+<script src="livret/exercices.js?v=202612141414"></script>
+<script src="livret/export-resultat.js?v=202612141414"></script>
+<script src="livret/livret.js?v=202612141414"></script>
 <script>
 Livret.demarrer({
   id: "quiz-souris",
@@ -25,14 +25,14 @@ Livret.demarrer({
   icone: "🖱️",
   couleur: "#2563a8",
   pale: "#e7f0fb",
-  accroche: "Un quiz sur la souris, un quiz sur le pavé tactile, puis trois jeux : quel clic choisir, les gestes du pavé tactile et les formes du pointeur.",
+  accroche: "Le quiz de la souris et du pavé tactile, puis trois jeux : quel clic choisir, les gestes du pavé tactile et les formes du pointeur.",
   etapes: [
     {
-      titre: "Le quiz de la souris",
-      icone: "🖱️",
-      resume: "10 questions sur la souris.",
+      titre: "Le quiz",
+      icone: "❓",
+      resume: "20 questions sur la souris et le pavé tactile.",
       ecrans: [
-        { t: "Le quiz de la souris", b: [
+        { t: "Le quiz de la souris et du pavé tactile", b: [
           { quiz: [
             { q: "Comment tient-on la souris ?", r: ["L'index sur le bouton gauche, le majeur sur le bouton droit", "Le pouce sur la molette", "Du bout des doigts, la main levée"], e: "La paume posée sur le corps de la souris, l'index et le majeur sur les deux boutons." },
             { q: "Pour ouvrir un dossier sur le Bureau, on fait…", r: ["un double-clic", "un clic droit", "un seul clic"], e: "Un clic sélectionne le dossier, le double-clic l'ouvre." },
@@ -43,18 +43,7 @@ Livret.demarrer({
             { q: "Pour sélectionner un seul mot dans Word, le plus rapide est…", r: ["un double-clic sur le mot", "un clic droit sur le mot", "un clic sur la marge"], e: "Double-clic = un mot ; triple-clic = le paragraphe." },
             { q: "Un lien sur une page Internet s'ouvre avec…", r: ["un seul clic", "un double-clic", "un clic droit"], e: "Sur Internet, un seul clic suffit. Le double-clic, c'est pour le Bureau et l'Explorateur." },
             { q: "Pour choisir plusieurs fichiers séparés, on clique dessus en maintenant…", r: ["{Ctrl}", "{Alt}", "{Échap}"], e: "{Ctrl} + clic ajoute un fichier à la sélection." },
-            { q: "Pour choisir tous les fichiers du premier au dernier, on clique sur le premier, puis…", r: ["{Maj} + clic sur le dernier", "{Ctrl} + clic sur le dernier", "double-clic sur le dernier"], e: "{Maj} + clic sélectionne tout ce qui se trouve entre les deux." }
-          ], titre: "Le quiz de la souris" }
-        ] }
-      ]
-    },
-    {
-      titre: "Le quiz du pavé tactile",
-      icone: "💻",
-      resume: "10 questions sur le pavé tactile.",
-      ecrans: [
-        { t: "Le quiz du pavé tactile", b: [
-          { quiz: [
+            { q: "Pour choisir tous les fichiers du premier au dernier, on clique sur le premier, puis…", r: ["{Maj} + clic sur le dernier", "{Ctrl} + clic sur le dernier", "double-clic sur le dernier"], e: "{Maj} + clic sélectionne tout ce qui se trouve entre les deux." },
             { q: "Sur le pavé tactile, comment déplace-t-on le pointeur ?", r: ["En glissant un doigt sur le pavé", "En appuyant fort au milieu", "En tapant avec deux doigts"], e: "Un doigt qui glisse = la souris qui bouge." },
             { q: "Taper une fois avec un doigt, c'est…", r: ["un clic gauche", "un clic droit", "un défilement"], e: "Un petit tapotement = un clic gauche." },
             { q: "Pour faire un double-clic avec le pavé, on…", r: ["tape deux fois rapidement avec un doigt", "tape avec deux doigts", "glisse deux doigts"], e: "Deux taps rapides, sans faire glisser le doigt." },
@@ -65,7 +54,7 @@ Livret.demarrer({
             { q: "Le doigt arrive au bord du pavé, mais le pointeur n'est pas arrivé. Que faites-vous ?", r: ["Je lève le doigt et je le repose plus loin", "J'appuie plus fort", "Je recommence depuis le début"], e: "Quand le doigt est levé, le pointeur ne bouge pas : on reprend où on en était." },
             { q: "Le pointeur saute tout seul pendant que vous tapez un texte. Pourquoi ?", r: ["La paume de la main frôle le pavé", "Le clavier est cassé", "Le fichier est trop long"], e: "Gardez les mains au-dessus du clavier, ou désactivez le pavé et branchez une souris." },
             { q: "Où règle-t-on le pavé tactile (vitesse, gestes) ?", r: ["Paramètres > Bluetooth et appareils > Pavé tactile", "Dans Word, menu Fichier", "Dans la Corbeille"], e: "On y règle la vitesse du pointeur, les taps et les gestes à plusieurs doigts." }
-          ], titre: "Le quiz du pavé tactile" }
+          ], titre: "Le quiz de la souris et du pavé tactile" }
         ] }
       ]
     },
