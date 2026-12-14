@@ -107,20 +107,20 @@ const EXERCICES = {
     objectif: "Aligner des chiffres à droite avec des points de suite.",
     corrige: "word/corriges/le-bruit.pdf", suite: "tab-accidents",
     consigne: "word/consignes/tab-bruit.pdf", consigneGros: "word/consignes/tab-bruit-gros.pdf",
-    taches: ["Saisissez le titre de la consigne, puis réglez une tabulation droite avec des points de suite.", "Saisissez chaque ligne : le texte, la touche {Tab}, puis le chiffre.", "Vérifiez que tous les chiffres sont bien alignés à droite.", "Enregistrez sous le nom « Le bruit »."]
+    taches: ["Saisissez le titre <strong>LE BRUIT</strong> et appuyez sur {Entrée}. Le titre n'a <strong>pas</strong> de tabulation.", "<strong>Sélectionnez les 6 lignes</strong> de « Vent dans les feuilles » à « Moteur à réaction au sol » (ou placez-vous sur la ligne vide sous le titre avant de les saisir).", "Sur ces lignes, réglez une <strong>tabulation droite</strong> avec des <strong>points de suite</strong>.", "Sur chacune de ces 6 lignes : saisissez le texte, appuyez sur {Tab}, puis saisissez le chiffre.", "Vérifiez que les 6 chiffres sont bien alignés à droite.", "Enregistrez sous le nom « Le bruit »."]
   },
   "tab-accidents": {
     app: "word", niveau: 3, duree: "30 min", titre: "Casque et gravité des accidents",
     objectif: "Un tableau de chiffres sans tableau : plusieurs tabulations sur une même ligne.",
     corrige: "word/corriges/accidents.pdf", suite: "tab-reservation",
     consigne: "word/consignes/tab-accidents.pdf", consigneGros: "word/consignes/tab-accidents-gros.pdf",
-    taches: ["Réglez une tabulation droite à 10 cm avec des points de suite (modèle 2).", "Ajoutez des tabulations droites à 12, 14 et 16 cm.", "Saisissez chaque ligne avec la touche {Tab} entre les colonnes.", "Enregistrez sous le nom « Accidents »."]
+    taches: ["Saisissez le titre <strong>CASQUE ET GRAVITÉ DES ACCIDENTS…</strong> sur deux lignes. Le titre n'a <strong>pas</strong> de tabulation.", "<strong>Sélectionnez les 7 lignes</strong> du tableau, de « Nombre de tués sur 100 usagers » à « Paris sans casque » (ou placez-vous sur la ligne vide sous le titre avant de les saisir).", "Sur ces 7 lignes, réglez une <strong>tabulation droite à 10 cm</strong> avec des points de suite (modèle 2).", "Toujours sur ces 7 lignes, ajoutez des <strong>tabulations droites à 12, 14 et 16 cm</strong>.", "Sur chaque ligne : le texte, {Tab}, le 1er nombre, {Tab}, le 2e, {Tab}, le 3e. La première ligne donne les années : N-21, N-11, N-1.", "Enregistrez sous le nom « Accidents »."]
   },
   "tab-reservation": {
     app: "word", niveau: 3, duree: "30 min", titre: "La réservation",
     objectif: "Reproduire un formulaire : tabulations gauche et droite, points de suite et bordure en vagues.",
     modele: "word/modeles/reservation.pdf",
-    taches: ["Ouvrez le modèle et observez-le.", "Soulignez le titre avec une bordure « vague ».", "Réglez une tabulation droite à 7 cm avec des points de suite 2.", "Réglez une tabulation gauche à 8,5 cm et une tabulation droite à 15,5 cm avec des points de suite 2.", "Saisissez le formulaire et comparez avec le modèle.", "Enregistrez sous le nom « Réservation »."]
+    taches: ["Ouvrez le modèle et observez-le.", "Soulignez le titre avec une bordure « vague ».", "<strong>Sélectionnez les lignes du formulaire</strong>, de « Nom : » à « 3ème choix : » (ou placez-vous sur la ligne de « Nom : » avant de les saisir). Le titre n'a pas de tabulation.", "Sur ces lignes, réglez une <strong>tabulation droite à 7 cm</strong> avec des points de suite 2.", "Toujours sur ces lignes, ajoutez une <strong>tabulation gauche à 8,5 cm</strong> et une <strong>tabulation droite à 15,5 cm</strong> avec des points de suite 2.", "Lignes à deux cases (Nom / Prénom, N° / Rue, Code postal / Ville, Période du / au, Nombre de personnes / dont) : « Nom : », {Tab}, {Tab}, « Prénom : », {Tab}.", "Lignes à une seule case (Téléphone, 1er, 2ème et 3ème choix) : le texte, puis une seule fois {Tab}.", "Pour « Je joins un chèque de… » et « Fait le : », observez le modèle, puis comparez votre formulaire avec lui.", "Enregistrez sous le nom « Réservation »."]
   },
 
   /* ---------- WORD : insertion ---------- */
