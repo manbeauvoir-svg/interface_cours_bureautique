@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double écran et fenêtres ancrées</title>
+<link rel="stylesheet" href="livret/livret.css?v=202612141000">
+</head>
+<body>
+<div id="livret"></div>
+<script src="livret/icones-fichiers.js?v=202612141000"></script>
+<script src="livret/simulations.js?v=202612141000"></script>
+<script src="livret/exercices.js?v=202612141000"></script>
+<script src="livret/export-resultat.js?v=202612141000"></script>
+<script src="livret/livret.js?v=202612141000"></script>
+<script>
+const FENETRES = [["Word", "word"], ["Excel", "excel"], ["Navigateur", "navigateur"], ["Explorateur", "explorateur"]];
+Livret.demarrer({
+  id: "fenetres-ecrans",
+  etiquette: "JEU",
+  titre: "Double écran et fenêtres ancrées",
+  icone: "🧲",
+  couleur: "#1e6fd9",
+  pale: "#e7f0fb",
+  accroche: "Un quiz, des jeux pour ancrer ses fenêtres et régler deux écrans comme dans Windows 11, puis des exercices à faire sur votre ordinateur.",
+  etapes: [
+    {
+      titre: "Le quiz",
+      icone: "❓",
+      resume: "15 questions sur le double écran et l'ancrage.",
+      ecrans: [
+        { t: "Le quiz", b: [
+          { quiz: [
+            { q: "Quel raccourci ouvre le menu des modes d'affichage des écrans ?", r: ["{Windows+P}", "{Windows+E}", "{Ctrl+P}"], e: "P comme « projeter »." },
+            { q: "Vous voulez un seul grand bureau étalé sur deux écrans. Quel mode ?", r: ["Étendre", "Dupliquer", "Écran du PC uniquement"], e: "Étendre : chaque écran montre une partie différente du bureau." },
+            { q: "Vous présentez un diaporama : le public doit voir la même image que vous. Quel mode ?", r: ["Dupliquer", "Étendre", "Second écran uniquement"], e: "Dupliquer : les deux écrans montrent la même chose." },
+            { q: "Le portable est fermé, branché à un grand écran. Quel mode ?", r: ["Second écran uniquement", "Écran du PC uniquement", "Dupliquer"], e: "Seul l'écran externe est utilisé." },
+            { q: "Le second écran n'apparaît pas. Où trouver le bouton « Détecter » ?", r: ["Paramètres > Système > Écran", "Dans la Corbeille", "Dans le menu Fichier de Word"], e: "Dans les réglages d'affichage, rubrique « Plusieurs écrans »." },
+            { q: "Dans les réglages, l'écran 2 est à droite, mais sur la table il est à gauche. Que se passe-t-il ?", r: ["La souris passe d'un écran à l'autre du mauvais côté", "L'écran 2 s'éteint", "Rien du tout"], e: "On glisse le rectangle 2 à gauche du 1, comme sur la table, puis on applique." },
+            { q: "À quoi sert le bouton « Identifier » ?", r: ["À afficher le numéro de chaque écran", "À trouver un fichier perdu", "À verrouiller le PC"], e: "Un grand chiffre apparaît sur chaque écran : on sait qui est le 1 et qui est le 2." },
+            { q: "L'écran principal, c'est…", r: ["celui qui affiche la barre des tâches complète et les nouvelles fenêtres", "le plus grand des deux", "celui qui est branché en premier"], e: "On le choisit avec « En faire mon écran principal »." },
+            { q: "Quel raccourci envoie la fenêtre sur l'autre écran ?", r: ["{Windows+Maj+Flèche}", "{Ctrl+Flèche}", "{Alt+F4}"], e: "{Windows+Maj+→} ou {Windows+Maj+←}." },
+            { q: "Vous glissez une fenêtre contre le bord gauche de l'écran. Elle…", r: ["occupe la moitié gauche", "se ferme", "passe sur l'autre écran"], e: "Un bord = une moitié d'écran." },
+            { q: "Vous glissez une fenêtre dans un coin de l'écran. Elle…", r: ["occupe un quart de l'écran", "se réduit dans la barre des tâches", "occupe tout l'écran"], e: "Un coin = un quart d'écran : on peut ranger 4 fenêtres." },
+            { q: "Vous glissez une fenêtre tout en haut de l'écran. Elle…", r: ["s'agrandit en plein écran ou propose les dispositions", "se ferme", "change d'écran"], e: "Tout en haut, Windows 11 agrandit la fenêtre ou affiche la barre des dispositions." },
+            { q: "Où trouve-t-on les dispositions d'ancrage ?", r: ["En survolant le bouton Agrandir ☐ de la fenêtre", "Dans le menu Démarrer", "Dans l'Explorateur"], e: "On peut aussi les ouvrir avec {Windows+Z}." },
+            { q: "Quel raccourci ancre la fenêtre active sur la moitié droite ?", r: ["{Windows+→}", "{Ctrl+→}", "{Alt+→}"], e: "{Windows+←} pour la moitié gauche." },
+            { q: "Où retrouver un groupe de fenêtres ancrées ensemble ?", r: ["En survolant l'application dans la barre des tâches", "Dans la Corbeille", "Dans les Paramètres"], e: "Le groupe d'ancrage se rouvre d'un clic, toutes les fenêtres à leur place." }
+          ], titre: "Le quiz du double écran et de l'ancrage" }
+        ] }
+      ]
+    },
+    {
+      titre: "Quel mode d'affichage ?",
+      icone: "🖥️",
+      resume: "Les 4 modes de {Windows+P}.",
+      ecrans: [
+        { t: "Quel mode pour chaque situation ?", b: [
+          { trier: {
+            titre: "Quel mode de {Windows+P} ?",
+            consigne: "Rangez chaque situation sous le bon mode.",
+            bacs: ["💻 PC seulement", "🪞 Dupliquer", "↔️ Étendre", "🖥️ Second écran seulement"],
+            items: [
+              ["Je présente mon diaporama à la classe sur le vidéoprojecteur.", 1, "Dupliquer : le public voit exactement ce que vous voyez."],
+              ["Je mets Word sur un écran et Internet sur l'autre.", 2, "Étendre : deux écrans, deux contenus différents."],
+              ["Mon portable est fermé, branché à un grand écran.", 3, "Seul l'écran externe s'allume."],
+              ["Je débranche l'écran et je pars avec mon portable.", 0, "Seul l'écran de l'ordinateur est utilisé."],
+              ["Je montre à mon formateur, sur le grand écran, ce que je fais.", 1, "Dupliquer : la même image sur les deux écrans."],
+              ["Je recopie un document affiché sur un écran dans Word sur l'autre.", 2, "Étendre : on a le modèle d'un côté, son travail de l'autre."],
+              ["L'écran externe est en panne, il affiche n'importe quoi.", 0, "On revient à l'écran du PC uniquement."],
+              ["Je veux regarder un film sur la grande télé, sans l'écran du portable.", 3, "Seul le second écran affiche l'image."]
+            ]
+          } },
+          { sim: "projection", libre: true }
+        ] }
+      ]
+    },
+    {
+      titre: "Ancrer ses fenêtres",
+      icone: "🧲",
+      resume: "Bords, coins et bouton Agrandir.",
+      ecrans: [
+        { t: "Ancrez les fenêtres", b: [
+          { p: "Attrapez une fenêtre par sa <strong>barre de titre</strong> (tout en haut) et glissez-la : contre un <strong>bord</strong> pour une moitié, dans un <strong>coin</strong> pour un quart, <strong>tout en haut</strong> pour le plein écran. Une zone claire montre où elle va se placer. Vous pouvez aussi <strong>survoler le bouton Agrandir ☐</strong> pour choisir une disposition." },
+          { sim: "ancrage", ecrans: 1, fenetres: FENETRES, missions: [
+            { t: "glissez <strong>Word</strong> contre le bord gauche de l'écran pour l'ancrer sur la moitié gauche.", attendu: { Word: { zone: "G" } }, ok: "Word occupe la moitié gauche." },
+            { t: "ancrez <strong>Excel</strong> sur la moitié droite.", attendu: { Excel: { zone: "D" } }, ok: "Word et Excel sont côte à côte : idéal pour recopier des chiffres." },
+            { t: "mettez le <strong>Navigateur</strong> en plein écran en le glissant tout en haut de l'écran.", attendu: { Navigateur: { zone: "PLEIN" } }, ok: "Plein écran ! Pour revenir, on le décroche en le glissant vers le bas, ou on double-clique sur sa barre de titre." },
+            { t: "survolez le bouton <strong>Agrandir ☐</strong> de l'<strong>Explorateur</strong> et placez-le dans le <strong>tiers du milieu</strong> (disposition « Trois colonnes »).", attendu: { Explorateur: { zone: "T2" } }, ok: "Les dispositions du bouton Agrandir donnent aussi des tiers." },
+            { t: "rangez les 4 fenêtres en 4 quarts : <strong>Word</strong> en haut à gauche, <strong>Excel</strong> en haut à droite, l'<strong>Explorateur</strong> en bas à gauche, le <strong>Navigateur</strong> en bas à droite.", attendu: { Word: { zone: "HG" }, Excel: { zone: "HD" }, Explorateur: { zone: "BG" }, Navigateur: { zone: "BD" } }, ok: "Quatre fenêtres visibles d'un coup !" }
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Travailler sur deux écrans",
+      icone: "↔️",
+      resume: "Passer une fenêtre d'un écran à l'autre.",
+      ecrans: [
+        { t: "Deux écrans en mode Étendre", b: [
+          { p: "En mode <strong>Étendre</strong>, la souris passe d'un écran à l'autre : on glisse une fenêtre par sa barre de titre jusqu'à l'autre écran. Chaque écran a ses propres bords et ses propres coins pour ancrer. Raccourci : {Windows+Maj+→} ou {Windows+Maj+←}." },
+          { sim: "ancrage", ecrans: 2, fenetres: [["Word", "word", { ecran: 0, x: 8, y: 10, w: 46, h: 50 }], ["Excel", "excel", { ecran: 0, x: 40, y: 30, w: 46, h: 50 }], ["Navigateur", "navigateur", { ecran: 1, x: 25, y: 18, w: 50, h: 55 }]], missions: [
+            { t: "glissez <strong>Word</strong> sur l'<strong>écran 2</strong>.", attendu: { Word: { ecran: 1 } }, ok: "Word est passé sur l'écran 2." },
+            { t: "ancrez <strong>Excel</strong> en <strong>plein écran</strong> sur l'écran 1.", attendu: { Excel: { ecran: 0, zone: "PLEIN" } }, ok: "Excel prend tout l'écran 1 : parfait pour un grand tableau." },
+            { t: "sur l'écran 2, ancrez le <strong>Navigateur</strong> sur la moitié droite (bord droit), et <strong>Word</strong> sur la moitié gauche avec le bouton <strong>Agrandir ☐</strong> : le bord entre les deux écrans ne sert pas à ancrer, il sert à passer d'un écran à l'autre.", attendu: { Word: { ecran: 1, zone: "G" }, Navigateur: { ecran: 1, zone: "D" } }, ok: "Un écran pour le tableau, un écran pour écrire en regardant Internet." }
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Régler la disposition",
+      icone: "⚙️",
+      resume: "Les écrans dans les Paramètres, comme sur la table.",
+      ecrans: [
+        { t: "Placer les écrans comme sur la table", b: [
+          { p: "Dans <strong>Paramètres › Système › Écran</strong>, les rectangles 1 et 2 doivent être placés <strong>comme les vrais écrans sur la table</strong>. Sinon, la souris sort du mauvais côté ! Glissez le rectangle 2, puis cliquez sur <strong>Appliquer</strong>." },
+          { sim: "dispositionEcrans", situations: [
+            { t: "sur la table, le second écran est posé <strong>à gauche</strong> de l'ordinateur.", place: "gauche" },
+            { t: "le second écran est posé <strong>à droite</strong> de l'ordinateur, et c'est lui qui doit être l'<strong>écran principal</strong>.", place: "droite", principal: 2, ok: "L'écran 2 est à droite et devient l'écran principal : les nouvelles fenêtres s'y ouvriront." },
+            { t: "le second écran est fixé sur un bras, <strong>au-dessus</strong> de l'ordinateur portable.", place: "dessus" }
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Les raccourcis",
+      icone: "⌨️",
+      resume: "Ancrer sans la souris.",
+      ecrans: [
+        { t: "Les raccourcis des fenêtres et des écrans", b: [
+          { associer: [
+            ["{Windows+←}", "Ancrer la fenêtre sur la moitié gauche"],
+            ["{Windows+→}", "Ancrer la fenêtre sur la moitié droite"],
+            ["{Windows+↑}", "Agrandir la fenêtre"],
+            ["{Windows+↓}", "Restaurer ou réduire la fenêtre"],
+            ["{Windows+Maj+→}", "Envoyer la fenêtre sur l'autre écran"],
+            ["{Windows+Z}", "Ouvrir les dispositions d'ancrage"],
+            ["{Windows+P}", "Choisir le mode d'affichage des écrans"]
+          ], titre: "Reliez chaque raccourci à son action" }
+        ] }
+      ]
+    },
+    {
+      titre: "Sur votre ordinateur",
+      icone: "📝",
+      resume: "Deux exercices pratiques.",
+      ecrans: [
+        { t: "À vous, pour de vrai", b: [
+          { p: "Maintenant, sur votre vrai ordinateur. Pas de second écran à votre poste ? Faites l'exercice sur l'ancrage, et demandez au formateur un poste à deux écrans pour le second." },
+          { exo: "win-ancrage" },
+          { exo: "win-double-ecran" }
+        ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

@@ -110,6 +110,12 @@
     .test-page[hidden]{display:none!important}
     .page-nav{position:sticky;bottom:10px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--paper);border:2px solid var(--teal);border-radius:14px;box-shadow:0 6px 22px #173b5730}
     .page-nav strong{font-variant-numeric:tabular-nums;text-align:center}
+    .code-box{margin:0;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--soft);font-weight:700;letter-spacing:.06em;min-height:46px}
+    .code-box.missing{background:#fff5d9;border-color:#e4c66f;color:#3a2c00;font-weight:600;letter-spacing:0}
+    .trainer-box{margin:16px 0;padding:14px 18px;border:3px solid #c62828;border-radius:14px;background:#fdecea;color:#4a0d0d}
+    .trainer-box h3{margin:0 0 6px;color:#b71c1c;font-size:1.05em}.trainer-box p{margin:4px 0 10px}
+    .trainer-box input{border-color:#c62828}.trainer-box .msg{margin:8px 0 0;font-weight:600}
+    .start-big{font-size:1.15em;padding:14px 26px}
     .lock{padding:18px;background:#fff5d9;border:1px solid #e4c66f;border-radius:12px;color:#3a2c00}
     .pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#dce7ed;color:#173b57;font-weight:700;font-size:.84rem}
     @media(max-width:760px){.grid,.grid3,.result-grid,.archive,.answer-compare{grid-template-columns:1fr}.answer-grid{grid-template-columns:1fr}.answer-grid .head{display:none}.score{grid-template-columns:1fr}.topbar{position:static}.shell{padding:0 12px 40px}.hero,.card{padding:18px}}
@@ -137,16 +143,25 @@
       <p class="intro">Ce test permet d’observer vos acquis en français, en mathématiques et en bureautique afin de proposer une première durée de parcours. Ce n’est pas un examen. Vous pouvez faire une pause et reprendre sur le même ordinateur.</p>
       <div class="notice"><strong>Durée indicative :</strong> environ 1 h 30, fractionnable en plusieurs séquences et adaptable selon les besoins. Les aides et compensations habituelles peuvent être utilisées et seront simplement notées.</div>
       <div class="grid">
-        <div><label for="identity">Nom et prénom</label><input id="identity" data-save type="text" autocomplete="name"></div>
+        <div><label>Code prévisite</label><p class="code-box missing" id="codeDisplay" aria-live="polite">Pas encore saisi par le formateur</p><p class="small muted">N’écrivez votre nom nulle part dans ce test.</p></div>
         <div><label for="date">Date</label><input id="date" data-save type="date"></div>
         <div><label for="project">Projet professionnel envisagé</label><input id="project" data-save type="text"></div>
         <div><label for="aids">Aménagements ou aides utilisés</label><input id="aids" data-save type="text"></div>
+      </div>
+      <div class="trainer-box screen-only" id="trainerBox">
+        <h3>🔒 Réservé au formateur</h3>
+        <div id="trainerForm">
+          <p>Saisissez votre mot de passe formateur et le code prévisite du candidat (par exemple PV-0412). Le candidat verra son code mais ne pourra pas le modifier. Gardez de votre côté la correspondance entre le code et le nom : elle n’est jamais envoyée.</p>
+          <div class="inline"><input class="short" id="prepPassword" type="password" autocomplete="off" placeholder="Mot de passe formateur" aria-label="Mot de passe formateur"><input class="short" id="prepCode" type="text" autocomplete="off" placeholder="Code prévisite" maxlength="20" aria-label="Code prévisite"><button class="primary" type="button" id="prepare">Valider le code</button></div>
+        </div>
+        <div id="trainerDone" hidden><p>Code prévisite validé : <strong id="trainerDoneCode"></strong>. Le candidat peut commencer le test.</p><button class="secondary" type="button" id="changeCode">Changer le code</button></div>
+        <p class="msg" id="prepMessage" aria-live="polite"></p>
       </div>
       <div class="progress" aria-label="Progression"><span id="progressBar"></span></div>
       <p class="small muted" id="progressText">Progression enregistrée automatiquement sur cet ordinateur.</p>
       <div class="timer screen-only" aria-live="polite">
         <span>Temps actif de passation</span><strong id="timerDisplay">00:00:00</strong>
-        <button class="primary" type="button" id="startTimer">Démarrer la passation</button>
+        <button class="primary start-big" type="button" id="startTimer" disabled>Commencer le test</button>
         <button class="secondary" type="button" id="pauseTimer" disabled>Mettre en pause</button>
         <span class="small muted" id="timerStatus">Le chronomètre n’est pas démarré.</span>
       </div>
@@ -275,9 +290,9 @@
         <div class="question"><div class="qtitle">10. Excel est :</div><div class="options"><label class="option"><input type="radio" name="b10" value="a" data-correct data-save>Un tableur</label><label class="option"><input type="radio" name="b10" value="b" data-save>Un traitement de texte</label><label class="option"><input type="radio" name="b10" value="c" data-save>Un logiciel de présentation</label><label class="option"><input type="radio" name="b10" value="d" data-save>Je ne sais pas</label></div></div>
         <h3>Mise en pratique sur ordinateur</h3>
         <ol>
-          <li>Créer un dossier nommé PREVISITE suivi de votre nom et prénom.</li><li>Ouvrir Word et créer un document vierge.</li><li>Saisir le titre Mon projet professionnel.</li><li>Écrire trois phrases sur votre projet ou le métier qui vous intéresse.</li><li>Mettre le titre en gras, taille 16 et centré.</li><li>Ajouter une liste à puces avec trois compétences à développer.</li><li>Enregistrer sous Nom_Prénom_Projet.docx dans votre dossier.</li><li>Fermer, retrouver et rouvrir le document.</li>
+          <li>Créer un dossier nommé PREVISITE suivi de votre code prévisite.</li><li>Ouvrir Word et créer un document vierge.</li><li>Saisir le titre Mon projet professionnel.</li><li>Écrire trois phrases sur votre projet ou le métier qui vous intéresse.</li><li>Mettre le titre en gras, taille 16 et centré.</li><li>Ajouter une liste à puces avec trois compétences à développer.</li><li>Enregistrer sous Code_Projet.docx dans votre dossier, en remplaçant Code par votre code prévisite.</li><li>Fermer, retrouver et rouvrir le document.</li>
         </ol>
-        <div class="notice"><strong>Changement demandé :</strong> remplacez le titre par « Mon objectif professionnel », ajoutez la date du jour sous le titre, puis enregistrez une nouvelle version sous le nom Nom_Prénom_Projet_V2.docx.</div>
+        <div class="notice"><strong>Changement demandé :</strong> remplacez le titre par « Mon objectif professionnel », ajoutez la date du jour sous le titre, puis enregistrez une nouvelle version sous le nom Code_Projet_V2.docx.</div>
         <p class="small muted">L’évaluateur renseignera les conditions de réalisation dans l’espace Évaluation.</p>
       </div>
       <div class="page-nav screen-only" id="candidateNav"><button class="secondary" type="button" id="prevPage">← Page précédente</button><strong id="pageIndicator">Page 1 sur 8</strong><button class="primary" type="button" id="nextPage">Page suivante →</button></div>
@@ -288,8 +303,8 @@
       <div class="print-only"><h1>Synthèse du positionnement de prévisite</h1><p id="printIdentity"></p></div>
       <div class="card screen-only" id="trainerLockCard">
         <h2>Espace formateur</h2>
-        <p>Cette rubrique est réservée au formateur. Saisissez le code d’accès pour afficher les dossiers, les réponses, les résultats et les règles de positionnement.</p>
-        <div class="lock"><label for="evaluatorCode">Code d’accès formateur</label><div class="inline"><input class="short" id="evaluatorCode" type="password" inputmode="numeric" autocomplete="off"><button type="button" class="primary" id="unlock">Ouvrir l’espace formateur</button></div><p class="small muted" id="lockMessage">Aucune donnée d’évaluation n’est visible avant le déverrouillage.</p></div>
+        <p>Cette rubrique est réservée au formateur. Saisissez le mot de passe formateur pour voir les tests reçus, les réponses, les résultats et les règles de positionnement.</p>
+        <div class="lock"><label for="evaluatorCode">Mot de passe formateur</label><div class="inline"><input class="short" id="evaluatorCode" type="password" autocomplete="off"><button type="button" class="primary" id="unlock">Ouvrir l’espace formateur</button></div><p class="small muted" id="lockMessage">Aucune donnée d’évaluation n’est visible avant le déverrouillage.</p></div>
       </div>
       <div id="evaluationContent" hidden>
         <div class="card">
@@ -297,7 +312,13 @@
           <p>Les réponses objectives sont pré-corrigées. L’évaluateur attribue les scores définitifs après lecture des productions et observation de la mise en pratique.</p>
         </div>
         <div class="card screen-only">
-          <h2>Dossiers enregistrés</h2>
+          <h2>Tests reçus</h2>
+          <p class="small muted">Tous les tests envoyés depuis les postes, rangés par code prévisite. Ils sont effacés automatiquement 12 mois après leur dernière modification.</p>
+          <div class="archive"><div><label for="onlineList">Choisir un test</label><select id="onlineList"><option value="">Aucun test chargé</option></select></div><button class="secondary" type="button" id="loadOnline">Ouvrir</button><button class="danger" type="button" id="deleteOnline">Supprimer du serveur</button></div>
+          <div class="inline" style="margin-top:10px"><button class="secondary" type="button" id="refreshOnline">Actualiser la liste</button><span class="small muted" id="onlineMessage"></span></div>
+        </div>
+        <div class="card screen-only">
+          <h2>Dossiers enregistrés sur ce poste</h2>
           <p class="small muted">Chaque passation terminée reste disponible sur cet ordinateur. Pour un archivage durable ou un transfert vers un autre poste, exportez le dossier au format JSON.</p>
           <div class="archive"><div><label for="dossierList">Choisir un dossier</label><select id="dossierList"><option value="">Dossier en cours</option></select></div><button class="secondary" type="button" id="loadDossier">Ouvrir</button><button class="danger" type="button" id="deleteDossier">Supprimer de l’historique</button></div>
         </div>
@@ -383,12 +404,19 @@
     const OLD_KEY='previsite-plateforme-v1';
     const ARCHIVE_KEY='previsite-plateforme-dossiers-v1';
     const PAGE_KEY='previsite-plateforme-page-v1';
+    const PREP_KEY='previsite-plateforme-preparation-v1';
+    const OUT_KEY='previsite-plateforme-envois-v1';
+    const LOCAL_TRAINER_CODE='91102026';
+    // Serveur qui reçoit les tests (anonymes : seulement le code prévisite). Essai sur le PC : ?serveur=http://127.0.0.1:8787
+    const SERVEUR=(()=>{const s=new URLSearchParams(location.search).get('serveur');return s&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(s)?s:'https://previsite.esrpbeauvoirrs.workers.dev'})();
     const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
     const actions=['Créer et retrouver un dossier','Ouvrir Word et saisir un texte','Mettre en forme le titre','Créer une liste à puces','Enregistrer avec le bon nom','Fermer, retrouver et rouvrir le fichier'];
     let timerState={startedAt:null,completedAt:null,accumulatedMs:0,runningSince:null};
     let currentDossierId=null;
     let resetting=false;
     let trainerUnlocked=false;
+    let jeton=null,onlineTests=[],openedRemote=null;
+    let prep=(()=>{try{return JSON.parse(localStorage.getItem(PREP_KEY)||'null')}catch{return null}})();
     let candidatePages=[],currentPage=0;
     $('#practiceRows').innerHTML=actions.map((a,i)=>`<tr><td>${a}</td><td><select id="p${i+1}" data-save data-eval><option value="0">Non réalisé</option><option value="1">Avec accompagnement</option><option value="2">Dans une situation connue</option><option value="3">En autonomie</option></select></td></tr>`).join('');
 
@@ -398,7 +426,7 @@
       function splitSteps(id,title){const card=$('#'+id),nodes=[...card.children],starts=nodes.map((n,i)=>n.classList?.contains('stephead')?i:-1).filter(i=>i>=0),pages=[];starts.forEach((start,k)=>{const page=document.createElement('div');page.className='card test-page';page.dataset.pageTitle=`${title} · étape ${k+1}`;const h=document.createElement('h2');h.textContent=page.dataset.pageTitle;page.append(h);const end=starts[k+1]??nodes.length;for(let i=start;i<end;i++)page.append(nodes[i]);card.before(page);pages.push(page)});card.remove();return pages}
       splitSteps('francais','Français');splitSteps('maths','Mathématiques et raisonnement logique');$('#bureautique').classList.add('test-page');$('#bureautique').dataset.pageTitle='Bureautique';candidatePages=$$('#candidatePanel .test-page');const stored=Number(localStorage.getItem(PAGE_KEY));currentPage=Number.isInteger(stored)?Math.min(Math.max(stored,0),candidatePages.length-1):0;showCandidatePage(currentPage,currentPage>0)
     }
-    function showCandidatePage(index,scroll=true){if(!candidatePages.length)return;currentPage=Math.min(Math.max(index,0),candidatePages.length-1);candidatePages.forEach((p,i)=>p.hidden=i!==currentPage);$('#prevPage').disabled=currentPage===0;$('#nextPage').hidden=currentPage===candidatePages.length-1;$('#candidateActions').hidden=currentPage!==candidatePages.length-1;$('#pageIndicator').textContent=`Page ${currentPage+1} sur ${candidatePages.length} · ${candidatePages[currentPage].dataset.pageTitle}`;localStorage.setItem(PAGE_KEY,String(currentPage));if(scroll)setTimeout(()=>candidatePages[currentPage].scrollIntoView({behavior:'smooth',block:'start'}),0)}
+    function showCandidatePage(index,scroll=true){if(!candidatePages.length)return;if(!timerState.startedAt)index=0;currentPage=Math.min(Math.max(index,0),candidatePages.length-1);candidatePages.forEach((p,i)=>p.hidden=i!==currentPage);$('#prevPage').disabled=currentPage===0;$('#nextPage').hidden=currentPage===candidatePages.length-1||!timerState.startedAt;$('#candidateActions').hidden=currentPage!==candidatePages.length-1;$('#pageIndicator').textContent=`Page ${currentPage+1} sur ${candidatePages.length} · ${candidatePages[currentPage].dataset.pageTitle}`;localStorage.setItem(PAGE_KEY,String(currentPage));if(scroll)setTimeout(()=>candidatePages[currentPage].scrollIntoView({behavior:'smooth',block:'start'}),0)}
     $('#prevPage').onclick=()=>showCandidatePage(currentPage-1);
     $('#nextPage').onclick=()=>showCandidatePage(currentPage+1);
 
@@ -427,33 +455,38 @@
     function elapsedMs(){return Math.max(0,(timerState.accumulatedMs||0)+(timerState.runningSince?Date.now()-new Date(timerState.runningSince).getTime():0))}
     function formatDuration(ms){const s=Math.floor(Math.max(0,ms)/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;return [h,m,r].map(x=>String(x).padStart(2,'0')).join(':')}
     function formatDate(iso){return iso?new Date(iso).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'medium'}):'Non renseigné'}
-    function updateTimerUI(){const running=!!timerState.runningSince&&!timerState.completedAt;$('#timerDisplay').textContent=formatDuration(elapsedMs());$('#evalDuration').textContent=formatDuration(elapsedMs());$('#evalStart').textContent=timerState.startedAt?formatDate(timerState.startedAt):'Non démarré';$('#evalEnd').textContent=timerState.completedAt?formatDate(timerState.completedAt):'Non terminée';$('#startTimer').disabled=running||!!timerState.completedAt;$('#pauseTimer').disabled=!running;$('#startTimer').textContent=timerState.startedAt?'Reprendre':'Démarrer la passation';$('#timerStatus').textContent=timerState.completedAt?'Passation terminée et enregistrée.':running?'Chronomètre en cours.':'Chronomètre en pause.'}
-    function startTimer(){if(timerState.completedAt)return;if(!timerState.startedAt)timerState.startedAt=new Date().toISOString();timerState.runningSince=new Date().toISOString();save(false)}
+    function updateTimerUI(){const running=!!timerState.runningSince&&!timerState.completedAt;$('#timerDisplay').textContent=formatDuration(elapsedMs());$('#evalDuration').textContent=formatDuration(elapsedMs());$('#evalStart').textContent=timerState.startedAt?formatDate(timerState.startedAt):'Non démarré';$('#evalEnd').textContent=timerState.completedAt?formatDate(timerState.completedAt):'Non terminée';$('#startTimer').disabled=running||!!timerState.completedAt||!activeCode();$('#pauseTimer').disabled=!running;$('#startTimer').textContent=timerState.startedAt?'Reprendre le test':'Commencer le test';$('#timerStatus').textContent=timerState.completedAt?'Passation terminée et enregistrée.':running?'Chronomètre en cours.':'Chronomètre en pause.'}
+    function startTimer(){if(timerState.completedAt)return;if(!requirePrep())return;const first=!timerState.startedAt;if(first)timerState.startedAt=new Date().toISOString();timerState.runningSince=new Date().toISOString();save(false);if(first)showCandidatePage(1,true)}
     function pauseTimer(saveNow=true){if(timerState.runningSince){timerState.accumulatedMs=elapsedMs();timerState.runningSince=null}if(saveNow)save(false);else updateTimerUI()}
     $('#startTimer').onclick=startTimer;
     $('#pauseTimer').onclick=()=>pauseTimer(true);
-    $('#finishCandidate').onclick=()=>{
+    $('#finishCandidate').onclick=async()=>{
+      if(!requirePrep())return;
+      $('#finishCandidate').disabled=true;
       if(!timerState.startedAt)timerState.startedAt=new Date().toISOString();
       pauseTimer(false);
       timerState.completedAt=new Date().toISOString();
       autoCorrectAll(true);
       archiveDossier(false);
+      const sent=await flushOutbox();
       resetting=true;
       localStorage.removeItem(KEY);
       localStorage.removeItem(OLD_KEY);
       localStorage.removeItem(PAGE_KEY);
+      localStorage.removeItem(PREP_KEY);
       currentDossierId=null;
-      alert('La passation est terminée. Le dossier, les réponses, le temps actif et les résultats sont enregistrés dans l’espace évaluateur. Le formulaire va maintenant être remis à zéro pour la personne suivante.');
+      alert(sent?'Le test est terminé et il a bien été envoyé au formateur. Merci !':'Le test est terminé. Il est enregistré sur cet ordinateur et sera envoyé au formateur automatiquement dès que la connexion Internet reviendra. Merci !');
       location.reload();
     };
-    function unlockTrainer(){
-      if($('#evaluatorCode').value!=='91102026'){
-        $('#evaluatorCode').value='';
-        $('#lockMessage').textContent='Code incorrect. L’espace formateur reste verrouillé.';
-        $('#evaluatorCode').focus();
-        return;
-      }
+    async function unlockTrainer(){
+      const mdp=$('#evaluatorCode').value;if(!mdp)return;
+      $('#lockMessage').textContent='Vérification…';
+      let offline=false;
+      try{const r=await api('/api/connexion',{method:'POST',body:{mdp}});if(!r.ok){$('#evaluatorCode').value='';$('#lockMessage').textContent=(r.data&&r.data.erreur)||'Mot de passe incorrect. L’espace formateur reste verrouillé.';$('#evaluatorCode').focus();return}jeton=r.data.jeton}
+      catch{if(mdp!==LOCAL_TRAINER_CODE){$('#evaluatorCode').value='';$('#lockMessage').textContent='Le serveur est injoignable (pas de connexion ?). Réessayez dans un moment.';return}offline=true}
+      $('#evaluatorCode').value='';
       trainerUnlocked=true;
+      if(offline)$('#onlineMessage').textContent='Hors connexion : seuls les dossiers de ce poste sont visibles.';else refreshOnline();
       $('#trainerLockCard').hidden=true;
       $('#evaluationContent').hidden=false;
       compute();renderAutoCorrection();renderAnswers();renderDossierList();updateTimerUI();
@@ -513,7 +546,7 @@
       $('#autoOffice').textContent=`${q.ok}/${q.total} connaissances reconnues · QCM ${q.qcmOk}/${q.qcmTotal} · réponses ${q.writtenOk}/${q.writtenTotal}`;$('#levelFrench').textContent='N'+lf;$('#levelMath').textContent='N'+lm;$('#levelOffice').textContent='N'+lo;
       $('#detailFrench').textContent=`Scores ${f.join(' / ')}`;$('#detailMath').textContent=`Scores ${m.join(' / ')}`;const p=actions.map((_,i)=>+$('#p'+(i+1)).value||0);$('#detailOffice').textContent=`Connaissances ${q.ok}/${q.total} · pratique ${(p.reduce((a,b)=>a+b,0)/p.length).toFixed(1)}/3`;
       const rr=route([lf,lm,lo],{f1:f[0],m1:m[0]});$('#routeResult').textContent=`Parcours de ${rr.m} mois`;$('#routeReason').textContent=rr.r+' Cette proposition doit être confirmée par l’équipe.';
-      $('#printIdentity').textContent=[$('#identity').value,$('#date').value,$('#project').value].filter(Boolean).join(' · ');
+      $('#printIdentity').textContent=[activeCode()?'Code prévisite '+activeCode().code:'',$('#date').value,$('#project').value].filter(Boolean).join(' · ');
       updateTimerUI();renderAnswers();
     }
     $('#compute').onclick=compute;
@@ -579,19 +612,64 @@
     function resultSnapshot(){const a=autoData();return{francais:$('#levelFrench').textContent,mathematiques:$('#levelMath').textContent,bureautique:$('#levelOffice').textContent,parcours:$('#routeResult').textContent,motif:$('#routeReason').textContent,precorrection:{francais:a.french.scores,mathematiques:a.math.map(mathScore),bureautiqueConnaissances:`${a.office.ok}/${a.office.total}`,pointsAVerifier:a.french.notes}}}
     function archives(){try{return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]')}catch{return[]}}
     function makeId(){return(globalThis.crypto&&crypto.randomUUID)?crypto.randomUUID():'dossier-'+Date.now()+'-'+Math.random().toString(16).slice(2)}
-    function archiveDossier(showMessage=false){compute();if(!currentDossierId)currentDossierId=makeId();const list=archives();const record={id:currentDossierId,name:$('#identity').value.trim()||'Stagiaire sans nom',date:$('#date').value||new Date().toISOString().slice(0,10),project:$('#project').value.trim(),data:values(),timer:{...timerState,accumulatedMs:elapsedMs(),runningSince:null},result:resultSnapshot(),updatedAt:new Date().toISOString()};const i=list.findIndex(x=>x.id===record.id);if(i>=0)list[i]=record;else list.unshift(record);localStorage.setItem(ARCHIVE_KEY,JSON.stringify(list));renderDossierList();if(showMessage)$('#progressText').textContent='Passation archivée dans l’espace évaluateur.'}
+    function archiveDossier(showMessage=false){compute();if(!currentDossierId)currentDossierId=makeId();const list=archives();const ac=activeCode();const record={id:currentDossierId,name:ac?ac.code:'Sans code prévisite',code:ac?ac.code:'',cle:ac?ac.cle:'',date:$('#date').value||new Date().toISOString().slice(0,10),project:$('#project').value.trim(),data:values(),timer:{...timerState,accumulatedMs:elapsedMs(),runningSince:null},result:resultSnapshot(),updatedAt:new Date().toISOString()};const i=list.findIndex(x=>x.id===record.id);if(i>=0)list[i]=record;else list.unshift(record);localStorage.setItem(ARCHIVE_KEY,JSON.stringify(list));renderDossierList();queueSend(record);if(showMessage)$('#progressText').textContent='Passation archivée dans l’espace évaluateur.'}
     function renderDossierList(){const list=archives(),sel=$('#dossierList');if(!sel)return;const keep=sel.value;sel.innerHTML='<option value="">Dossier en cours</option>'+list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} · ${esc(x.date)} · ${formatDuration(x.timer?.accumulatedMs||0)}</option>`).join('');if([...sel.options].some(o=>o.value===keep))sel.value=keep}
-    $('#loadDossier').onclick=()=>{const id=$('#dossierList').value;if(!id)return;const r=archives().find(x=>x.id===id);if(!r)return;currentDossierId=r.id;timerState={startedAt:null,completedAt:null,accumulatedMs:0,runningSince:null,...r.timer,runningSince:null};load(r.data||{});save(false);compute()};
+    $('#loadDossier').onclick=()=>{const id=$('#dossierList').value;if(!id)return;const r=archives().find(x=>x.id===id);if(!r)return;currentDossierId=r.id;openedRemote=r.code&&r.cle?{code:r.code,cle:r.cle}:null;timerState={startedAt:null,completedAt:null,accumulatedMs:0,runningSince:null,...r.timer,runningSince:null};load(r.data||{});save(false);compute()};
     $('#deleteDossier').onclick=()=>{const id=$('#dossierList').value;if(!id)return alert('Choisissez un dossier enregistré.');const r=archives().find(x=>x.id===id);if(confirm(`Supprimer de l’historique le dossier de ${r?.name||'ce stagiaire'} ?`)){localStorage.setItem(ARCHIVE_KEY,JSON.stringify(archives().filter(x=>x.id!==id)));if(currentDossierId===id)currentDossierId=null;renderDossierList()}};
     function download(name,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
     $('#exportAnswers').onclick=()=>download('reponses_previsite.json',{version:3,type:'reponses',data:values(),timer:{...timerState,accumulatedMs:elapsedMs(),runningSince:null}});
     $('#exportFull').onclick=()=>{compute();download('dossier_previsite_complet.json',{version:3,type:'dossier',id:currentDossierId,data:values(),timer:{...timerState,accumulatedMs:elapsedMs(),runningSince:null},result:resultSnapshot(),rules:{francaisEtMaths:{N1:'conditions N2 non réunies',N2:'étape 1 ≥ 10/20 et étape 2 ≥ 12/20',N3:'étape 1 ≥ 10/20, étape 2 ≥ 12/20 et étape 3 ≥ 14/20'},orientation:{troisMois:'N3/N3/N3 ou N3/N3/N2',sixMois:'un N1 ou majorité de N2',neufMois:'deux ou trois N1'}}})};
     $('#importAnswers').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);load(x.data||x);timerState={startedAt:null,completedAt:null,accumulatedMs:0,runningSince:null,...(x.timer||{}),runningSince:null};currentDossierId=x.id||null;save(false);updateTimerUI()}catch{alert('Le fichier ne peut pas être lu.')}};r.readAsText(f)};
-    $('#resetAll').onclick=()=>{if(confirm('Commencer une nouvelle passation ? Le brouillon actuellement affiché sera effacé. Les dossiers terminés et archivés resteront disponibles.')){resetting=true;localStorage.removeItem(KEY);localStorage.removeItem(OLD_KEY);localStorage.removeItem(PAGE_KEY);currentDossierId=null;location.reload()}};
-    const raw=localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY);if(raw){try{const x=JSON.parse(raw);if(x.data){load(x.data);timerState={startedAt:null,completedAt:null,accumulatedMs:0,runningSince:null,...(x.timer||{})};currentDossierId=x.currentDossierId||null;if(timerState.runningSince){const until=x.savedAt?new Date(x.savedAt).getTime():Date.now();timerState.accumulatedMs=(timerState.accumulatedMs||0)+Math.max(0,until-new Date(timerState.runningSince).getTime());timerState.runningSince=null}}else load(x)}catch{}}else{if(!$('#date').value)$('#date').value=new Date().toISOString().slice(0,10);save(false)}
+    $('#resetAll').onclick=()=>{if(confirm('Commencer une nouvelle passation ? Le brouillon actuellement affiché sera effacé. Les dossiers terminés et archivés resteront disponibles.')){resetting=true;localStorage.removeItem(KEY);localStorage.removeItem(OLD_KEY);localStorage.removeItem(PAGE_KEY);localStorage.removeItem(PREP_KEY);currentDossierId=null;location.reload()}};
+    const raw=localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY);if(raw&&/"identity"/.test(raw)){try{const x=JSON.parse(raw);if(x.data)delete x.data.identity;else delete x.identity;localStorage.setItem(KEY,JSON.stringify(x))}catch{}}if(raw){try{const x=JSON.parse(raw);if(x.data){load(x.data);timerState={startedAt:null,completedAt:null,accumulatedMs:0,runningSince:null,...(x.timer||{})};currentDossierId=x.currentDossierId||null;if(timerState.runningSince){const until=x.savedAt?new Date(x.savedAt).getTime():Date.now();timerState.accumulatedMs=(timerState.accumulatedMs||0)+Math.max(0,until-new Date(timerState.runningSince).getTime());timerState.runningSince=null}}else load(x)}catch{}}else{if(!$('#date').value)$('#date').value=new Date().toISOString().slice(0,10);save(false)}
+    // ── Code prévisite (saisi par le formateur) et envoi des tests ──
+    function activeCode(){return openedRemote||prep}
+    function showCode(){const b=$('#codeDisplay');if(prep){b.textContent=prep.code;b.classList.remove('missing')}else{b.textContent='Pas encore saisi par le formateur';b.classList.add('missing')}
+      $('#trainerForm').hidden=!!prep;$('#trainerDone').hidden=!prep;$('#trainerDoneCode').textContent=prep?prep.code:'';updateTimerUI()}
+    function requirePrep(){if(activeCode())return true;alert('Le formateur doit d’abord saisir votre code prévisite dans le cadre rouge.');$('#trainerBox').scrollIntoView({behavior:'smooth',block:'center'});return false}
+    async function api(path,{method='GET',body=null,auth=false,timeout=10000}={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);try{const h={};if(body)h['Content-Type']='application/json';if(auth&&jeton)h.Authorization='Bearer '+jeton;const r=await fetch(SERVEUR+path,{method,headers:h,body:body?JSON.stringify(body):null,signal:c.signal});let data=null;try{data=await r.json()}catch{}return{ok:r.ok,status:r.status,data}}finally{clearTimeout(t)}}
+    function outbox(){try{return JSON.parse(localStorage.getItem(OUT_KEY)||'{}')}catch{return{}}}
+    let sendTimer=null;
+    function queueSend(r){if(!r||!r.code||!r.cle)return;const o=outbox();o[r.id]={id:r.id,code:r.code,cle:r.cle,date:r.date,project:r.project,data:r.data,timer:r.timer,result:r.result,termine:!!(r.timer&&r.timer.completedAt)};localStorage.setItem(OUT_KEY,JSON.stringify(o));clearTimeout(sendTimer);sendTimer=setTimeout(flushOutbox,3000)}
+    let flushing=null;
+    function flushOutbox(){if(flushing)return flushing;flushing=(async()=>{clearTimeout(sendTimer);let all=true;for(const [id,p] of Object.entries(outbox())){try{const r=await api('/api/passation',{method:'POST',body:p});if(r.ok||r.status===400||r.status===403){const o=outbox();if(JSON.stringify(o[id])===JSON.stringify(p))delete o[id];localStorage.setItem(OUT_KEY,JSON.stringify(o));if(!r.ok){all=false;console.warn('Test refusé par le serveur',p.code,r.data)}}else all=false}catch{all=false}}return all})().finally(()=>{flushing=null});return flushing}
+    async function prepare(){
+      const msg=$('#prepMessage'),code=$('#prepCode').value.toUpperCase().replace(/\s+/g,''),mdp=$('#prepPassword').value;
+      if(!/^[A-Z0-9][A-Z0-9-]{2,19}$/.test(code)){msg.textContent='Code invalide : lettres, chiffres et tirets, de 3 à 20 caractères (ex. PV-0412).';return}
+      if(!mdp&&!jeton){msg.textContent='Saisissez le mot de passe formateur.';$('#prepPassword').focus();return}
+      msg.textContent='Vérification…';
+      try{
+        let cle=jeton;
+        if(mdp){const c=await api('/api/connexion',{method:'POST',body:{mdp}});$('#prepPassword').value='';if(!c.ok){msg.textContent=(c.data&&c.data.erreur)||'Mot de passe incorrect.';return}cle=c.data.jeton}
+        const r=await fetch(SERVEUR+'/api/codes',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+cle},body:JSON.stringify({code})});
+        const d=await r.json().catch(()=>null);
+        if(!r.ok){msg.textContent=(d&&d.erreur)||'Validation impossible.';return}
+        if(d.deja&&!confirm(`Un test ${d.deja.termine?'terminé':'commencé'} existe déjà pour le code ${code}. Le nouveau test le remplacera quand il sera envoyé. Continuer ?`)){msg.textContent='Validation annulée.';return}
+        prep={code:d.code,cle:d.cle};localStorage.setItem(PREP_KEY,JSON.stringify(prep));openedRemote=null;
+        $('#prepCode').value='';msg.textContent='';showCode();
+      }catch{msg.textContent='Serveur injoignable : vérifiez la connexion Internet.'}
+    }
+    async function refreshOnline(){
+      if(!jeton)return;$('#onlineMessage').textContent='Chargement…';
+      let r;try{r=await api('/api/passations',{auth:true})}catch{$('#onlineMessage').textContent='Serveur injoignable.';return}
+      if(r.status===401){$('#onlineMessage').textContent='Connexion expirée : rechargez la page puis reconnectez-vous.';return}
+      if(!r.ok){$('#onlineMessage').textContent='Liste indisponible.';return}
+      onlineTests=r.data.passations||[];const sel=$('#onlineList'),keep=sel.value;
+      sel.innerHTML=(onlineTests.length?'':'<option value="">Aucun test reçu</option>')+onlineTests.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} · ${esc(x.date||'')} · ${formatDuration(x.timer?.accumulatedMs||0)} · ${x.termine?'terminé':'en cours'}</option>`).join('');
+      if([...sel.options].some(o=>o.value===keep))sel.value=keep;
+      $('#onlineMessage').textContent=`${onlineTests.length} test${onlineTests.length>1?'s':''} reçu${onlineTests.length>1?'s':''} · mis à jour à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;
+    }
+    $('#prepare').onclick=prepare;
+    ['#prepCode','#prepPassword'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();prepare()}}));
+    $('#changeCode').onclick=()=>{if(timerState.startedAt&&!confirm('Le test est déjà commencé avec ce code. Changer le code ?'))return;$('#trainerForm').hidden=false;$('#trainerDone').hidden=true;$('#prepPassword').focus()};
+    $('#refreshOnline').onclick=refreshOnline;
+    $('#loadOnline').onclick=()=>{const r=onlineTests.find(x=>x.code===$('#onlineList').value);if(!r)return;currentDossierId=r.id;openedRemote={code:r.code,cle:r.cle};timerState={startedAt:null,completedAt:null,accumulatedMs:0,runningSince:null,...(r.timer||{}),runningSince:null};load(r.data||{});save(false);compute();renderAutoCorrection();$('#onlineMessage').textContent=`Test ${r.code} ouvert. Vos scores d’évaluateur sont enregistrés avec lui.`};
+    $('#deleteOnline').onclick=async()=>{const code=$('#onlineList').value;if(!code)return alert('Choisissez un test.');if(!confirm(`Supprimer définitivement du serveur le test ${code} ?`))return;try{const r=await api('/api/passations/'+encodeURIComponent(code),{method:'DELETE',auth:true});if(!r.ok)return alert((r.data&&r.data.erreur)||'Suppression impossible.')}catch{return alert('Serveur injoignable.')}refreshOnline()};
+    window.addEventListener('online',flushOutbox);
+    setInterval(()=>{if(Object.keys(outbox()).length)flushOutbox()},60000);
     window.addEventListener('beforeunload',()=>{if(resetting)return;if(timerState.runningSince){timerState.accumulatedMs=elapsedMs();timerState.runningSince=null}localStorage.setItem(KEY,JSON.stringify(draft()))});
     setInterval(()=>{updateTimerUI();if(timerState.runningSince&&Date.now()%15000<1000)save(false)},1000);
-    buildCandidatePages();renderDossierList();compute();updateTimerUI();renderAnswers();
+    buildCandidatePages();renderDossierList();compute();showCode();renderAnswers();flushOutbox();
   </script>
 </body>
 </html>

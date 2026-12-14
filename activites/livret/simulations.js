@@ -1474,5 +1474,748 @@ const Simulations = (() => {
     pose();
   };
 
+  /* ---------- Commun aux jeux de la souris et du CV : la fin de partie ---------- */
+  function finPartie(r, ctx, { score, total, detail, type, unite, message, rejouer }) {
+    const { el } = ctx;
+    ctx.reussi({ type, score, total, detail });
+    r.replaceChildren(
+      el("div", { class: "mission fini" }, message || "🌟 Partie terminée ! ⭐"),
+      ctx.blocScore(score, total, unite),
+      ctx.listeCorrection(detail) || "",
+      el("div", { class: "barre-btn" }, el("button", { class: "btn btn-petit", type: "button", onclick: rejouer }, "🔁 Rejouer")));
+  }
+  const dessinIcone = (cle, emoji, taille = 48) => (typeof ICONE === "function" && cle && typeof ICONES !== "undefined" && ICONES[cle]) ? ICONE(cle, taille) : `<span style="font-size:${Math.round(taille * .8)}px">${emoji || "📄"}</span>`;
+
+  /* ---------- CV : choisir la bonne reformulation ---------- */
+  // items : [{ mal, bonne, pieges: [[texte, pourquoi], …], e }]
+  S.reformuler = (r, o, ctx) => {
+    const { el, melange } = ctx;
+    function partie() {
+      const items = melange(o.items).slice(0, o.nombre || o.items.length);
+      const detail = [];
+      let i = 0, score = 0;
+      function pose() {
+        if (i >= items.length) return finPartie(r, ctx, { score, total: items.length, detail, type: "Reformuler", message: score === items.length ? "🌟 Un sans-faute : vos intitulés sont prêts pour le CV ! ⭐" : "🌟 Partie terminée ! Relisez les intitulés à revoir. ⭐", rejouer: partie });
+        const x = items[i];
+        const info = el("div", { class: "retour", role: "status" });
+        const suite = el("button", { class: "btn btn-petit btn-fort", type: "button", hidden: true, onclick: () => { i++; pose(); } }, i + 1 < items.length ? "Suivant ➜" : "Voir mon score");
+        const choix = el("div", { class: "choix" });
+        const props = melange([{ t: x.bonne, bon: true }, ...x.pieges.map(([t, p]) => ({ t, p }))]);
+        props.forEach(pr => choix.append(el("button", { class: "rep", type: "button", html: pr.t, onclick: e => {
+          if (!suite.hidden) return;
+          choix.querySelectorAll("button").forEach(b => { b.disabled = true; if (b.textContent === x.bonne) b.classList.add("ok"); });
+          if (pr.bon) { score++; info.className = "retour ok"; info.innerHTML = ctx.riche(`✅ Bien vu ! ${x.e || ""}`); }
+          else { e.currentTarget.classList.add("ko"); info.className = "retour ko"; info.innerHTML = ctx.riche(`❌ ${pr.p} La bonne reformulation : <strong>${x.bonne}</strong>.`); }
+          detail.push({ q: `« ${x.mal} »`, donne: pr.t, bonne: x.bonne, ok: !!pr.bon, e: pr.bon ? "" : pr.p });
+          suite.hidden = false;
+          suite.focus();
+        } })));
+        r.replaceChildren(
+          el("div", { class: "jeu-titre" }, el("span", {}, "✍️ Le bon intitulé"), el("small", {}, `Intitulé ${i + 1} / ${items.length} · ⭐ ${score}`)),
+          el("p", { class: "question" }, "Sur le brouillon du CV, il est écrit :"),
+          el("div", { class: "cv-mal" }, `« ${x.mal} »`),
+          el("p", {}, "Quelle reformulation mettre sur le CV ?"),
+          choix, info, el("div", { class: "barre-btn" }, suite));
+      }
+      pose();
+    }
+    partie();
+  };
+
+  /* ---------- CV : construire l'intitulé avec des étiquettes ---------- */
+  // items : [{ mal, solutions: ["…"], mots: [...], pieges: [[mot, pourquoi], …], e }]
+  S.etiquettes = (r, o, ctx) => {
+    const { el, melange } = ctx;
+    const propre = t => t.replace(/\s+/g, " ").replace(/\s+([,–-])/g, " $1").trim();
+    function partie() {
+      const items = melange(o.items).slice(0, o.nombre || o.items.length);
+      const detail = [];
+      let i = 0, score = 0;
+      function pose() {
+        if (i >= items.length) return finPartie(r, ctx, { score, total: items.length, detail, type: "Construire l'intitulé", message: "🌟 Tous les intitulés sont construits ! ⭐", rejouer: partie });
+        const x = items[i];
+        let essais = 0, fini = false;
+        const pieges = new Map((x.pieges || []).map(([m, p]) => [m, p]));
+        const reserve = el("div", { class: "etiq-reserve" });
+        const ligne = el("div", { class: "etiq-ligne", "aria-label": "Votre intitulé" });
+        const vide = el("span", { class: "etiq-vide" }, "Cliquez sur les étiquettes dans l'ordre…");
+        ligne.append(vide);
+        const info = el("div", { class: "retour", role: "status" });
+        const maj = () => { vide.hidden = ligne.querySelectorAll(".etiq").length > 0; };
+        melange([...x.mots, ...pieges.keys()]).forEach(m => {
+          const b = el("button", { class: "etiq", type: "button" }, m);
+          b.addEventListener("click", () => {
+            if (fini) return;
+            (b.parentNode === reserve ? ligne : reserve).append(b);
+            maj();
+          });
+          reserve.append(b);
+        });
+        const verifier = el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: () => {
+          if (fini) return;
+          const mots = [...ligne.querySelectorAll(".etiq")].map(b => b.textContent);
+          if (!mots.length) { info.className = "retour ko"; info.textContent = "Cliquez d'abord sur les étiquettes pour construire l'intitulé."; return; }
+          const phrase = propre(mots.join(" "));
+          const bon = x.solutions.some(s => propre(s) === phrase);
+          essais++;
+          if (bon) {
+            fini = true;
+            if (essais === 1) score++;
+            info.className = "retour ok";
+            info.innerHTML = ctx.riche(`✅ ${essais === 1 ? "Parfait, du premier coup !" : "C'est juste !"} ${x.e || ""}`);
+            detail.push({ q: `« ${x.mal} »`, donne: phrase, bonne: x.solutions[0], ok: essais === 1, e: essais > 1 ? "Trouvé au " + essais + "e essai." : "" });
+            fin();
+            return;
+          }
+          const piege = mots.find(m => pieges.has(m));
+          info.className = "retour ko";
+          if (essais >= 3) {
+            fini = true;
+            info.innerHTML = ctx.riche(`❌ La bonne réponse : <strong>${x.solutions[0]}</strong>. ${x.e || ""}`);
+            detail.push({ q: `« ${x.mal} »`, donne: phrase, bonne: x.solutions[0], ok: false });
+            fin();
+          } else if (piege) info.innerHTML = ctx.riche(`❌ Retirez « ${piege} » : ${pieges.get(piege)}`);
+          else if (mots.length < x.mots.length) info.textContent = "❌ Il manque des mots : l'intitulé n'est pas complet.";
+          else info.textContent = "❌ Les bons mots sont là, mais pas dans le bon ordre. Cliquez sur une étiquette pour la remettre en bas.";
+        } }, "Vérifier");
+        const effacer = el("button", { class: "btn btn-petit", type: "button", onclick: () => { if (fini) return; ligne.querySelectorAll(".etiq").forEach(b => reserve.append(b)); maj(); } }, "Tout effacer");
+        const suite = el("button", { class: "btn btn-petit btn-fort", type: "button", hidden: true, onclick: () => { i++; pose(); } }, i + 1 < items.length ? "Suivant ➜" : "Voir mon score");
+        function fin() { verifier.hidden = effacer.hidden = true; suite.hidden = false; ligne.classList.add(info.classList.contains("ok") ? "ok" : "ko"); suite.focus(); }
+        r.replaceChildren(
+          el("div", { class: "jeu-titre" }, el("span", {}, "🧩 Construire l'intitulé"), el("small", {}, `Intitulé ${i + 1} / ${items.length} · ⭐ ${score}`)),
+          el("p", { class: "question" }, "Le brouillon dit :"),
+          el("div", { class: "cv-mal" }, `« ${x.mal} »`),
+          el("p", {}, "Construisez la version professionnelle. Attention : certaines étiquettes sont des pièges."),
+          ligne, reserve, info, el("div", { class: "barre-btn" }, effacer, verifier, suite));
+      }
+      pose();
+    }
+    partie();
+  };
+
+  /* ---------- Souris : attraper les cibles (clic gauche) ---------- */
+  S.sourisCibles = (r, o, ctx) => {
+    const { el } = ctx;
+    const nb = o.nombre || 12;
+    function accueil() {
+      r.replaceChildren(
+        el("div", { class: "mission" }, `🎯 ${nb} cibles vont apparaître l'une après l'autre. Cliquez dessus avec le bouton gauche, le plus vite possible. Elles rapetissent !`),
+        el("div", { class: "souris-aire souris-depart" }, el("button", { class: "btn btn-fort", type: "button", onclick: partie }, "▶ Commencer")));
+    }
+    function partie() {
+      let n = 0, rates = 0;
+      const debut = Date.now();
+      const etat = el("div", { class: "mission", role: "status" });
+      const aire = el("div", { class: "souris-aire" });
+      const cible = el("button", { class: "souris-cible", type: "button", "aria-label": "Cible" }, "🎯");
+      const maj = () => { etat.textContent = `🎯 Cible ${Math.min(n + 1, nb)} / ${nb} · ratés : ${rates}`; };
+      function place() {
+        const t = Math.round(76 - (n / (nb - 1)) * 44);
+        const w = aire.clientWidth || 500, h = aire.clientHeight || 300;
+        cible.style.width = cible.style.height = t + "px";
+        cible.style.fontSize = Math.round(t * .6) + "px";
+        cible.style.left = Math.round(Math.random() * Math.max(0, w - t - 8) + 4) + "px";
+        cible.style.top = Math.round(Math.random() * Math.max(0, h - t - 8) + 4) + "px";
+      }
+      cible.addEventListener("click", e => {
+        e.stopPropagation();
+        n++;
+        aire.append(el("span", { class: "souris-touche", style: `left:${cible.style.left};top:${cible.style.top}` }, "✔"));
+        setTimeout(() => aire.querySelector(".souris-touche")?.remove(), 450);
+        if (n >= nb) {
+          const s = Math.round((Date.now() - debut) / 100) / 10;
+          return finPartie(r, ctx, { score: nb, total: nb + rates, unite: "clics réussis", type: "Clic gauche", message: `🌟 ${nb} cibles en ${String(s).replace(".", ",")} secondes${rates ? `, avec ${rates} clic${rates > 1 ? "s" : ""} à côté` : ", sans un seul raté"} ! ⭐`, detail: [{ q: "Cibles touchées", donne: String(nb), ok: true }, { q: "Clics à côté", donne: String(rates), ok: rates === 0, e: "Gardez la souris immobile au moment de cliquer." }], rejouer: accueil });
+        }
+        maj(); place();
+      });
+      aire.addEventListener("click", () => { rates++; maj(); aire.classList.add("rate"); setTimeout(() => aire.classList.remove("rate"), 250); });
+      aire.append(cible);
+      r.replaceChildren(etat, aire);
+      maj(); place();
+    }
+    accueil();
+  };
+
+  /* ---------- Souris : le double-clic pour ouvrir ---------- */
+  // fichiers : [[nom, cleIcone, contenu]] ; missions : noms à ouvrir
+  S.sourisDouble = (r, o, ctx) => {
+    const { el, melange } = ctx;
+    function partie() {
+      const missions = melange(o.missions);
+      let m = 0, erreurs = 0, aideClic = false;
+      const detail = [];
+      const etat = el("div", { class: "mission", role: "status" });
+      const info = el("div", { class: "retour", role: "status" });
+      const aire = el("div", { class: "souris-aire souris-bureau" });
+      const fenetre = el("div", { class: "souris-fenetre", hidden: true });
+      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${missions.length} : ouvrez <strong>${missions[m]}</strong> par un double-clic.`); };
+      let dernier = { b: null, t: 0 };
+      o.fichiers.forEach(([nom, cle, contenu]) => {
+        const b = el("button", { class: "souris-icone", type: "button" });
+        b.innerHTML = dessinIcone(cle, "", 48) + `<span>${nom}</span>`;
+        b.addEventListener("click", () => {
+          aire.querySelectorAll(".souris-icone").forEach(x => x.classList.toggle("choisi", x === b));
+          const t = Date.now();
+          if (dernier.b === b && t - dernier.t > 500 && t - dernier.t < 1600) { info.className = "retour ko"; info.textContent = "Presque ! Les deux clics étaient trop lents. Cliquez deux fois plus vite, sans bouger la souris."; }
+          else if (!aideClic && t - dernier.t > 1600) { aideClic = true; info.className = "retour info"; info.textContent = "Un seul clic sélectionne l'icône (elle devient bleue). Pour ouvrir, faites un double-clic : deux clics rapides, sans bouger."; }
+          dernier = { b, t };
+        });
+        b.addEventListener("dblclick", () => {
+          if (!fenetre.hidden) return;
+          if (nom !== missions[m]) {
+            erreurs++;
+            info.className = "retour ko";
+            info.innerHTML = ctx.riche(`❌ Vous avez ouvert « ${nom} ». Lisez bien la mission : il faut ouvrir <strong>${missions[m]}</strong>.`);
+            detail.push({ q: `Ouvrir ${missions[m]}`, donne: nom, bonne: missions[m], ok: false });
+            return;
+          }
+          info.className = "retour ok";
+          info.textContent = "✅ Bravo, le double-clic a ouvert « " + nom + " ». Fermez la fenêtre avec la croix ✕.";
+          detail.push({ q: `Ouvrir ${missions[m]}`, donne: nom, ok: true });
+          fenetre.replaceChildren(
+            el("div", { class: "souris-fenetre-barre" }, el("span", { html: dessinIcone(cle, "", 18) + " " + nom }), el("button", { type: "button", class: "souris-fermer", "aria-label": "Fermer", onclick: () => {
+              fenetre.hidden = true;
+              m++;
+              if (m >= missions.length) return finPartie(r, ctx, { score: missions.length, total: missions.length + erreurs, unite: "ouvertures réussies", type: "Double-clic", detail, message: "🌟 Vous maîtrisez le double-clic ! ⭐", rejouer: partie });
+              info.className = "retour"; info.textContent = "";
+              maj();
+            } }, "✕")),
+            el("div", { class: "souris-fenetre-corps", html: contenu }));
+          fenetre.hidden = false;
+        });
+        aire.append(b);
+      });
+      aire.append(fenetre);
+      r.replaceChildren(etat, aire, info);
+      maj();
+    }
+    partie();
+  };
+
+  /* ---------- Souris : le clic droit et son menu ---------- */
+  S.sourisDroit = (r, o, ctx) => {
+    const { el } = ctx;
+    const MENU_FICHIER = ["Ouvrir", "Couper", "Copier", "Renommer", "Supprimer", "Propriétés"];
+    const MENU_FOND = ["Affichage", "Trier par", "Actualiser", "Nouveau dossier", "Personnaliser"];
+    function partie() {
+      let m = 0, erreurs = 0, aideGauche = false;
+      const missions = o.missions;
+      const detail = [];
+      const etat = el("div", { class: "mission", role: "status" });
+      const info = el("div", { class: "retour", role: "status" });
+      const aire = el("div", { class: "souris-aire souris-bureau", title: "" });
+      const menu = el("div", { class: "souris-menu", role: "menu", hidden: true });
+      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${missions.length} : ${missions[m].t}`); };
+      const icones = new Map();
+      function ajoute([nom, cle]) {
+        const b = el("button", { class: "souris-icone", type: "button" });
+        b.innerHTML = dessinIcone(cle, "", 48) + `<span>${nom}</span>`;
+        b.dataset.nom = nom;
+        b.addEventListener("click", e => {
+          e.stopPropagation();
+          menu.hidden = true;
+          aire.querySelectorAll(".souris-icone").forEach(x => x.classList.toggle("choisi", x === b));
+          if (!aideGauche) { aideGauche = true; info.className = "retour info"; info.innerHTML = "C'est un clic <strong>gauche</strong> : il sélectionne seulement. Pour le menu, cliquez avec le bouton <strong>droit</strong> (sur le pavé tactile : touchez avec deux doigts en même temps)."; }
+        });
+        b.addEventListener("contextmenu", e => { e.preventDefault(); e.stopPropagation(); ouvre(e, nom); });
+        icones.set(nom, b);
+        aire.insertBefore(b, menu);
+      }
+      function ouvre(e, nom) {
+        aire.querySelectorAll(".souris-icone").forEach(x => x.classList.toggle("choisi", x.dataset.nom === nom));
+        const liste = nom ? MENU_FICHIER : MENU_FOND;
+        menu.replaceChildren(...liste.map(a => el("button", { type: "button", role: "menuitem", onclick: ev => { ev.stopPropagation(); choisit(nom, a); } }, a)));
+        const box = aire.getBoundingClientRect();
+        menu.hidden = false;
+        const x = Math.min(e.clientX - box.left, box.width - menu.offsetWidth - 4);
+        const y = Math.min(e.clientY - box.top, box.height - menu.offsetHeight - 4);
+        menu.style.left = Math.max(4, x) + "px";
+        menu.style.top = Math.max(4, y) + "px";
+      }
+      function choisit(nom, action) {
+        menu.hidden = true;
+        const x = missions[m];
+        const bonneCible = (x.cible || null) === (nom || null);
+        if (!bonneCible || action !== x.action) {
+          erreurs++;
+          info.className = "retour ko";
+          info.innerHTML = !bonneCible
+            ? (x.cible ? `❌ Ce clic droit était sur ${nom ? "« " + nom + " »" : "le fond du bureau"}. Faites le clic droit sur <strong>${x.cible}</strong>.` : "❌ Pour créer un dossier, faites le clic droit sur le <strong>fond du bureau</strong>, là où il n'y a pas d'icône.")
+            : `❌ Le menu est le bon, mais il fallait choisir <strong>${x.action}</strong>.`;
+          detail.push({ q: x.t.replace(/<[^>]+>/g, ""), donne: (nom || "Fond du bureau") + " › " + action, bonne: (x.cible || "Fond du bureau") + " › " + x.action, ok: false });
+          return;
+        }
+        detail.push({ q: x.t.replace(/<[^>]+>/g, ""), donne: (nom || "Fond du bureau") + " › " + action, ok: true });
+        info.className = "retour ok";
+        info.innerHTML = "✅ " + x.ok;
+        if (action === "Renommer" && x.nouveau) { const b = icones.get(nom); b.querySelector("span").textContent = x.nouveau; b.dataset.nom = x.nouveau; icones.set(x.nouveau, b); icones.delete(nom); }
+        if (action === "Supprimer") { icones.get(nom).remove(); icones.delete(nom); }
+        if (action === "Nouveau dossier") ajoute(["Nouveau dossier", "dossier"]);
+        m++;
+        if (m >= missions.length) return setTimeout(() => finPartie(r, ctx, { score: missions.length, total: missions.length + erreurs, unite: "actions réussies", type: "Clic droit", detail, message: "🌟 Le clic droit n'a plus de secret pour vous ! ⭐", rejouer: partie }), 1400);
+        maj();
+      }
+      aire.append(menu);
+      o.fichiers.forEach(ajoute);
+      aire.addEventListener("contextmenu", e => { e.preventDefault(); ouvre(e, null); });
+      aire.addEventListener("click", () => { menu.hidden = true; aire.querySelectorAll(".souris-icone").forEach(x => x.classList.remove("choisi")); });
+      r.replaceChildren(etat, aire, info);
+      maj();
+    }
+    partie();
+  };
+
+  /* ---------- Souris : glisser-déposer ---------- */
+  // bacs : [[nom, cleIcone]] ; fichiers : [[nom, cleIcone, numéroDuBac, pourquoi]]
+  S.sourisGlisser = (r, o, ctx) => {
+    const { el, melange } = ctx;
+    function partie() {
+      let ranges = 0, erreurs = 0;
+      const fichiers = melange(o.fichiers);
+      const detail = [];
+      const etat = el("div", { class: "mission", role: "status" });
+      const info = el("div", { class: "retour", role: "status" });
+      const aire = el("div", { class: "souris-aire souris-glisser" });
+      const pile = el("div", { class: "souris-pile" });
+      const bacs = el("div", { class: "souris-bacs" });
+      const maj = () => { etat.textContent = `🎯 Rangez chaque fichier dans le bon dossier : maintenez le bouton gauche enfoncé sur le fichier, déplacez-le, puis lâchez. Encore ${fichiers.length - ranges}.`; };
+      const zones = o.bacs.map(([nom, cle], k) => {
+        const z = el("div", { class: "souris-bac", "data-k": k });
+        z.innerHTML = dessinIcone(cle, "📁", 52) + `<strong>${nom}</strong><small>0 fichier</small>`;
+        z.compte = 0;
+        bacs.append(z);
+        return z;
+      });
+      fichiers.forEach(([nom, cle, k, pourquoi]) => {
+        const f = el("div", { class: "souris-fichier", tabindex: "0", role: "button", "aria-label": nom });
+        f.innerHTML = dessinIcone(cle, "📄", 40) + `<span>${nom}</span>`;
+        let depart = null, bouge = false;
+        f.addEventListener("pointerdown", e => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          f.setPointerCapture(e.pointerId);
+          depart = { x: e.clientX, y: e.clientY };
+          bouge = false;
+          f.classList.add("prise");
+        });
+        f.addEventListener("pointermove", e => {
+          if (!depart) return;
+          const dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+          if (Math.abs(dx) + Math.abs(dy) > 4) bouge = true;
+          f.style.transform = `translate(${dx}px, ${dy}px)`;
+          const sous = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains("souris-bac"));
+          zones.forEach(z => z.classList.toggle("survol", z === sous));
+        });
+        const lache = e => {
+          if (!depart) return;
+          depart = null;
+          f.classList.remove("prise");
+          f.style.transform = "";
+          zones.forEach(z => z.classList.remove("survol"));
+          if (!bouge) { info.className = "retour info"; info.textContent = "Ce n'était qu'un clic. Gardez le bouton gauche enfoncé pendant que vous déplacez le fichier, puis lâchez-le sur le dossier."; return; }
+          const sous = document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains("souris-bac"));
+          if (!sous) { info.className = "retour info"; info.textContent = "Le fichier est revenu à sa place : lâchez-le bien au-dessus d'un dossier."; return; }
+          const kb = +sous.dataset.k;
+          if (kb !== k) {
+            erreurs++;
+            info.className = "retour ko";
+            info.innerHTML = ctx.riche(`❌ « ${nom} » ne va pas dans ${o.bacs[kb][0]}. ${pourquoi}`);
+            detail.push({ q: nom, donne: o.bacs[kb][0], bonne: o.bacs[k][0], ok: false, e: pourquoi });
+            return;
+          }
+          ranges++;
+          sous.compte++;
+          sous.querySelector("small").textContent = sous.compte + " fichier" + (sous.compte > 1 ? "s" : "");
+          sous.classList.add("recu"); setTimeout(() => sous.classList.remove("recu"), 500);
+          f.remove();
+          info.className = "retour ok";
+          info.innerHTML = ctx.riche(`✅ « ${nom} » est rangé dans ${o.bacs[k][0]}. ${pourquoi}`);
+          if (!detail.some(d => d.q === nom)) detail.push({ q: nom, donne: o.bacs[k][0], ok: true });
+          if (ranges >= fichiers.length) return setTimeout(() => finPartie(r, ctx, { score: fichiers.length, total: fichiers.length + erreurs, unite: "fichiers bien rangés", type: "Glisser-déposer", detail, message: "🌟 Tout est rangé ! Le glisser-déposer, c'est acquis. ⭐", rejouer: partie }), 900);
+          maj();
+        };
+        f.addEventListener("pointerup", lache);
+        f.addEventListener("pointercancel", () => { depart = null; f.classList.remove("prise"); f.style.transform = ""; });
+        pile.append(f);
+      });
+      aire.append(pile, bacs);
+      r.replaceChildren(etat, aire, info);
+      maj();
+    }
+    partie();
+  };
+
+  /* ---------- Souris : la molette (défiler et zoomer) ---------- */
+  S.sourisMolette = (r, o, ctx) => {
+    const { el } = ctx;
+    function partie() {
+      let m = 0, zoom = 100;
+      const etat = el("div", { class: "mission", role: "status" });
+      const info = el("div", { class: "retour", role: "status" });
+      const missions = [
+        "Descendez dans la page avec la <strong>molette</strong> (ou en glissant <strong>deux doigts</strong> sur le pavé tactile) jusqu'au trésor 💎, puis cliquez dessus.",
+        "Remontez tout en haut de la page et cliquez sur le bouton <strong>⬆ J'y suis</strong>.",
+        "La souris au-dessus de la page, agrandissez le texte jusqu'à <strong>150 %</strong> : maintenez {Ctrl} et tournez la molette vers l'avant (sur le pavé tactile : écartez deux doigts).",
+        "Revenez à <strong>100 %</strong> : maintenez {Ctrl} et tournez la molette vers vous (sur le pavé tactile : rapprochez deux doigts)."
+      ];
+      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${missions.length} : ${missions[m]}`); };
+      const loupe = el("div", { class: "souris-loupe", "aria-live": "polite" }, "🔍 100 %");
+      const page = el("div", { class: "souris-page", tabindex: "0" });
+      const contenu = el("div", { class: "souris-page-contenu" });
+      const haut = el("button", { class: "btn btn-petit", type: "button", hidden: true, onclick: () => { if (m === 1) suivante("✅ Vous êtes remonté tout en haut."); } }, "⬆ J'y suis");
+      contenu.append(haut, el("h3", {}, o.titre || "Les recettes de la semaine"));
+      (o.lignes || []).forEach(t => contenu.append(el("p", { html: t })));
+      const tresor = el("button", { class: "souris-tresor", type: "button", onclick: () => { if (m === 0) { haut.hidden = false; suivante("✅ Trésor trouvé ! La molette fait défiler la page."); } } }, "💎 Le trésor !");
+      contenu.append(tresor);
+      page.append(contenu);
+      const zoomer = () => { contenu.style.fontSize = zoom + "%"; loupe.textContent = "🔍 " + zoom + " %"; };
+      page.addEventListener("wheel", e => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        zoom = Math.max(50, Math.min(250, zoom + (e.deltaY < 0 ? 10 : -10)));
+        zoomer();
+        if (m === 2 && zoom >= 150) suivante("✅ Le texte est agrandi : {Ctrl} + molette, c'est le zoom.");
+        else if (m === 3 && zoom <= 100) suivante("✅ Retour à la taille normale.");
+      }, { passive: false });
+      function suivante(t) {
+        info.className = "retour ok";
+        info.innerHTML = ctx.riche(t);
+        m++;
+        if (m >= missions.length) return setTimeout(() => finPartie(r, ctx, { score: 4, total: 4, unite: "missions réussies", type: "Molette", detail: [{ q: "Descendre avec la molette", ok: true }, { q: "Remonter en haut de la page", ok: true }, { q: "Zoomer avec Ctrl + molette", ok: true }, { q: "Dézoomer", ok: true }], message: "🌟 Défiler et zoomer : c'est acquis ! ⭐", rejouer: partie }), 1200);
+        maj();
+      }
+      r.replaceChildren(etat, el("div", { class: "souris-molette" }, loupe, page), info);
+      maj();
+    }
+    partie();
+  };
+
+  /* ---------- Souris : sélectionner du texte ---------- */
+  // missions : [{ t, attendu }] ; texte : paragraphes
+  S.sourisSelection = (r, o, ctx) => {
+    const { el } = ctx;
+    // Un double-clic sur « d'entraînement » prend aussi le « d' » : on l'accepte.
+    const norme = t => t.replace(/\s+/g, " ").replace(/^[\s«»"',.;:!?]+|[\s«»"',.;:!?]+$/g, "").replace(/^(?:[dlnsjcm]|qu)['’]/i, "").trim().toLowerCase();
+    function partie() {
+      let m = 0, essais = 0;
+      const detail = [];
+      const etat = el("div", { class: "mission", role: "status" });
+      const info = el("div", { class: "retour", role: "status" });
+      const texte = el("div", { class: "souris-texte" }, ...o.texte.map(t => el("p", {}, t)));
+      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${o.missions.length} : ${o.missions[m].t}`); };
+      let attente = null;
+      const controle = () => {
+        if (m >= o.missions.length) return;
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !texte.contains(sel.anchorNode)) return;
+        const lu = norme(sel.toString());
+        const x = o.missions[m];
+        if (lu === norme(x.attendu)) {
+          detail.push({ q: x.t.replace(/<[^>]+>/g, "").replace(/[{}]/g, ""), ok: essais === 0, e: essais ? "Réussi après " + (essais + 1) + " essais." : "" });
+          info.className = "retour ok";
+          info.innerHTML = ctx.riche("✅ " + x.ok);
+          m++; essais = 0;
+          if (m >= o.missions.length) {
+            const score = detail.filter(d => d.ok).length;
+            return setTimeout(() => { window.getSelection().removeAllRanges(); finPartie(r, ctx, { score, total: detail.length, unite: "sélections du premier coup", type: "Sélection", detail, message: "🌟 Vous savez sélectionner du texte à la souris ! ⭐", rejouer: partie }); }, 1500);
+          }
+          setTimeout(maj, 300);
+        } else {
+          essais++;
+          info.className = "retour ko";
+          info.innerHTML = ctx.riche(`❌ Vous avez sélectionné « ${sel.toString().trim().slice(0, 80)}${sel.toString().trim().length > 80 ? "…" : ""} ». ${x.aide || "Cliquez ailleurs pour désélectionner, puis réessayez."}`);
+        }
+      };
+      const plusTard = () => { clearTimeout(attente); attente = setTimeout(controle, 350); };
+      texte.addEventListener("mouseup", plusTard);
+      texte.addEventListener("keyup", plusTard);
+      r.replaceChildren(etat, texte, info);
+      maj();
+    }
+    partie();
+  };
+
+  /* ---------- Ancrer les fenêtres pour de vrai : glisser vers un bord, un coin, ou le bouton Agrandir ---------- */
+  // o.ecrans : 1 ou 2 (mode Étendre) ; o.fenetres : [[nom, cleIcone]] ; o.missions : [{ t, attendu: { Nom: { ecran, zone } }, ok }]
+  // Zones : G, D, HG, HD, BG, BD, PLEIN, T1, T2, T3 (trois colonnes).
+  S.ancrage = (r, o, ctx) => {
+    const { el } = ctx;
+    const ZONES = { G: [0, 0, 50, 100], D: [50, 0, 50, 100], HG: [0, 0, 50, 50], HD: [50, 0, 50, 50], BG: [0, 50, 50, 50], BD: [50, 50, 50, 50], PLEIN: [0, 0, 100, 100], T1: [0, 0, 33.34, 100], T2: [33.33, 0, 33.34, 100], T3: [66.66, 0, 33.34, 100] };
+    const NOMS = { G: "la moitié gauche", D: "la moitié droite", HG: "le coin haut gauche", HD: "le coin haut droit", BG: "le coin bas gauche", BD: "le coin bas droit", PLEIN: "le plein écran", T1: "le tiers gauche", T2: "le tiers du milieu", T3: "le tiers droit" };
+    const DISPOS = [["Deux moitiés", ["G", "D"]], ["Trois colonnes", ["T1", "T2", "T3"]], ["Une moitié et deux quarts", ["G", "HD", "BD"]], ["Quatre quarts", ["HG", "HD", "BG", "BD"]]];
+    const nbEcrans = o.ecrans || 1;
+    function partie() {
+      let m = 0, z = 10, erreurs = 0;
+      const detail = [];
+      const etat = el("div", { class: "mission", role: "status" });
+      const info = el("div", { class: "retour", role: "status" });
+      const bureau = el("div", { class: "anc-bureau" + (nbEcrans > 1 ? " deux" : "") });
+      const ecrans = [];
+      for (let k = 0; k < nbEcrans; k++) {
+        // Le plan : la partie de l'écran au-dessus de la barre des tâches, où vivent les fenêtres.
+        const e = el("div", { class: "anc-plan" });
+        const cadre = el("div", { class: "anc-ecran" }, el("span", { class: "anc-num" }, nbEcrans > 1 ? "Écran " + (k + 1) : ""), e, el("div", { class: "anc-barre" }, el("span", {}, "⊞")));
+        const ap = el("div", { class: "anc-apercu", hidden: true });
+        e.append(ap);
+        e.apercu = ap;
+        e.barre = cadre.querySelector(".anc-barre");
+        ecrans.push(e);
+        bureau.append(el("div", { class: "anc-moniteur" }, cadre, el("div", { class: "anc-pied" })));
+      }
+      const fen = {};
+      const posDe = n => fen[n].pos;
+      function applique(n, pos) {
+        const f = fen[n];
+        f.pos = pos;
+        const [x, y, w, h] = pos.zone ? ZONES[pos.zone] : [pos.x, pos.y, pos.w, pos.h];
+        if (f.parentNode !== ecrans[pos.ecran]) ecrans[pos.ecran].insertBefore(f, ecrans[pos.ecran].apercu);
+        Object.assign(f.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%" });
+        f.classList.toggle("ancree", !!pos.zone);
+        devant(n);
+      }
+      function devant(n) { fen[n].style.zIndex = ++z; Object.values(fen).forEach(x => x.classList.toggle("active", x === fen[n])); }
+      function verifie() {
+        const x = o.missions[m];
+        if (!x) return;
+        const ok = Object.entries(x.attendu).every(([n, a]) => (a.ecran === undefined || posDe(n).ecran === a.ecran) && (a.zone === undefined || posDe(n).zone === a.zone));
+        if (!ok) return false;
+        detail.push({ q: x.t.replace(/<[^>]+>/g, ""), ok: true });
+        info.className = "retour ok";
+        info.innerHTML = ctx.riche("✅ " + (x.ok || "Bien joué !"));
+        m++;
+        if (m >= o.missions.length) setTimeout(() => finPartie(r, ctx, { score: o.missions.length, total: o.missions.length + erreurs, unite: "missions réussies", type: nbEcrans > 1 ? "Deux écrans" : "Ancrage", detail, message: nbEcrans > 1 ? "🌟 Vous savez travailler sur deux écrans ! ⭐" : "🌟 Vos fenêtres sont parfaitement rangées ! ⭐", rejouer: partie }), 1300);
+        else maj();
+        return true;
+      }
+      function rate(texte) {
+        erreurs++;
+        info.className = "retour ko";
+        info.innerHTML = ctx.riche(texte);
+      }
+      // Le bouton Agrandir : clic = plein écran ; survol = les dispositions
+      let panneau = null, minuterie = null;
+      function fermePanneau() { if (panneau) { panneau.remove(); panneau = null; } }
+      function ouvrePanneau(n, bouton) {
+        clearTimeout(minuterie);
+        fermePanneau();
+        const e = ecrans[posDe(n).ecran];
+        panneau = el("div", { class: "anc-dispos", role: "menu", "aria-label": "Dispositions d'ancrage" });
+        DISPOS.forEach(([nom, zones]) => {
+          const g = el("div", { class: "anc-dispo", title: nom });
+          zones.forEach(zn => {
+            const [x, y, w, h] = ZONES[zn];
+            g.append(el("button", { type: "button", "aria-label": nom + " : " + NOMS[zn], style: `left:${x}%;top:${y}%;width:${w}%;height:${h}%`, onclick: ev => {
+              ev.stopPropagation();
+              fermePanneau();
+              applique(n, { ecran: posDe(n).ecran, zone: zn });
+              if (verifie() === false) controleRate(n);
+            } }));
+          });
+          panneau.append(g);
+        });
+        const be = e.getBoundingClientRect(), bb = bouton.getBoundingClientRect();
+        e.append(panneau);
+        panneau.style.top = Math.max(2, bb.bottom - be.top + 2) + "px";
+        panneau.style.left = Math.max(2, Math.min(bb.right - be.left - panneau.offsetWidth, be.width - panneau.offsetWidth - 2)) + "px";
+        panneau.style.zIndex = ++z + 50;
+        panneau.addEventListener("pointerenter", () => clearTimeout(minuterie));
+        panneau.addEventListener("pointerleave", () => { minuterie = setTimeout(fermePanneau, 400); });
+      }
+      // Une fenêtre a été posée : si la mission la concernait et que ce n'est pas bon, on explique.
+      function controleRate(n) {
+        const x = o.missions[m];
+        if (!x || !x.attendu[n]) return;
+        const a = x.attendu[n], p = posDe(n);
+        if (a.zone && p.zone && p.zone !== a.zone && Object.keys(x.attendu).length === 1) rate(`❌ « ${n} » est sur ${NOMS[p.zone]}. La mission demande ${NOMS[a.zone]}.`);
+        else if (a.ecran !== undefined && p.ecran !== a.ecran && Object.keys(x.attendu).length === 1) rate(`❌ « ${n} » est sur l'écran ${p.ecran + 1}. La mission demande l'écran ${a.ecran + 1}.`);
+      }
+      (o.fenetres).forEach(([n, cle, depart], i) => {
+        const titre = el("div", { class: "anc-titre" }, el("span", { class: "anc-nom", html: dessinIcone(cle, "", 16) + " " + n }));
+        const btnAgr = el("button", { type: "button", class: "anc-btn", "aria-label": "Agrandir (survolez pour les dispositions)", title: "Agrandir" }, "☐");
+        titre.append(el("span", { class: "anc-btns" }, el("button", { type: "button", class: "anc-btn", tabindex: "-1", "aria-hidden": "true" }, "—"), btnAgr, el("button", { type: "button", class: "anc-btn anc-x", tabindex: "-1", "aria-hidden": "true" }, "✕")));
+        const f = el("div", { class: "anc-fen", "data-nom": n }, titre, el("div", { class: "anc-corps", html: dessinIcone(cle, "", 34) }));
+        fen[n] = f;
+        f.addEventListener("pointerdown", () => devant(n));
+        btnAgr.addEventListener("pointerenter", () => ouvrePanneau(n, btnAgr));
+        btnAgr.addEventListener("pointerleave", () => { minuterie = setTimeout(fermePanneau, 500); });
+        btnAgr.addEventListener("click", ev => {
+          ev.stopPropagation();
+          if (panneau) { fermePanneau(); }
+          const p = posDe(n);
+          if (p.zone === "PLEIN") applique(n, p.avant || { ecran: p.ecran, x: 10, y: 10, w: 46, h: 50 });
+          else applique(n, { ecran: p.ecran, zone: "PLEIN", avant: p });
+          if (verifie() === false) controleRate(n);
+        });
+        titre.addEventListener("dblclick", ev => { if (ev.target.closest(".anc-btn")) return; btnAgr.click(); });
+        // Glisser la fenêtre par sa barre de titre
+        let prise = null;
+        titre.addEventListener("pointerdown", e => {
+          if (e.button !== 0 || e.target.closest(".anc-btn")) return;
+          e.preventDefault();
+          fermePanneau();
+          titre.setPointerCapture(e.pointerId);
+          const b = f.getBoundingClientRect();
+          prise = { x: e.clientX, y: e.clientY, dx: e.clientX - b.left, dy: e.clientY - b.top, bx: b.left, by: b.top, w: b.width, h: b.height, bouge: false };
+        });
+        const cible = e => {
+          let k = 0, meilleur = Infinity;
+          ecrans.forEach((s, i2) => { const b = s.getBoundingClientRect(); const d = e.clientX < b.left ? b.left - e.clientX : e.clientX > b.right ? e.clientX - b.right : 0; if (d < meilleur) { meilleur = d; k = i2; } });
+          const b = ecrans[k].getBoundingClientRect();
+          const px = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100));
+          const py = Math.max(0, Math.min(100, (e.clientY - b.top) / b.height * 100));
+          const bordG = px <= 3, bordD = px >= 97, haut = py <= 4, bas = py >= 93;
+          // En mode deux écrans, le bord commun entre les écrans ne sert pas à ancrer : on passe d'un écran à l'autre.
+          const interieurG = nbEcrans > 1 && k === 1, interieurD = nbEcrans > 1 && k === 0;
+          let zone = null;
+          if ((bordG && !interieurG) && (haut || py <= 10)) zone = "HG";
+          else if ((bordD && !interieurD) && (haut || py <= 10)) zone = "HD";
+          else if ((bordG && !interieurG) && bas) zone = "BG";
+          else if ((bordD && !interieurD) && bas) zone = "BD";
+          else if (bordG && !interieurG) zone = "G";
+          else if (bordD && !interieurD) zone = "D";
+          else if (haut) zone = "PLEIN";
+          const w = prise.w / b.width * 100, h = prise.h / b.height * 100;
+          const x = Math.max(0, Math.min(100 - w, (e.clientX - prise.dx - b.left) / b.width * 100));
+          const y = Math.max(0, Math.min(100 - h, (e.clientY - prise.dy - b.top) / b.height * 100));
+          return { ecran: k, zone, x, y, w: Math.min(w, 70), h: Math.min(h, 80) };
+        };
+        titre.addEventListener("pointermove", e => {
+          if (!prise) return;
+          const dx = e.clientX - prise.x, dy = e.clientY - prise.y;
+          if (!prise.bouge && Math.abs(dx) + Math.abs(dy) < 4) return;
+          if (!prise.bouge && posDe(n).zone) {
+            // On décroche une fenêtre ancrée : elle reprend une taille normale, sous la souris.
+            const b = ecrans[posDe(n).ecran].getBoundingClientRect();
+            prise.w = b.width * .46; prise.h = b.height * .5; prise.dx = Math.min(prise.dx, prise.w / 2);
+            f.style.width = prise.w + "px"; f.style.height = prise.h + "px";
+          }
+          prise.bouge = true;
+          f.classList.add("prise");
+          f.style.transform = `translate(${e.clientX - prise.dx - prise.bx}px, ${e.clientY - prise.dy - prise.by}px)`;
+          const c = cible(e);
+          ecrans.forEach((s, i2) => {
+            const ap = s.apercu;
+            if (i2 === c.ecran && c.zone) {
+              const [x, y, w, h] = ZONES[c.zone];
+              Object.assign(ap.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%", zIndex: z + 1 });
+              ap.hidden = false;
+            } else ap.hidden = true;
+          });
+        });
+        const lache = e => {
+          if (!prise) return;
+          const bouge = prise.bouge;
+          const c = bouge ? cible(e) : null;
+          prise = null;
+          f.classList.remove("prise");
+          f.style.transform = "";
+          ecrans.forEach(s => s.apercu.hidden = true);
+          if (!bouge) return;
+          applique(n, c.zone ? { ecran: c.ecran, zone: c.zone } : { ecran: c.ecran, x: c.x, y: c.y, w: c.w, h: c.h });
+          if (verifie() === false) controleRate(n);
+        };
+        titre.addEventListener("pointerup", lache);
+        titre.addEventListener("pointercancel", lache);
+        applique(n, depart || { ecran: 0, x: 3 + i * 17, y: 6 + i * 9, w: 42, h: 48 });
+      });
+      // La barre des tâches : un clic ramène la fenêtre devant les autres.
+      ecrans.forEach(e => {
+        const barre = e.barre;
+        o.fenetres.forEach(([n, cle]) => barre.append(el("button", { type: "button", class: "anc-tache", title: n, "aria-label": "Afficher " + n, html: dessinIcone(cle, "", 16), onclick: () => devant(n) })));
+      });
+      const maj = () => { etat.innerHTML = ctx.riche(`🎯 Mission ${m + 1} / ${o.missions.length} : ${o.missions[m].t}`); };
+      r.replaceChildren(etat, el("p", { class: "anc-aide" }, "Une fenêtre est cachée ? Cliquez sur son icône dans la barre des tâches, en bas de l'écran."), bureau, info);
+      maj();
+    }
+    partie();
+  };
+
+  /* ---------- Paramètres > Affichage : placer les écrans comme sur la table ---------- */
+  S.dispositionEcrans = (r, o, ctx) => {
+    const { el, melange } = ctx;
+    const PLACES = { gauche: "à gauche", droite: "à droite", dessus: "au-dessus", dessous: "en dessous" };
+    function partie() {
+      const situations = melange(o.situations);
+      let m = 0, erreurs = 0, place = "droite", principal = 1;
+      const detail = [];
+      const etat = el("div", { class: "mission", role: "status" });
+      const info = el("div", { class: "retour", role: "status" });
+      const zone = el("div", { class: "disp-zone" });
+      const e1 = el("div", { class: "disp-ecran un" }, "1");
+      const e2 = el("div", { class: "disp-ecran deux", tabindex: "0", role: "button", "aria-label": "Écran 2 : glissez-le à sa place" }, "2");
+      zone.append(e1, e2);
+      let choisi = 2;
+      const coche = el("input", { type: "checkbox", id: "disp-principal" });
+      const ligneP = el("label", { class: "disp-option", for: "disp-principal" }, coche, " En faire mon écran principal");
+      const titreChoisi = el("strong");
+      const majChoisi = () => {
+        e1.classList.toggle("choisi", choisi === 1); e2.classList.toggle("choisi", choisi === 2);
+        titreChoisi.textContent = "Écran " + choisi + " sélectionné";
+        coche.checked = principal === choisi; coche.disabled = principal === choisi;
+      };
+      e1.addEventListener("click", () => { choisi = 1; majChoisi(); });
+      e2.addEventListener("click", () => { if (!e2.bouge) { choisi = 2; majChoisi(); } });
+      coche.addEventListener("change", () => { if (coche.checked) { principal = choisi; majChoisi(); } });
+      function dessine() { zone.dataset.place = place; }
+      // Glisser l'écran 2 autour de l'écran 1
+      let prise = null;
+      e2.addEventListener("pointerdown", ev => { if (ev.button !== 0) return; ev.preventDefault(); e2.setPointerCapture(ev.pointerId); prise = { x: ev.clientX, y: ev.clientY }; e2.bouge = false; });
+      e2.addEventListener("pointermove", ev => {
+        if (!prise) return;
+        const dx = ev.clientX - prise.x, dy = ev.clientY - prise.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) e2.bouge = true;
+        e2.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      e2.addEventListener("pointerup", ev => {
+        if (!prise) return;
+        prise = null;
+        e2.style.transform = "";
+        if (!e2.bouge) return;
+        const b = e1.getBoundingClientRect();
+        const cx = ev.clientX - (b.left + b.width / 2), cy = ev.clientY - (b.top + b.height / 2);
+        place = Math.abs(cx) / b.width > Math.abs(cy) / b.height ? (cx < 0 ? "gauche" : "droite") : (cy < 0 ? "dessus" : "dessous");
+        dessine();
+        setTimeout(() => { e2.bouge = false; }, 50);
+      });
+      const identifier = el("button", { class: "btn btn-petit", type: "button", onclick: () => {
+        zone.classList.add("identifie");
+        setTimeout(() => zone.classList.remove("identifie"), 1500);
+      } }, "Identifier");
+      const appliquer = el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: () => {
+        const s = situations[m];
+        if (!s) return;
+        const okPlace = place === s.place, okPrincipal = !s.principal || principal === s.principal;
+        if (okPlace && okPrincipal) {
+          detail.push({ q: s.t.replace(/<[^>]+>/g, ""), ok: true });
+          info.className = "retour ok";
+          info.innerHTML = ctx.riche("✅ " + (s.ok || `C'est réglé : la souris passera d'un écran à l'autre du bon côté.`));
+          m++;
+          if (m >= situations.length) return setTimeout(() => finPartie(r, ctx, { score: situations.length, total: situations.length + erreurs, unite: "réglages réussis", type: "Disposition des écrans", detail, message: "🌟 Vos écrans sont bien réglés ! ⭐", rejouer: partie }), 1300);
+          maj();
+        } else {
+          erreurs++;
+          detail.push({ q: s.t.replace(/<[^>]+>/g, ""), ok: false, donne: `écran 2 ${PLACES[place]}, écran principal : ${principal}`, bonne: `écran 2 ${PLACES[s.place]}` + (s.principal ? `, écran principal : ${s.principal}` : "") });
+          info.className = "retour ko";
+          info.innerHTML = !okPlace ? `❌ Sur la table, l'écran 2 est ${PLACES[s.place]} de l'écran 1. Glissez le rectangle 2 ${PLACES[s.place]} du 1, comme sur la table.` : `❌ La disposition est bonne, mais l'écran principal doit être l'écran ${s.principal} : cliquez dessus, puis cochez « En faire mon écran principal ».`;
+        }
+      } }, "Appliquer");
+      const maj = () => {
+        etat.innerHTML = ctx.riche(`🎯 Situation ${m + 1} / ${situations.length} : ${situations[m].t}`);
+        place = "droite"; principal = 1; choisi = 2; dessine(); majChoisi();
+      };
+      r.replaceChildren(etat,
+        el("div", { class: "disp-fenetre" },
+          el("div", { class: "disp-tete" }, "⚙️ Paramètres › Système › Écran"),
+          el("p", { class: "disp-aide" }, "Sélectionnez un écran pour modifier ses paramètres. Faites-le glisser pour le réorganiser."),
+          zone,
+          el("div", { class: "disp-outils" }, titreChoisi, identifier),
+          ligneP,
+          el("div", { class: "barre-btn" }, appliquer)),
+        info);
+      maj();
+    }
+    partie();
+  };
+
   return S;
 })();

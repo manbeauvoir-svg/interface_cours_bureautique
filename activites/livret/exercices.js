@@ -409,8 +409,18 @@ const EXERCICES = {
   "win-fenetres": {
     app: "windows", niveau: 1, duree: "15 min", titre: "Gérer les fenêtres",
     objectif: "Réduire, agrandir, déplacer, et travailler avec deux fenêtres côte à côte.",
-    suite: "win-capture",
+    suite: "win-ancrage",
     taches: ["Ouvrez l'Explorateur de fichiers avec {Windows+E}, puis le Bloc-notes.", "Essayez les 3 boutons en haut à droite d'une fenêtre : Réduire (—), Agrandir (☐), puis Restaurer. Retrouvez la fenêtre réduite en cliquant sur son icône dans la barre des tâches.", "Déplacez une fenêtre en la tenant par sa barre de titre (tout en haut). Changez sa taille en tirant un bord ou un coin.", "Mettez les deux fenêtres côte à côte : cliquez dans l'une, appuyez sur {Windows+←}, puis cliquez sur l'autre fenêtre dans les vignettes proposées à droite.", "Passez d'une fenêtre à l'autre avec {Alt+Tab}, sans la souris.", "Affichez le Bureau d'un coup avec {Windows+D}. Refaites {Windows+D} : vos fenêtres reviennent."]
+  },
+  "win-ancrage": {
+    app: "windows", niveau: 1, duree: "20 min", titre: "Ancrer ses fenêtres",
+    objectif: "Ranger plusieurs fenêtres à l'écran pour tout voir d'un coup, avec la souris puis au clavier.",
+    taches: ["Ouvrez quatre fenêtres : Word, Excel, l'Explorateur de fichiers ({Windows+E}) et le navigateur.", "Prenez Word par sa barre de titre et glissez-le contre le <strong>bord gauche</strong> de l'écran jusqu'à voir la zone claire, puis lâchez : il occupe la moitié gauche. Dans les vignettes proposées à droite, cliquez sur Excel : il remplit l'autre moitié.", "Glissez l'Explorateur dans le <strong>coin haut droit</strong> de l'écran : il prend un quart. Faites de même avec le navigateur dans le coin bas droit.", "Survolez le bouton <strong>Agrandir ☐</strong> d'une fenêtre (ou appuyez sur {Windows+Z}) et choisissez la disposition en <strong>trois colonnes</strong>. Remplissez les trois emplacements.", "Au clavier : cliquez dans Word, puis appuyez sur {Windows+←}, {Windows+→}, {Windows+↑} et {Windows+↓}. Observez ce que fait chaque raccourci.", "Survolez Word dans la barre des tâches : le <strong>groupe d'ancrage</strong> apparaît. Réduisez tout avec {Windows+D}, puis cliquez sur le groupe : toutes les fenêtres reviennent à leur place."]
+  },
+  "win-double-ecran": {
+    app: "windows", niveau: 2, duree: "20 min", titre: "Travailler sur deux écrans",
+    objectif: "Brancher et régler un second écran, puis y répartir son travail. À faire sur un poste à deux écrans.",
+    taches: ["Vérifiez que le second écran est branché (HDMI, DisplayPort ou USB-C) et allumé.", "Appuyez sur {Windows+P} et essayez les 4 modes : Écran du PC uniquement, Dupliquer, Étendre, Second écran uniquement. Terminez sur <strong>Étendre</strong>.", "Ouvrez <strong>Paramètres › Système › Écran</strong>. Cliquez sur <strong>Identifier</strong> : notez quel écran est le 1 et lequel est le 2.", "Vérifiez la disposition : les rectangles 1 et 2 sont-ils placés comme les écrans sur la table ? Sinon, glissez le rectangle 2 au bon endroit et cliquez sur Appliquer. Testez : la souris doit passer d'un écran à l'autre du bon côté.", "Ouvrez Word et le navigateur. Glissez le navigateur sur l'autre écran par sa barre de titre. Ramenez-le avec {Windows+Maj+←} ou {Windows+Maj+→}.", "Organisez votre poste : sur un écran, une page Internet sur la moitié gauche et Word sur la moitié droite ; sur l'autre écran, l'Explorateur en plein écran. Montrez le résultat au formateur."]
   },
   "win-capture": {
     app: "windows", niveau: 1, duree: "10 min", titre: "Ma première capture d'écran",

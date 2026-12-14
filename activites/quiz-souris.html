@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz : la souris et le pavé tactile</title>
+<link rel="stylesheet" href="livret/livret.css?v=202612141000">
+</head>
+<body>
+<div id="livret"></div>
+<script src="livret/simulations.js?v=202612141000"></script>
+<script src="livret/exercices.js?v=202612141000"></script>
+<script src="livret/export-resultat.js?v=202612141000"></script>
+<script src="livret/livret.js?v=202612141000"></script>
+<script>
+Livret.demarrer({
+  id: "quiz-souris",
+  etiquette: "QUIZ",
+  titre: "La souris et le pavé tactile",
+  icone: "🖱️",
+  couleur: "#2563a8",
+  pale: "#e7f0fb",
+  accroche: "Un quiz, puis trois jeux : quel clic choisir, les gestes du pavé tactile et les formes du pointeur.",
+  etapes: [
+    {
+      titre: "Le quiz",
+      icone: "❓",
+      resume: "15 questions sur les clics et les gestes.",
+      ecrans: [
+        { t: "Le quiz de la souris", b: [
+          { quiz: [
+            { q: "Pour ouvrir un dossier sur le Bureau, on fait…", r: ["un double-clic", "un clic droit", "un seul clic"], e: "Un clic sélectionne le dossier, le double-clic l'ouvre." },
+            { q: "Le clic droit sert à…", r: ["afficher un menu d'options", "ouvrir un fichier", "fermer une fenêtre"], e: "Le menu du clic droit propose ce qu'on peut faire : copier, renommer, supprimer…" },
+            { q: "Sur le pavé tactile, taper une fois avec un doigt, c'est…", r: ["un clic gauche", "un clic droit", "un défilement"], e: "Un petit tapotement = un clic gauche." },
+            { q: "Sur le pavé tactile, taper avec deux doigts en même temps, c'est…", r: ["un clic droit", "un double-clic", "un zoom"], e: "Deux doigts ensemble = le clic droit, qui ouvre le menu." },
+            { q: "Pour faire défiler une page avec le pavé tactile, on…", r: ["glisse deux doigts vers le haut ou le bas", "tape trois fois", "appuie longtemps avec un doigt"], e: "Deux doigts qui glissent remplacent la molette." },
+            { q: "Pour agrandir l'affichage avec la souris, on…", r: ["maintient {Ctrl} et tourne la molette", "appuie sur la molette", "fait un clic droit"], e: "{Ctrl} + molette vers l'avant = zoom avant." },
+            { q: "La souris arrive au bord du tapis. Que faites-vous ?", r: ["Je la soulève et je la repose plus loin", "Je continue hors du tapis", "Je redémarre l'ordinateur"], e: "Quand on soulève la souris, le pointeur ne bouge pas : on peut la recentrer." },
+            { q: "Pour déplacer un fichier dans un dossier, on…", r: ["le glisse en gardant le bouton gauche enfoncé, puis on le lâche sur le dossier", "fait un double-clic dessus", "fait un clic droit puis Propriétés"], e: "C'est le glisser-déposer." },
+            { q: "Pour sélectionner un seul mot dans Word, le plus rapide est…", r: ["un double-clic sur le mot", "un clic droit sur le mot", "un clic sur la marge"], e: "Double-clic = un mot ; triple-clic = le paragraphe." },
+            { q: "Un lien sur une page Internet s'ouvre avec…", r: ["un seul clic", "un double-clic", "un clic droit"], e: "Sur Internet, un seul clic suffit. Le double-clic, c'est pour le Bureau et l'Explorateur." },
+            { q: "Le pointeur devient une petite main 👆 quand…", r: ["il passe sur un lien ou un bouton", "l'ordinateur est en panne", "on écrit du texte"], e: "La main dit : « ici, on peut cliquer »." },
+            { q: "Le pointeur en forme de I indique…", r: ["qu'on peut cliquer pour écrire ou sélectionner du texte", "que l'ordinateur travaille", "qu'on peut agrandir la fenêtre"], e: "C'est le curseur texte, dans Word ou dans une zone à remplir." },
+            { q: "Le cercle bleu qui tourne près du pointeur veut dire…", r: ["l'ordinateur travaille : on patiente", "il faut cliquer plus vite", "la souris est cassée"], e: "On attend sans cliquer partout : sinon, les clics s'accumulent." },
+            { q: "Pour choisir plusieurs fichiers séparés, on clique dessus en maintenant…", r: ["{Ctrl}", "{Alt}", "{Échap}"], e: "{Ctrl} + clic ajoute un fichier à la sélection." },
+            { q: "Pour choisir tous les fichiers du premier au dernier, on clique sur le premier, puis…", r: ["{Maj} + clic sur le dernier", "{Ctrl} + clic sur le dernier", "double-clic sur le dernier"], e: "{Maj} + clic sélectionne tout ce qui se trouve entre les deux." }
+          ], titre: "Le quiz de la souris" }
+        ] }
+      ]
+    },
+    {
+      titre: "Quel clic ?",
+      icone: "👆",
+      resume: "Un clic, un double-clic ou un clic droit.",
+      ecrans: [
+        { t: "Quel clic pour chaque action ?", b: [
+          { trier: {
+            titre: "Quel clic ?",
+            consigne: "Rangez chaque action sous le bon clic.",
+            bacs: ["👆 Un clic", "👆👆 Double-clic", "🖱️ Clic droit"],
+            items: [
+              ["Ouvrir un dossier dans l'Explorateur", 1, "Dans l'Explorateur et sur le Bureau, on ouvre avec un double-clic."],
+              ["Ouvrir le menu Démarrer", 0, "Un bouton s'active d'un seul clic."],
+              ["Cliquer sur un lien Internet", 0, "Sur Internet, un seul clic suffit pour suivre un lien."],
+              ["Renommer un fichier", 2, "« Renommer » se trouve dans le menu du clic droit."],
+              ["Ouvrir Word depuis une icône du Bureau", 1, "Une icône du Bureau s'ouvre d'un double-clic."],
+              ["Sélectionner un fichier sans l'ouvrir", 0, "Un clic sélectionne seulement : l'icône devient bleue."],
+              ["Voir les propriétés d'un dossier", 2, "« Propriétés » est dans le menu du clic droit."],
+              ["Sélectionner un mot dans un texte", 1, "Un double-clic sur un mot le sélectionne en entier."],
+              ["Ouvrir une application de la barre des tâches", 0, "Dans la barre des tâches, un seul clic suffit."],
+              ["Créer un nouveau dossier sur le Bureau", 2, "Clic droit sur le fond du Bureau, puis Nouveau > Dossier."]
+            ]
+          } }
+        ] }
+      ]
+    },
+    {
+      titre: "Les gestes du pavé tactile",
+      icone: "💻",
+      resume: "Un, deux ou trois doigts.",
+      ecrans: [
+        { t: "Les gestes du pavé tactile", b: [
+          { associer: [
+            ["Déplacer le pointeur", "Glisser un doigt"],
+            ["Clic gauche", "Taper avec un doigt"],
+            ["Clic droit", "Taper avec deux doigts"],
+            ["Faire défiler la page", "Glisser deux doigts vers le haut ou le bas"],
+            ["Zoomer", "Écarter deux doigts"],
+            ["Afficher le Bureau", "Glisser trois doigts vers le bas"]
+          ], titre: "Reliez chaque action à son geste" }
+        ] }
+      ]
+    },
+    {
+      titre: "Les formes du pointeur",
+      icone: "➜",
+      resume: "Ce que le pointeur vous dit.",
+      ecrans: [
+        { t: "Les formes du pointeur", b: [
+          { associer: [
+            ["➜ La flèche", "Montrer et cliquer"],
+            ["👆 La main", "Il y a un lien ou un bouton"],
+            ["I Le curseur texte", "Écrire ou sélectionner du texte"],
+            ["⟳ Le cercle qui tourne", "Patienter : l'ordinateur travaille"],
+            ["↔ La double flèche", "Agrandir ou rétrécir une fenêtre"],
+            ["✥ La croix fléchée", "Déplacer un élément"]
+          ], titre: "Reliez chaque pointeur à son message" },
+          { activite: { fichier: "atelier-souris", titre: "Passer à la pratique : l'atelier de la souris", texte: "Six jeux pour cliquer, double-cliquer, glisser-déposer, défiler et sélectionner.", icone: "🖱️" } }
+        ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

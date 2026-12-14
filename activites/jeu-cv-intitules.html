@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+<link rel="manifest" href="../icones/manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le jeu des intitulés du CV</title>
+<link rel="stylesheet" href="livret/livret.css?v=202612141000">
+</head>
+<body>
+<div id="livret"></div>
+<script src="livret/simulations.js?v=202612141000"></script>
+<script src="livret/exercices.js?v=202612141000"></script>
+<script src="livret/export-resultat.js?v=202612141000"></script>
+<script src="livret/livret.js?v=202612141000"></script>
+<script>
+const JE = "Il reste « je » : sur un CV, on n'écrit pas à la première personne.";
+const VAGUE = "Trop vague : le recruteur ne sait pas ce que vous faisiez.";
+const FAMILIER = m => `« ${m} » est un mot familier : on ne l'écrit pas sur un CV.`;
+Livret.demarrer({
+  id: "jeu-cv-intitules",
+  etiquette: "JEU",
+  titre: "Le jeu des intitulés du CV",
+  icone: "✍️",
+  couleur: "#1f6f8b",
+  pale: "#e3f1f6",
+  accroche: "Des phrases de tous les jours à transformer en intitulés professionnels : choisir la bonne version, la construire mot à mot, puis compléter des listes. Module Optim'Pro.",
+  etapes: [
+    {
+      titre: "Le bon intitulé",
+      icone: "✍️",
+      resume: "Choisir la bonne reformulation.",
+      ecrans: [
+        { t: "Le bon intitulé", b: [
+          { p: "Pour chaque phrase du brouillon, choisissez la version à mettre sur le CV : <strong>sans « je »</strong>, <strong>sans mot familier</strong>, <strong>courte et précise</strong>." },
+          { sim: "reformuler", nombre: 10, items: [
+            { mal: "je m'occupais de la caisse", bonne: "Tenue de caisse", pieges: [["Je tenais la caisse", JE], ["La caisse", VAGUE], ["Gestion du fric de la caisse", FAMILIER("fric")]], e: "Un nom court et précis." },
+            { mal: "je répondais au téléphone", bonne: "Accueil téléphonique", pieges: [["Répondre au tél", FAMILIER("tél")], ["Le téléphone", VAGUE], ["J'étais au standard", JE]], e: "« Accueil téléphonique » est le terme professionnel." },
+            { mal: "je rangeais les produits dans les rayons", bonne: "Mise en rayon des produits", pieges: [["Je mettais les trucs en rayon", JE + " Et « trucs » est familier."], ["Rayons", VAGUE], ["Rangement des produits dans les rayons du magasin où je travaillais", "Trop long, et il reste « je »."]], e: "C'est le terme employé dans le commerce." },
+            { mal: "j'aidais les clients à trouver ce qu'ils cherchaient", bonne: "Conseil et orientation de la clientèle", pieges: [["J'aidais les gens", JE], ["Clients", VAGUE], ["Aide aux clients perdus", "Maladroit : « perdus » donne une image négative du client."]], e: "Deux noms reliés par « et » : clair et professionnel." },
+            { mal: "je faisais le ménage dans les bureaux", bonne: "Entretien des locaux", pieges: [["Ménage", VAGUE], ["Je nettoyais les bureaux", JE], ["Le ménage des bureaux tous les jours, même le week-end, et des fois les vitres", "Trop long, et « des fois » est familier."]], e: "« Entretien des locaux » est le terme du métier." },
+            { mal: "je tapais des courriers sur l'ordi", bonne: "Rédaction et saisie de courriers", pieges: [["Taper des courriers sur l'ordi", FAMILIER("ordi")], ["Je tapais du courrier", JE], ["Informatique", VAGUE]], e: "On précise la tâche : rédiger et saisir." },
+            { mal: "je suis toujours à l'heure", bonne: "Ponctualité", pieges: [["Jamais en retard !", "Trop familier : une qualité s'écrit avec un nom, sans point d'exclamation."], ["Je suis à l'heure", JE], ["L'heure", VAGUE]], e: "Une qualité s'écrit en un nom." },
+            { mal: "j'ai bossé deux ans au supermarché", bonne: "Employée libre-service – Supermarché Bon Prix", pieges: [["J'ai bossé au supermarché", JE + " Et « bosser » est familier."], ["Supermarché", "Le poste manque : on écrit le poste, puis l'employeur."], ["Boulot au supermarché", FAMILIER("boulot")]], e: "Le poste, un tiret, puis l'employeur." },
+            { mal: "je m'entends bien avec tout le monde", bonne: "Esprit d'équipe", pieges: [["Je suis sympa", JE + " Et « sympa » est familier."], ["Cool avec les collègues", FAMILIER("cool")], ["Tout le monde", VAGUE]], e: "La qualité professionnelle qui correspond." },
+            { mal: "je sais me servir de Word et Excel", bonne: "Maîtrise de Word et Excel", pieges: [["Je connais un peu Word et Excel", JE + " Et « un peu » dévalorise vos compétences."], ["Ordi", FAMILIER("ordi")], ["Word, Excel, tout ça", "« tout ça » est familier et vague."]], e: "Les logiciels sont nommés précisément." },
+            { mal: "je préparais les colis pour les clients", bonne: "Préparation de commandes", pieges: [["Je faisais des colis", JE], ["Colis", VAGUE], ["Préparer les colis et tout", "« et tout » est familier."]], e: "« Préparation de commandes » est le nom du métier en logistique." },
+            { mal: "je gardais des enfants le mercredi", bonne: "Garde d'enfants", pieges: [["Je gardais des enfants", JE], ["Baby-sitting des fois le mercredi", "« des fois » est familier."], ["Enfants", VAGUE]], e: "Court et clair." }
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Construire l'intitulé",
+      icone: "🧩",
+      resume: "Les mots dans le bon ordre, sans les pièges.",
+      ecrans: [
+        { t: "Construire l'intitulé", b: [
+          { p: "Cliquez sur les étiquettes dans l'ordre pour écrire l'intitulé professionnel. Laissez de côté les étiquettes pièges. Cliquez sur une étiquette déjà placée pour la retirer." },
+          { sim: "etiquettes", items: [
+            { mal: "je faisais les plannings de l'équipe", solutions: ["Réalisation des plannings de l'équipe"], mots: ["Réalisation", "des", "plannings", "de", "l'équipe"], pieges: [["je", "sur un CV, on n'écrit pas « je »."], ["faisais", "on remplace le verbe conjugué par un nom : « Réalisation »."]], e: "Un nom d'action, puis ce sur quoi porte l'action." },
+            { mal: "je disais aux gens où aller", solutions: ["Accueil et orientation du public"], mots: ["Accueil", "et", "orientation", "du", "public"], pieges: [["gens", "« gens » est familier : on écrit « public » ou « clientèle »."], ["je", "sur un CV, on n'écrit pas « je »."]], e: "Accueillir, puis orienter : deux noms reliés par « et »." },
+            { mal: "je m'occupais du courrier", solutions: ["Gestion du courrier"], mots: ["Gestion", "du", "courrier"], pieges: [["m'occupais", "on remplace le verbe conjugué par un nom : « Gestion »."], ["je", "sur un CV, on n'écrit pas « je »."]], e: "« Gestion » remplace « je m'occupais de »." },
+            { mal: "je mettais les étiquettes de prix sur les produits", solutions: ["Étiquetage des produits"], mots: ["Étiquetage", "des", "produits"], pieges: [["mettais", "on remplace le verbe conjugué par un nom : « Étiquetage »."], ["trucs", "« trucs » est familier."]], e: "Un seul mot, « Étiquetage », dit toute l'action." },
+            { mal: "je faisais à manger à la cantine", solutions: ["Préparation des repas – Restaurant scolaire"], mots: ["Préparation", "des", "repas", "–", "Restaurant", "scolaire"], pieges: [["cantine", "« cantine » est familier : on écrit « Restaurant scolaire »."], ["bouffe", "« bouffe » est très familier : on écrit « repas »."]], e: "La tâche, un tiret, puis le lieu." },
+            { mal: "je suis super organisée", solutions: ["Sens de l'organisation"], mots: ["Sens", "de", "l'organisation"], pieges: [["super", "« super » est familier."], ["je", "sur un CV, on n'écrit pas « je »."]], e: "Une qualité s'écrit comme une compétence." },
+            { mal: "je réparais les ordis", solutions: ["Maintenance du matériel informatique"], mots: ["Maintenance", "du", "matériel", "informatique"], pieges: [["ordis", "« ordis » est familier : on écrit « matériel informatique »."], ["réparais", "on remplace le verbe conjugué par un nom : « Maintenance »."]], e: "Le terme technique fait sérieux." },
+            { mal: "je vendais des fringues", solutions: ["Vente de vêtements"], mots: ["Vente", "de", "vêtements"], pieges: [["fringues", "« fringues » est familier : on écrit « vêtements »."], ["vendais", "on remplace le verbe conjugué par un nom : « Vente »."]], e: "Simple et professionnel." }
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Une liste bien écrite",
+      icone: "📋",
+      resume: "La même forme pour toute la liste.",
+      ecrans: [
+        { t: "Complétez la liste", b: [
+          { p: "Dans une liste, tous les intitulés ont <strong>la même forme</strong> : que des noms, ou que des verbes à l'infinitif. Choisissez celui qui complète la liste." },
+          { quiz: [
+            { q: "Accueil du public, gestion du courrier, …", r: ["classement des dossiers", "classer les dossiers", "je classais les dossiers"], e: "La liste est faite de noms : « classement »." },
+            { q: "Accueillir les clients, encaisser les achats, …", r: ["ranger les rayons", "rangement des rayons", "je rangeais les rayons"], e: "La liste est faite de verbes à l'infinitif : « ranger »." },
+            { q: "Préparation des commandes, contrôle des colis, …", r: ["gestion des stocks", "gérer les stocks", "les stocks, je les gérais"], e: "Des noms : « gestion »." },
+            { q: "Saisir les factures, répondre aux mails, …", r: ["mettre à jour les tableaux Excel", "mise à jour des tableaux Excel", "j'ai mis à jour Excel"], e: "Des verbes à l'infinitif : « mettre à jour »." },
+            { q: "Ponctualité, sens du contact, …", r: ["esprit d'équipe", "je travaille bien en équipe", "sympa avec l'équipe"], e: "Des qualités en noms : « esprit d'équipe »." },
+            { q: "Entretien des locaux, nettoyage des vitres, …", r: ["désinfection des sanitaires", "désinfecter les sanitaires", "je faisais les toilettes"], e: "Des noms : « désinfection »." }
+          ], titre: "Une liste bien écrite" },
+          { activite: { fichier: "livret-cv", titre: "Revenir au module Le CV", texte: "Les règles, la mise en forme et les exercices dans Word.", icone: "📄" } }
+        ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>
