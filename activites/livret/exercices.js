@@ -6,7 +6,8 @@
   taches   : les étapes que le stagiaire coche
   fichier  : le document à ouvrir
   corrige  : le corrigé en PDF, gardé pour le formateur (voir CORRIGES_VISIBLES dans livret.js)
-  modele   : un modèle à reproduire, disponible dès le début
+  modele   : le modèle à reproduire, affiché à droite des étapes (une image du modèle seul, sans les consignes)
+  texte    : le texte à saisir, affiché à droite de la même façon
   consigne : la consigne en PDF, pour que le texte soit saisi et non collé (consigneGros : en gros caractères)
   pack     : un dossier compressé à télécharger
 */
@@ -15,19 +16,19 @@ const EXERCICES = {
   "saisie-berenice": {
     app: "word", niveau: 1, duree: "15 min", titre: "La princesse Bérénice",
     objectif: "Saisir un texte, puis corriger ses fautes avec le bouton droit de la souris.",
-    consigne: "word/consignes/saisie-verifications.pdf", textePage: 1, consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/princesse-berenice.pdf", suite: "saisie-electricite",
+    consigne: "word/consignes/saisie-verifications.pdf", texte: "word/modeles/texte-saisie-berenice.webp", consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/princesse-berenice.pdf", suite: "saisie-electricite",
     taches: ["Saisir le texte ci-dessous « La princesse Bérénice", "Corriger les fautes à l'aide du bouton droit de la souris.", "Relire le texte.", "Enregistrer le fichier dans le dossier Bases. N’oubliez pas de nommer votre fichier avec un nom qui vous permettra de l’identifier rapidement."]
   },
   "saisie-electricite": {
     app: "word", niveau: 1, duree: "15 min", titre: "L'électricité",
     objectif: "Le même entraînement, sur un texte un peu plus long.",
-    consigne: "word/consignes/saisie-verifications.pdf", textePage: 2, consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/electricite.pdf", suite: "saisie-large",
+    consigne: "word/consignes/saisie-verifications.pdf", texte: "word/modeles/texte-saisie-electricite.webp", consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/electricite.pdf", suite: "saisie-large",
     taches: ["Saisir le texte ci-dessous « L’électricité »", "Corriger les fautes à l'aide du bouton droit de la souris.", "Relire le texte.", "Enregistrer le fichier dans le dossier Bases. N’oubliez pas de nommer votre fichier avec un nom qui vous permettra de l’identifier rapidement."]
   },
   "saisie-large": {
     app: "word", niveau: 1, duree: "15 min", titre: "Direction le grand large",
     objectif: "Dernier entraînement à la saisie : visez la régularité, sans vous presser.",
-    consigne: "word/consignes/saisie-verifications.pdf", textePage: 3, consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/grand-large.pdf",
+    consigne: "word/consignes/saisie-verifications.pdf", texte: "word/modeles/texte-saisie-large.webp", consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/grand-large.pdf",
     taches: ["Saisir le texte ci-dessous « Direction le grand large »", "Corriger les fautes à l'aide du bouton droit de la souris.", "Relire le document.", "Enregistrer le fichier dans le dossier Bases. N’oubliez pas de nommer votre fichier avec un nom qui vous permettra de l’identifier rapidement."]
   },
 
@@ -47,8 +48,14 @@ const EXERCICES = {
   "ccc-ecologie": {
     app: "word", niveau: 2, duree: "20 min", titre: "L'écologie au quotidien",
     objectif: "Compléter un texte et reproduire sa présentation.",
-    fichier: "word/ecologie.docx", consigne: "word/consignes/couper-copier-coller.pdf", modelePage: 4, consigneGros: "word/consignes/couper-copier-coller-gros.pdf", corrige: "word/corriges/ecologie.pdf",
+    fichier: "word/ecologie.docx", consigne: "word/consignes/couper-copier-coller.pdf", modele: "word/modeles/ccc-ecologie.webp", texte: "word/modeles/texte-ccc-ecologie.webp", consigneGros: "word/consignes/couper-copier-coller-gros.pdf", corrige: "word/corriges/ecologie.pdf",
     taches: ["Ouvrir le document L’écologie", "Mettre tout le document en taille 13 et en police Arial", "Mettre le titre centré, en taille 20 et en gras", "Rajouter en fin de document, le texte suivant : <em>(le texte est dans la consigne en PDF)</em>", "Présenter l’ensemble du texte comme le document ci-joint (attention au gras et à l’italique).", "Imprimer."]
+  },
+  "ccc-dico": {
+    app: "word", niveau: 2, duree: "25 min", titre: "Le dico",
+    objectif: "Compléter un texte, remettre les définitions dans l'ordre et reproduire la présentation.",
+    fichier: "word/le-dico.docx", consigne: "word/consignes/ccc-dico.pdf", modele: "word/modeles/ccc-dico.webp", texte: "word/modeles/texte-ccc-dico.webp", consigneGros: "word/consignes/ccc-dico-gros.pdf",
+    taches: ["Ouvrir le document Le dico", "Mettre tout le document en taille 13 et en police Arial", "Mettre le titre DICO centré, en taille 26 et en gras", "Rajouter en fin de document le texte suivant : <em>(le texte est dans la consigne en PDF)</em>", "Présenter l’ensemble du texte comme le document ci-joint (attention au gras et à l’italique).", "Vérifier l’orthographe et la ponctuation.", "Imprimer."]
   },
   "ccc-pouvoir": {
     app: "word", niveau: 2, duree: "25 min", titre: "Pouvoir exécutif et législatif",
@@ -61,57 +68,57 @@ const EXERCICES = {
   "police-bureautique": {
     app: "word", niveau: 1, duree: "15 min", titre: "La bureautique",
     objectif: "Saisir, corriger, puis appliquer des mises en forme de police.",
-    consigne: "word/consignes/police-bureautique.pdf", textePage: 1, consigneGros: "word/consignes/police-bureautique-gros.pdf",
+    consigne: "word/consignes/police-bureautique.pdf", texte: "word/modeles/texte-police-bureautique.webp", consigneGros: "word/consignes/police-bureautique-gros.pdf",
     suite: "police-chien",
     taches: ["Saisir le texte « La bureautique » ci-dessous", "Enregistrer le document dans le dossier Bases", "Corriger les fautes", "Mettre tout le document en police High Tower Text et justifié", "Mettre le titre en Gras, taille 18, alignement gauche", "Mettre le reste du document en taille 14", "Mettre le deuxième paragraphe en gras", "Mettre la première ligne du troisième paragraphe en souligné", "Envoyer par mail le document au formateur"]
   },
   "police-chien": {
     app: "word", niveau: 2, duree: "25 min", titre: "La vie du chien",
     objectif: "Combiner les polices, les couleurs et les espacements, puis corriger les fautes.",
-    fichier: "word/la-vie-du-chien.docx", consigne: "word/consignes/police-chien.pdf", modelePage: 2, consigneGros: "word/consignes/police-chien-gros.pdf", corrige: "word/corriges/la-vie-du-chien.pdf", suite: "police-alignements",
+    fichier: "word/la-vie-du-chien.docx", consigne: "word/consignes/police-chien.pdf", modele: "word/modeles/police-chien.webp", consigneGros: "word/consignes/police-chien-gros.pdf", corrige: "word/corriges/la-vie-du-chien.pdf", suite: "police-alignements",
     taches: ["Charger le texte « La vie du chien» du dossier Bases", "Mettre tout le document en police Bradley Hand ITC taille 14, gras et justifié", "Appliquer un interligne de 1", "Mettre le titre en police ALGERIAN taille 26, couleur orange à 50%", "Ajouter un espace avant le premier sous titre", "Mettre le sous-titre en couleur orange à 25%", "Appliquer cette mise en forme à tous les sous titres", "Sauter une ligne entre chaque paragraphe", "Vous devez mettre en forme le document pour qu’il soit identique à celui de la page suivante", "Corriger les fautes", "Envoyer par mail le document au formateur"]
   },
   "police-alignements": {
     app: "word", niveau: 2, duree: "25 min", titre: "Police et alignements",
     objectif: "Un exercice de reproduction : chaque phrase dit ce qu'il faut lui appliquer.",
     corrige: "word/corriges/police-et-alignements.pdf",
-    consigne: "word/consignes/police-alignements.pdf", modelePage: 1, consigneGros: "word/consignes/police-alignements-gros.pdf",
+    consigne: "word/consignes/police-alignements.pdf", modele: "word/modeles/police-alignements.webp", consigneGros: "word/consignes/police-alignements-gros.pdf",
     taches: ["Saisir tout ce document", "Lire et reproduire la mise en forme", "Enregistrer sous le nom : « Police et alignements » dans le dossier Police."]
   },
   "police-mercedes": {
     app: "word", niveau: 1, duree: "20 min", titre: "Mercedes",
     objectif: "Saisir un texte, puis mettre en forme un paragraphe, une ligne ou un mot précis. Le texte à saisir est dans la consigne en PDF.",
-    consigne: "word/consignes/police-mercedes.pdf", textePage: 1, consigneGros: "word/consignes/police-mercedes-gros.pdf", suite: "police-feuille",
+    consigne: "word/consignes/police-mercedes.pdf", texte: "word/modeles/texte-police-mercedes.webp", consigneGros: "word/consignes/police-mercedes-gros.pdf", suite: "police-feuille",
     taches: ["Saisir le texte « Mercedes » ci-dessous", "Enregistrer le fichier dans le dossier ExercicesWORD/Police", "Mettre le texte en police Comic sans Ms", "Mettre le titre en Gras, taille 18", "Mettre le reste du document en taille 14", "Mettre le deuxième paragraphe en gras", "Mettre la première ligne du troisième paragraphe en souligné", "Mettre \"Arles\" (3ème paragraphe) en Italique", "Imprimer le document et le remettre au formateur"]
   },
   "police-feuille": {
     app: "word", niveau: 1, duree: "15 min", titre: "La dernière feuille",
     objectif: "Saisir un poème et le présenter. Le texte à saisir est dans la consigne en PDF.",
-    consigne: "word/consignes/police-feuille.pdf", textePage: 1, consigneGros: "word/consignes/police-feuille-gros.pdf", suite: "police-herisson",
+    consigne: "word/consignes/police-feuille.pdf", texte: "word/modeles/texte-police-feuille.webp", consigneGros: "word/consignes/police-feuille-gros.pdf", suite: "police-herisson",
     taches: ["Saisir le texte « La dernière feuille » ci-dessous", "Enregistrer le document dans le dossier ExercicesWORD/Police", "Mettre tout le document avec la Police Baskerville Old Face", "Titre en taille 24 et en gras", "Le reste du texte en taille 18", "Théophile Gautier en Italique", "Imprimer le document et le remettre au formateur"]
   },
   "police-herisson": {
     app: "word", niveau: 2, duree: "30 min", titre: "La vie du Hérisson",
     objectif: "Saisir, corriger, puis reproduire une mise en forme. Le texte et le modèle sont dans la consigne en PDF.",
-    consigne: "word/consignes/police-herisson.pdf", modelePage: 2, consigneGros: "word/consignes/police-herisson-gros.pdf", suite: "police-congres",
+    consigne: "word/consignes/police-herisson.pdf", modele: "word/modeles/police-herisson.webp", consigneGros: "word/consignes/police-herisson-gros.pdf", suite: "police-congres",
     taches: ["Saisir le texte « La vie du Hérisson » ci dessous", "Enregistrer le fichier dans le dossier ExercicesWORD/Police", "Corriger les fautes", "Mettre tout le document en police Bradley Hand ITC taille 16", "Mettre le titre en police ALGERIAN taille 26", "Vous devez mettre en forme le document pour qu’il soit identique à celui de la page suivante", "Imprimer le document et remettez au formateur"]
   },
   "police-congres": {
     app: "word", niveau: 1, duree: "20 min", titre: "Congrès, séminaires et conférences à bord",
     objectif: "Saisir un texte, l'aligner et le justifier. Le texte à saisir est dans la consigne en PDF.",
-    consigne: "word/consignes/police-congres.pdf", textePage: 1, consigneGros: "word/consignes/police-congres-gros.pdf", suite: "police-apprentissage",
+    consigne: "word/consignes/police-congres.pdf", texte: "word/modeles/texte-police-congres.webp", consigneGros: "word/consignes/police-congres-gros.pdf", suite: "police-apprentissage",
     taches: ["Saisir le texte « Congrès » ci-dessous", "Enregistrer le sous le nom « Conférences à bord »dans le dossier Police", "Mettre tout le document en police taille 12", "Mettre en Italique le paragraphe commençant par « A bord…. »", "Mettre la dernière ligne en Gras, Italique et Souligné", "Centrer le titre et le mettre en gras", "Insérer une ligne entre le titre et le premier paragraphe du document", "Ecrivez votre Prénom en bas à droite à la fin du document", "Justifier le texte", "Imprimer"]
   },
   "police-apprentissage": {
     app: "word", niveau: 2, duree: "25 min", titre: "Apprentissage",
     objectif: "Saisir, corriger, puis appliquer des effets de texte. Le texte à saisir est dans la consigne en PDF.",
-    consigne: "word/consignes/police-apprentissage.pdf", textePage: 1, consigneGros: "word/consignes/police-apprentissage-gros.pdf", suite: "police-types",
+    consigne: "word/consignes/police-apprentissage.pdf", texte: "word/modeles/texte-police-apprentissage.webp", consigneGros: "word/consignes/police-apprentissage-gros.pdf", suite: "police-types",
     taches: ["Saisir le texte « Apprentissage » ci-dessous", "Enregistrer le sous le nom « L’apprentissage » dans le dossier Police", "Corriger les fautes", "Justifier le texte", "Mettre tout le document en police Forte taille 14", "Mettre le titre en taille 22, centré et appliquer un effet remplissage bleu", "Accentuer la réflexion en semi-réflexion contact", "Souligner la phrase commençant par « L’apprentissage…. »", "Centrer la dernière phrase, surlignage Jaune", "Insérer une ligne entre le titre et le texte", "Écrire son Prénom en alignement droite à la fin du texte", "Imprimer"]
   },
   "police-types": {
     app: "word", niveau: 2, duree: "30 min", titre: "Types de documents",
     objectif: "Reproduire un document à l'identique : puces, soulignements et couleurs. Le modèle est dans la consigne en PDF.",
-    consigne: "word/consignes/police-types.pdf", modelePage: 1, consigneGros: "word/consignes/police-types-gros.pdf",
+    consigne: "word/consignes/police-types.pdf", modele: "word/modeles/police-types.webp", consigneGros: "word/consignes/police-types-gros.pdf",
     taches: ["Saisir tout ce document", "Présenter à l’identique (police utilisée : Comic Sans MS)", "Enregistrer sous le nom « Types de documents » dans le dans le dossier Police"]
   },
 
@@ -119,25 +126,25 @@ const EXERCICES = {
   "mep-voyages": {
     app: "word", niveau: 2, duree: "30 min", titre: "Voyages",
     objectif: "Retraits, surbrillance et mise en page, avec tout le texte sur une seule page.",
-    fichier: "word/voyages.docx", consigne: "word/consignes/mise-en-page.pdf", modelePage: 2, consigneGros: "word/consignes/mise-en-page-gros.pdf", corrige: "word/corriges/voyages.pdf", suite: "mep-effets",
+    fichier: "word/voyages.docx", consigne: "word/consignes/mise-en-page.pdf", modele: "word/modeles/mep-voyages.webp", consigneGros: "word/consignes/mise-en-page-gros.pdf", corrige: "word/corriges/voyages.pdf", suite: "mep-effets",
     taches: ["Ouvrir sur le réseau le texte « Voyages » se trouvant dans Mise en page", "Présenter le document comme le résultat final se trouvant en deuxième page.", "Mettre le texte en COMIC Sans MS, en taille 14.", "Le titre est en police Matura MT Script, en taille 26 avec le Word Art Remplissage Vert d’eau et un contour bleu", "Le premier paragraphe est en souligné vagues", "Les deuxièmes et troisièmes paragraphes ont un retrait à droite de 2 cm avec un surbrillance cyan.", "Les deux paragraphes suivants sont à l’inverse avec une surbrillance grise.", "Mettre le dernier paragraphe en italique, avec de la lumière bleue de 1,8 pts.", "Faite en sorte que le tout tienne sur une page sans toucher à la taille du titre tout en restant lisible à 100%.", "ATTENTION AUX FAUTES"]
   },
   "mep-effets": {
     app: "word", niveau: 3, duree: "40 min", titre: "Les effets spéciaux au cinéma",
     objectif: "Reproduire un modèle avec interlignes, surbrillance, bordure de paragraphe et bordure de page.",
-    fichier: "word/effets-speciaux.docx", consigne: "word/consignes/mise-en-page.pdf", modelePage: 4, consigneGros: "word/consignes/mise-en-page-gros.pdf", corrige: "word/corriges/effets-speciaux.pdf",
+    fichier: "word/effets-speciaux.docx", consigne: "word/consignes/mise-en-page.pdf", modele: "word/modeles/mep-effets.webp", consigneGros: "word/consignes/mise-en-page-gros.pdf", corrige: "word/corriges/effets-speciaux.pdf",
     taches: ["Ouvrir sur le réseau le texte « Effets spéciaux » se trouvant dans Mise en page", "Mettre le titre est en Old English Text taille 25, centré avec effet de texte remplissage vert olive en jaune, contour noir et lumière violet en 18 points", "Le texte est en Agency FB taille 12", "Utiliser les interlignes, la surbrillance, le soulignement, la bordure de paragraphe et la bordure de page", "Faire la mise en forme pour obtenir un résultat identique à la page suivante", "Une fois terminé, vérifier et présenter le travail au formateur"]
   },
   "mep-cruise": {
     app: "word", niveau: 2, duree: "35 min", titre: "Le cruise blue",
     objectif: "Retraits, effets de texte et correction des fautes. Le modèle est dans la consigne en PDF.",
-    fichier: "word/le-cruise-blue.docx", consigne: "word/consignes/mep-cruise.pdf", modelePage: 2, consigneGros: "word/consignes/mep-cruise-gros.pdf", suite: "mep-europe",
+    fichier: "word/le-cruise-blue.docx", consigne: "word/consignes/mep-cruise.pdf", modele: "word/modeles/mep-cruise.webp", consigneGros: "word/consignes/mep-cruise-gros.pdf", suite: "mep-europe",
     taches: ["Ouvrir sur le réseau le texte « Le cruise blue » se trouvant dans Paragraphes", "Présenter le document comme le résultat final se trouvant en deuxième page.", "La police utilisée pour les paragraphes du texte est la COMIC Sans MS, en taille 12.", "Le titre est en police Matura MT Script, en taille 26 avec le Word Art Remplissage Vert d’eau et un contour bleu", "Les retraits gauche et droit sont tous à 4 cm", "L’énumération de « cabines confortables… à transats » sont en ombré externe décalage vers le centre", "Dans le dernier paragraphe « îlots flottants d’hospitalité » est en gras, italique Word Art Remplissage Noir avec le contour bleu et une lumière variation vert d’eau accentuation 5.", "ATTENTION AUX FAUTES"]
   },
   "mep-europe": {
     app: "word", niveau: 2, duree: "40 min", titre: "L'Europe « à la carte »",
     objectif: "Saisir un texte, puis reproduire sa mise en page. Le texte et le modèle sont dans la consigne en PDF.",
-    consigne: "word/consignes/mep-europe.pdf", textePage: 1, modelePage: 2, consigneGros: "word/consignes/mep-europe-gros.pdf", suite: "mep-cruise-bordures",
+    consigne: "word/consignes/mep-europe.pdf", texte: "word/modeles/texte-mep-europe.webp", modele: "word/modeles/mep-europe.webp", consigneGros: "word/consignes/mep-europe-gros.pdf", suite: "mep-cruise-bordures",
     taches: ["Saisir le texte « L’europe à la carte » ci-dessous", "Enregistrer le fichier dans le dossier Paragraphes sous le nom « L’Europe »", "Faire la mise en forme pour obtenir un résultat identique à la page suivante", "Imprimer le document"]
   },
   "mep-cruise-bordures": {
@@ -145,6 +152,18 @@ const EXERCICES = {
     objectif: "Bordures de paragraphe, trames de fond et bordure de page.",
     fichier: "word/le-cruise-blue.docx", consigne: "word/consignes/mep-cruise-bordures.pdf", consigneGros: "word/consignes/mep-cruise-bordures-gros.pdf",
     taches: ["Ouvrir le fichier « Le cruise Blue »", "Enregistrer le dans le dossier Paragraphes dans ExercicesWord à l’aide de la commande enregistrer-sous", "Nommer le fichier « cruise blue bordures »", "Effacer la mise en forme du document", "Mettre le titre en Mistral taille 30", "Mettre le reste du texte en Agency taille 16", "Appliquer 12 pt avant et 6 après chaque paragraphe sauf pour le paragraphe « cabine confortables…jusqu’à transats »", "Appliquer au titre un effet Word Art noir accentuation 1", "Mettre un contour noir et un remplissage bleu foncé 40%", "Appliquer une bordure au titre double vague bleue en haut et en bas, remplissage bleu accentuation 1", "Appliquer au titre une trame de fond remplissage blanc 15% et une trame style 5% avec un remplissage bleu foncé à 40%", "Appliquer au 5e paragraphe une bordure encadrement double ligne bleu foncé texte 2, largeur 1<sup>1/2</sup> pt et une trame de fond bleu accentuation 1 en 60%", "Appliquer un alignement droit à la signature", "Mettre une bordure de page en rapport au sujet du texte", "Prévenir par mail le formateur une fois le travail effectué."]
+  },
+  "mep-dico-bordures": {
+    app: "word", niveau: 2, duree: "25 min", titre: "Le dico : bordures et trames",
+    objectif: "Encadrer un titre, ajouter une trame de fond et une bordure de page.",
+    fichier: "word/le-dico.docx", consigne: "word/consignes/mep-dico-bordures.pdf", consigneGros: "word/consignes/mep-dico-bordures-gros.pdf",
+    taches: ["Ouvrir le texte « Le Dico »", "Mettre un encadrement de type Ombre avec un style double", "Mettre à l’encadrement du titre une trame de fond blanche 25%", "Réduire la largeur de l’encadrement de 4 cm à gauche et à droite", "Agrandir la hauteur de 2 cm en haut et en bas", "Appliquer une bordure de page personnalisé en rapport avec le sujet du texte", "Relire et enregistrer dans le dossier ExercicesWORD/Paragraphes en modifiant le nommage du fichier"]
+  },
+  "mep-bien-aimee": {
+    app: "word", niveau: 2, duree: "25 min", titre: "À ma bien-aimée",
+    objectif: "Reproduire un poème de Paul Éluard : bordures, trames et bordure de page.",
+    modele: "word/modeles/mep-bien-aimee.webp",
+    taches: ["Reproduire le document ci-dessous <em>(bouton « Voir le modèle à côté »)</em>"]
   },
 
   /* ---------- WORD : paragraphes, puces et numéros ---------- */
@@ -172,21 +191,65 @@ const EXERCICES = {
     app: "word", niveau: 2, duree: "15 min", titre: "Le bruit",
     objectif: "Aligner des chiffres à droite avec des points de suite.",
     corrige: "word/corriges/le-bruit.pdf", suite: "tab-accidents",
-    modele: "word/modeles/bruit.pdf", consigne: "word/consignes/tab-bruit.pdf", consigneGros: "word/consignes/tab-bruit-gros.pdf",
+    modele: "word/modeles/tab-bruit.webp", consigne: "word/consignes/tab-bruit.pdf", consigneGros: "word/consignes/tab-bruit-gros.pdf",
     taches: ["Saisissez le titre <strong>LE BRUIT</strong> et appuyez sur {Entrée}. Le titre n'a <strong>pas</strong> de tabulation.", "<strong>Sélectionnez les 6 lignes</strong> de « Vent dans les feuilles » à « Moteur à réaction au sol » (ou placez-vous sur la ligne vide sous le titre avant de les saisir).", "Sur ces lignes, réglez une <strong>tabulation droite</strong> avec des <strong>points de suite 2</strong> (les points « ....... »).", "Sur chacune de ces 6 lignes : saisissez le texte, appuyez sur {Tab}, puis saisissez le chiffre.", "Vérifiez que les 6 chiffres sont bien alignés à droite.", "Enregistrez sous le nom « Le bruit »."]
   },
   "tab-accidents": {
     app: "word", niveau: 3, duree: "30 min", titre: "Casque et gravité des accidents",
     objectif: "Un tableau de chiffres sans tableau : plusieurs tabulations sur une même ligne.",
     corrige: "word/corriges/accidents.pdf", suite: "tab-reservation",
-    modele: "word/modeles/accidents.pdf", consigne: "word/consignes/tab-accidents.pdf", consigneGros: "word/consignes/tab-accidents-gros.pdf",
+    modele: "word/modeles/tab-accidents.webp", consigne: "word/consignes/tab-accidents.pdf", consigneGros: "word/consignes/tab-accidents-gros.pdf",
     taches: ["Saisissez le titre <strong>CASQUE ET GRAVITÉ DES ACCIDENTS…</strong> sur deux lignes. Le titre n'a <strong>pas</strong> de tabulation.", "<strong>Sélectionnez les 7 lignes</strong> du tableau, de « Nombre de tués sur 100 usagers » à « Paris sans casque » (ou placez-vous sur la ligne vide sous le titre avant de les saisir).", "Sur ces 7 lignes, réglez une <strong>tabulation droite à 10 cm</strong> avec des <strong>points de suite 2</strong> (les points « ....... »).", "Toujours sur ces 7 lignes, ajoutez des <strong>tabulations droites à 12, 14 et 16 cm</strong>.", "Sur chaque ligne : le texte, {Tab}, le 1er nombre, {Tab}, le 2e, {Tab}, le 3e. La première ligne donne les années : N-21, N-11, N-1.", "Enregistrez sous le nom « Accidents »."]
   },
   "tab-reservation": {
     app: "word", niveau: 3, duree: "30 min", titre: "La réservation",
     objectif: "Reproduire un formulaire : tabulations gauche et droite, points de suite et bordure en vagues.",
-    modele: "word/modeles/reservation.pdf", corrige: "word/corriges/reservation.pdf",
+    modele: "word/modeles/tab-reservation.webp", corrige: "word/corriges/reservation.pdf",
     taches: ["Ouvrez le modèle et observez-le.", "Soulignez le titre avec une bordure « vague ».", "Les tabulations se règlent <strong>ligne par ligne</strong> : les lignes qui n'ont pas la même présentation n'ont pas les mêmes tabulations. Travaillez par groupe de lignes, comme ci-dessous. Le titre n'a pas de tabulation.", "<strong>Groupe 1 : Nom / Prénom, N° / Rue, Code postal / Ville et Téléphone.</strong> Sélectionnez ces 4 lignes et réglez : une tabulation <strong>droite à 7 cm</strong> avec points de suite 2, une tabulation <strong>gauche à 8,5 cm</strong>, une tabulation <strong>droite à 15,5 cm</strong> avec points de suite 2. Saisie : « Nom : », {Tab}, {Tab}, « Prénom : », {Tab}. Pour Téléphone : « Téléphone : », puis une seule fois {Tab}.", "<strong>Groupe 2 : la ligne Période.</strong> Réglez : <strong>droite à 7 cm</strong> avec points de suite 2, <strong>gauche à 8 cm</strong>, <strong>droite à 13 cm</strong> avec points de suite 2. Saisie : « Période : du », {Tab}, {Tab}, « au », {Tab}.", "<strong>Groupe 3 : la ligne Nombre de personnes.</strong> Réglez : <strong>droite à 7 cm</strong> avec points de suite 2, <strong>gauche à 8 cm</strong>, <strong>droite à 11 cm</strong> avec points de suite 2. Saisie : « Nombre de personnes : », {Tab}, {Tab}, « dont », {Tab}, puis « enfant(s) de -12 ans ».", "<strong>Groupe 4 : 1er, 2ème, 3ème choix et Fait le.</strong> Une seule tabulation <strong>droite à 7 cm</strong> avec points de suite 2. Saisie : le texte, puis une fois {Tab}.", "<strong>Je joins un chèque de… et Signature :</strong> observez leur place sur le modèle et reproduisez-la (pour « Signature : », une tabulation gauche à 9 cm).", "Comparez votre formulaire avec le modèle.", "Enregistrez sous le nom « Réservation »."]
+  },
+
+  /* ---------- WORD : suppléments (un modèle à reproduire) ---------- */
+  "sup-bulletin": {
+    app: "word", niveau: 3, duree: "45 min", titre: "Bulletin d'inscription",
+    objectif: "Un formulaire : encadrés, points de suite, cases et puces.",
+    modele: "word/modeles/sup-bulletin.webp",
+    taches: ["Reproduire le modèle."]
+  },
+  "sup-uzer": {
+    app: "word", niveau: 2, duree: "30 min", titre: "Château d'Uzer : bon de commande",
+    objectif: "Un bon de commande : titre encadré, cases à cocher et colonnes alignées.",
+    modele: "word/modeles/sup-uzer.webp",
+    taches: ["Reproduire le modèle."]
+  },
+  "sup-nain": {
+    app: "word", niveau: 3, duree: "45 min", titre: "Le Nain rouge : questionnaire",
+    objectif: "Un questionnaire : numéros, cases à cocher et bordure de page.",
+    modele: "word/modeles/sup-nain.webp",
+    taches: ["Reproduire le modèle."]
+  },
+  "sup-commercants": {
+    app: "word", niveau: 2, duree: "25 min", titre: "Les commerçants du centre-ville",
+    objectif: "Un titre encadré et une liste en trois colonnes.",
+    modele: "word/modeles/sup-commercants.webp",
+    taches: ["Reproduire le modèle."]
+  },
+  "sup-clients": {
+    app: "word", niveau: 2, duree: "30 min", titre: "Clients débiteurs",
+    objectif: "Une liste en colonnes, avec des montants alignés à droite.",
+    modele: "word/modeles/sup-clients.webp",
+    taches: ["Reproduire le modèle."]
+  },
+  "sup-selection": {
+    app: "word", niveau: 2, duree: "30 min", titre: "La sélection du mois de juin",
+    objectif: "Un tarif : rubriques, marques et prix alignés.",
+    modele: "word/modeles/sup-selection.webp",
+    taches: ["Reproduire le modèle."]
+  },
+  "sup-alsace": {
+    app: "word", niveau: 3, duree: "45 min", titre: "Les commerçants du comité d'entreprise",
+    objectif: "Trois listes en colonnes, avec des titres sur fond gris.",
+    modele: "word/modeles/sup-alsace.webp",
+    taches: ["Reproduire le modèle."]
   },
 
   /* ---------- WORD : insertion ---------- */
@@ -220,7 +283,7 @@ const EXERCICES = {
   "xl-premier": {
     app: "excel", niveau: 1, duree: "20 min", titre: "Mon premier tableau : le carnet d'adresses",
     objectif: "Saisir un petit tableau dans un classeur vide, ajuster les colonnes et enregistrer.",
-    modele: "excel/carnet-adresses-modele.pdf", suite: "xl-entete",
+    modele: "excel/carnet-adresses-modele.webp", suite: "xl-entete",
     taches: [
       "Ouvrez Excel et choisissez <strong>Nouveau classeur vide</strong>.",
       "Cliquez en A1 et tapez <code>Nom</code>, appuyez sur {Tab}, tapez <code>Prénom</code>, {Tab}, <code>Ville</code>, {Tab}, <code>Téléphone</code>, puis {Entrée}.",
@@ -235,7 +298,7 @@ const EXERCICES = {
   "xl-entete": {
     app: "excel", niveau: 1, duree: "25 min", titre: "Un tableau avec un titre et des en-têtes : le planning",
     objectif: "Présenter un tableau propre : un titre centré, une ligne d'en-têtes en couleur, des bordures.",
-    modele: "excel/planning-ateliers-modele.pdf", suite: "xl-budget",
+    modele: "excel/planning-ateliers-modele.webp", suite: "xl-budget",
     taches: [
       "Dans un nouveau classeur vide, tapez le titre en A1 : <code>Planning des ateliers - semaine du 7 décembre</code>.",
       "En ligne 3, tapez les en-têtes : Jour (A3), Horaire (B3), Atelier (C3), Salle (D3), Places (E3).",

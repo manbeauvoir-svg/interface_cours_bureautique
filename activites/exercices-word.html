@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les exercices Word</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612161506">
+<link rel="stylesheet" href="livret/livret.css?v=202612161540">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612161506"></script>
-<script src="livret/exercices.js?v=202612161506"></script>
-<script src="livret/export-resultat.js?v=202612161506"></script>
-<script src="livret/livret.js?v=202612161506"></script>
+<script src="livret/simulations.js?v=202612161540"></script>
+<script src="livret/exercices.js?v=202612161540"></script>
+<script src="livret/export-resultat.js?v=202612161540"></script>
+<script src="livret/livret.js?v=202612161540"></script>
 <script>
 Livret.demarrer({
   id: "exercices-word",
@@ -42,13 +42,14 @@ Livret.demarrer({
     {
       titre: "Couper, copier, coller",
       icone: "✂️",
-      resume: "4 exercices",
+      resume: "5 exercices",
       ecrans: [
         { t: "Couper, copier, coller", b: [
           { exo: "ccc-jours" },
           { exo: "ccc-tante" },
           { exo: "ccc-ecologie" },
-          { exo: "ccc-pouvoir" }
+          { exo: "ccc-pouvoir" },
+          { exo: "ccc-dico" }
         ] }
       ]
     },
@@ -77,7 +78,7 @@ Livret.demarrer({
     {
       titre: "La mise en page",
       icone: "📐",
-      resume: "5 exercices",
+      resume: "7 exercices",
       ecrans: [
         { t: "La mise en page", b: [
           { exo: "mep-voyages" },
@@ -88,7 +89,9 @@ Livret.demarrer({
           { exo: "mep-europe" }
         ] },
         { t: "Bordures et trames", b: [
-          { exo: "mep-cruise-bordures" }
+          { exo: "mep-cruise-bordures" },
+          { exo: "mep-dico-bordures" },
+          { exo: "mep-bien-aimee" }
         ] }
       ]
     },
@@ -148,6 +151,24 @@ Livret.demarrer({
           { exo: "defi-word-1" },
           { exo: "defi-word-2" },
           { exo: "defi-word-3" }
+        ] }
+      ]
+    },
+    {
+      titre: "Suppléments d'exercices",
+      icone: "➕",
+      resume: "7 modèles à reproduire",
+      ecrans: [
+        { t: "Les formulaires", b: [
+          { exo: "sup-bulletin" },
+          { exo: "sup-uzer" },
+          { exo: "sup-nain" }
+        ] },
+        { t: "Les listes en colonnes", b: [
+          { exo: "sup-commercants" },
+          { exo: "sup-clients" },
+          { exo: "sup-selection" },
+          { exo: "sup-alsace" }
         ] }
       ]
     }

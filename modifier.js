@@ -326,7 +326,8 @@
   const CHAMPS_FICHIERS = [
     ["fichier", "Le fichier à ouvrir", "Le document de départ de l'exercice."],
     ["pack", "Le dossier compressé (.zip)", "Pour un exercice avec plusieurs fichiers."],
-    ["modele", "Le modèle à reproduire (PDF)", "Disponible dès le début."],
+    ["modele", "Le modèle à reproduire (image ou PDF)", "S'affiche à droite des étapes. Mettez le modèle seul, sans les consignes."],
+    ["texte", "Le texte à saisir (image ou PDF)", "S'affiche à droite des étapes."],
     ["consigne", "La consigne (PDF)", ""],
     ["consigneGros", "La consigne en gros caractères (PDF)", ""],
     ["corrige", "Le corrigé (PDF)", "Gardé pour vous : les stagiaires ne le voient pas."]
@@ -466,7 +467,7 @@
         const entree = el("input", { type: "text", list: "liste-fichiers", value: x[k] || "", placeholder: "(aucun)", oninput: change, style: "flex:1;min-width:0" });
         fFichiers[k] = entree;
         const envoyer = el("button", { class: "btn petit", type: "button", title: "Envoyer un fichier depuis l'ordinateur", onclick: async () => {
-          const f = await choisirFichier(k === "pack" ? ".zip" : (k === "fichier" ? "" : ".pdf"));
+          const f = await choisirFichier(k === "pack" ? ".zip" : (k === "fichier" ? "" : k === "modele" || k === "texte" ? ".pdf,image/*" : ".pdf"));
           if (!f) return;
           const dossier = entree.value.includes("/") ? entree.value.slice(0, entree.value.lastIndexOf("/") + 1) : DOSSIER_APP[fApp.value] + "/";
           const rel = dossier + nomPropre(f.name);

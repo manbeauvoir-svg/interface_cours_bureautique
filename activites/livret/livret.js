@@ -1067,13 +1067,21 @@ const Livret = (() => {
     if (boutonCorrige && boutonCorrige.isConnected) boutonCorrige.focus();
     boutonCorrige = null;
   }
-  function ouvrirCorrige(chemin, titre, bouton, nom = "Le corrigé", page = 1) {
+  function ouvrirCorrige(chemin, titre, bouton, nom = "Le corrigé") {
     fermerCorrige();
     boutonCorrige = bouton;
     const fermer = el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: fermerCorrige }, "✕ Fermer");
+    // Une image s'affiche seule, sans la barre du lecteur PDF.
+    const image = /\.(webp|png|jpe?g|gif|svg)$/i.test(chemin) ? el("img", { src: lienFichier(chemin), alt: nom + " : " + titre.replace(/<[^>]+>/g, "") }) : null;
+    const loupe = image ? el("button", { class: "btn btn-petit", type: "button", "aria-pressed": "false", onclick: () => {
+      const grand = image.classList.toggle("agrandie");
+      loupe.setAttribute("aria-pressed", String(grand));
+      loupe.textContent = grand ? "🔍 Réduire" : "🔍 Agrandir";
+    } }, "🔍 Agrandir") : null;
     document.body.append(el("aside", { class: "volet-corrige", "aria-label": nom, onkeydown: e => { if (e.key === "Escape") fermerCorrige(); } },
-      el("div", { class: "volet-tete" }, el("strong", { html: nom + " : " + titre }), boutonTelecharger(chemin, "Télécharger"), fermer),
-      el("iframe", { src: lienFichier(chemin) + "#page=" + page + "&navpanes=0&view=FitH", title: nom + " en PDF" })));
+      el("div", { class: "volet-tete" }, el("strong", { html: nom + " : " + titre }), loupe, boutonTelecharger(chemin, "Télécharger"), fermer),
+      image ? el("div", { class: "volet-image", tabindex: "0", role: "region", "aria-label": nom }, image)
+        : el("iframe", { src: lienFichier(chemin) + "#navpanes=0&view=FitH", title: nom + " en PDF" })));
     document.body.classList.add("avec-corrige");
     bouton.scrollIntoView({ block: "center" });
     fermer.focus({ preventScroll: true });
@@ -1118,12 +1126,9 @@ const Livret = (() => {
       p.addEventListener("click", demarrage);
       fichiers.append(p);
     }
-    // modelePage et textePage : la page de la consigne où se trouve le modèle, ou le texte à recopier.
-    const aCote = (chemin, page, nom, texte) => fichiers.append(el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: e => { demarrage(); ouvrirCorrige(chemin, x.titre, e.currentTarget, nom, page); } }, texte));
-    if (x.modele) aCote(x.modele, 1, "Le modèle", "🖼️ Voir le modèle à côté");
-    else if (x.consigne && x.modelePage) aCote(x.consigne, x.modelePage, "Le modèle", "🖼️ Voir le modèle à côté");
-    if (x.consigne && x.textePage) aCote(x.consigne, x.textePage, "Le texte à saisir", "📄 Voir le texte à saisir à côté");
-    if (x.modele) fichiers.append(boutonTelecharger(x.modele, "Le modèle à reproduire en PDF"));
+    const aCote = (chemin, nom, texte) => fichiers.append(el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: e => { demarrage(); ouvrirCorrige(chemin, x.titre, e.currentTarget, nom); } }, texte));
+    if (x.modele) aCote(x.modele, "Le modèle", "🖼️ Voir le modèle à côté");
+    if (x.texte) aCote(x.texte, "Le texte à saisir", "📄 Voir le texte à saisir à côté");
     if (x.consigne) fichiers.append(boutonTelecharger(x.consigne, "La consigne en PDF"));
     if (x.consigneGros) fichiers.append(boutonTelecharger(x.consigneGros, "En PDF, gros caractères"));
     // Le corrigé est toujours annoncé ici ; il s'ouvre quand toutes les étapes sont cochées.
