@@ -10,22 +10,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Modifier le site</title>
-<link rel="stylesheet" href="modifier.css?v=202612161427">
+<link rel="stylesheet" href="modifier.css?v=202612161506">
 </head>
 <body>
 <header class="tete">
   <div class="tete-in">
     <a class="retour" href="formateur.html">← Espace formateur</a>
     <h1>✏️ Modifier le site</h1>
-    <p>Les modifications enregistrées ici partent directement sur le site en ligne. Elles sont visibles par les stagiaires après quelques minutes. Chaque modification est gardée dans l'historique : on peut toujours revenir en arrière.</p>
+    <p id="mode">Changez les cours, les quiz, les jeux et les exercices, sans code.</p>
   </div>
 </header>
 
 <main class="page">
   <!-- Connexion -->
   <section id="connexion" class="carte" hidden>
-    <h2>🔑 Se connecter</h2>
-    <p>Pour modifier le site, collez votre <strong>clé GitHub</strong>. Sans cette clé, personne ne peut rien changer.</p>
+    <h2>📂 Ouvrir le site</h2>
+    <p id="premiere-fois">La première fois, choisissez le dossier <strong>cours-bureautique</strong> de ce PC (dans Documents &gt; GitHub), puis acceptez quand le navigateur demande l'autorisation. Il s'en souviendra.</p>
+    <div class="ligne">
+      <button id="ouvrir" class="btn fort" type="button">📁 Choisir le dossier du site</button>
+      <button id="autre-dossier" class="btn petit" type="button" hidden>Choisir un autre dossier</button>
+    </div>
+    <p id="dossier-msg" class="msg" role="status"></p>
+    <details>
+    <summary>Le dossier n'est pas sur cet ordinateur ? Modifier en ligne avec une clé GitHub</summary>
+    <p>Avec la <strong>clé GitHub</strong>, chaque enregistrement part tout de suite sur le site.</p>
     <div class="ligne">
       <input id="cle" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Clé GitHub">
       <label class="case"><input id="memoriser" type="checkbox"> Se souvenir (seulement sur mon ordinateur à moi)</label>
@@ -45,6 +53,7 @@
       </ol>
       <p>Pas accès au compte du site, seulement à votre propre compte GitHub (invité sur le dépôt) ? Dans <strong>Personal access tokens</strong>, choisissez plutôt <strong>Tokens (classic)</strong> &gt; <strong>Generate new token (classic)</strong>, cochez seulement la case <strong>repo</strong>, puis générez.</p>
       <p>Gardez cette clé pour vous : elle permet de modifier le site. Si vous pensez qu'elle a été vue, supprimez-la sur GitHub et créez-en une autre.</p>
+    </details>
     </details>
   </section>
 
@@ -68,8 +77,8 @@
   </section>
 </main>
 <script>window.CATALOGUE_COMPLET = true;</script>
-<script src="catalogue.js?v=202612161427"></script>
-<script src="editeur.js?v=202612161427"></script>
-<script src="modifier.js?v=202612161427"></script>
+<script src="catalogue.js?v=202612161506"></script>
+<script src="editeur.js?v=202612161506"></script>
+<script src="modifier.js?v=202612161506"></script>
 </body>
 </html>

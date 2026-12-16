@@ -1,7 +1,7 @@
 /*
-  MODIFIER LE SITE EN LIGNE (back office).
-  Tout passe par l'API de GitHub avec la clé personnelle de la formatrice : aucun serveur.
-  Chaque enregistrement crée une version dans l'historique du dépôt.
+  MODIFIER LE SITE (back office). Aucun serveur, deux façons de travailler :
+  - sur le PC, sans clé : la page écrit dans le dossier du site, puis METTRE_EN_LIGNE.bat publie ;
+  - en ligne, avec une clé GitHub : chaque enregistrement part tout de suite sur le site.
   Sur le PC, METTRE_EN_LIGNE.bat récupère ces modifications avant chaque publication (SYNCHRONISER_EN_LIGNE.ps1).
 */
 (() => {
@@ -32,6 +32,81 @@
   const echapRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const taille = n => n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(n / 1024)) + " Ko";
 
+  /* ---------- Le dossier du site, sur ce PC (sans clé) ---------- */
+  // La page demande l'accès au dossier « cours-bureautique », puis lit et écrit ses fichiers.
+  // Le navigateur retient le dossier choisi et la version d'avant de chaque fichier modifié (onglet Historique).
+  let dossier = null;
+  const lus = new Map();          // chemin -> contenu au moment de la lecture, pour voir si un autre programme l'a changé
+  const VERSIONS_GARDEES = 300;
+  const base = () => new Promise((ok, ko) => {
+    const r = indexedDB.open("cours-bureautique-modifier", 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore("reglages"); r.result.createObjectStore("versions", { keyPath: "id", autoIncrement: true }); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+  async function enBase(magasin, f, mode = "readwrite") {
+    const b = await base();
+    try {
+      return await new Promise((ok, ko) => { const t = b.transaction(magasin, mode), r = f(t.objectStore(magasin)); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => ko(t.error); });
+    } finally { b.close(); }
+  }
+  async function parcourirDossier(d, prefixe, sortie) {
+    for await (const [nom, h] of d.entries()) {
+      if (nom[0] === "." || nom === "desktop.ini" || /\.(bat|ps1|crswap)$|^CONSTRUIRE_/i.test(nom)) continue;
+      if (h.kind === "directory") await parcourirDossier(h, prefixe + nom + "/", sortie);
+      else sortie.set(prefixe + nom, { sha: "pc", size: (await h.getFile()).size });
+    }
+    return sortie;
+  }
+  async function parent(chemin, creer) {
+    const parts = chemin.split("/"), nom = parts.pop();
+    let d = dossier;
+    for (const p of parts) d = await d.getDirectoryHandle(p, { create: !!creer });
+    return [d, nom];
+  }
+  async function lirePc(chemin) {
+    const [d, nom] = await parent(chemin);
+    return new Uint8Array(await (await (await d.getFileHandle(nom)).getFile()).arrayBuffer());
+  }
+  const pareils = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  // Garde la version d'avant ; refuse d'écraser un fichier changé entre-temps (OneDrive, autre PC).
+  async function garder(chemin, message) {
+    const avant = arbre.has(chemin) ? await lirePc(chemin) : null;
+    if (avant && lus.has(chemin) && !pareils(avant, lus.get(chemin))) throw new Error("Ce fichier a été modifié entre-temps, par un autre programme ou par l'autre PC. Rouvrez la page, puis recommencez.");
+    await enBase("versions", m => m.add({ date: Date.now(), message, chemin, avant }));
+    const cles = await enBase("versions", m => m.getAllKeys(), "readonly");
+    if (cles.length > VERSIONS_GARDEES) await enBase("versions", m => { m.delete(IDBKeyRange.upperBound(cles[cles.length - VERSIONS_GARDEES - 1])); });
+  }
+  async function ecrirePc(chemin, octets, message) {
+    if (!arbre.has(chemin)) { try { await lirePc(chemin); arbre.set(chemin, { sha: "pc", size: 0 }); } catch {} }
+    await garder(chemin, message);
+    const [d, nom] = await parent(chemin, true);
+    const f = await (await d.getFileHandle(nom, { create: true })).createWritable();
+    await f.write(octets); await f.close();
+    if (!pareils(await lirePc(chemin), octets)) throw new Error("Le fichier « " + nom + " » n'a pas été bien écrit. Réessayez.");
+    lus.set(chemin, octets);
+    arbre.set(chemin, { sha: "pc", size: octets.length });
+  }
+  async function supprimerPc(chemin, message) {
+    await garder(chemin, message);
+    const [d, nom] = await parent(chemin);
+    await d.removeEntry(nom);
+    arbre.delete(chemin); lus.delete(chemin);
+  }
+  const existe = async (d, nom, genre = "getFileHandle") => { try { return await d[genre](nom); } catch { return null; } };
+  // Le bon dossier contient la liste du site et METTRE_EN_LIGNE.bat. On accepte aussi le dossier juste au-dessus.
+  async function bonDossier(d) {
+    const estSite = async x => await existe(x, "catalogue.js") && await existe(x, "METTRE_EN_LIGNE.bat") && await existe(x, "activites", "getDirectoryHandle");
+    if (await estSite(d)) return d;
+    const dedans = await existe(d, "cours-bureautique", "getDirectoryHandle");
+    if (dedans && await estSite(dedans)) return dedans;
+    throw new Error("Ce n'est pas le dossier du site. Choisissez le dossier « cours-bureautique », celui qui contient METTRE_EN_LIGNE.bat.");
+  }
+  const enregistreOk = () => dossier ? "✅ Enregistré sur ce PC. Pour que les stagiaires le voient, lancez METTRE_EN_LIGNE.bat quand vous avez fini." : "✅ Enregistré en ligne. Visible par les stagiaires d'ici quelques minutes (Ctrl + F5 pour forcer).";
+  const motEnregistrer = () => dossier ? "💾 Enregistrer" : "💾 Enregistrer en ligne";
+  // Page ouverte depuis le dossier du PC : les aperçus et les liens montrent les fichiers du PC.
+  const ADRESSE_PC = location.protocol === "file:" ? location.href.replace(/[^/]*$/, "") : "";
+  const adresse = () => dossier && ADRESSE_PC ? ADRESSE_PC : SITE;
+
   /* ---------- GitHub ---------- */
   let cle = localStorage.getItem(CLE_STOCKAGE) || sessionStorage.getItem(CLE_STOCKAGE) || "";
   let arbre = new Map();          // chemin -> { sha, size }
@@ -57,6 +132,7 @@
     return brut ? new Uint8Array(await r.arrayBuffer()) : r.json();
   }
   async function chargerArbre() {
+    if (dossier) { textes.clear(); arbre = await parcourirDossier(dossier, "", new Map()); return; }
     const t = await gh(`/git/trees/${BRANCHE}?recursive=1`);
     arbre = new Map(t.tree.filter(x => x.type === "blob").map(x => [x.path, { sha: x.sha, size: x.size }]));
   }
@@ -67,6 +143,7 @@
   async function lireOctets(chemin) {
     const info = arbre.get(chemin);
     if (!info) throw new Error("Fichier introuvable : " + chemin);
+    if (dossier) { const o = await lirePc(chemin); lus.set(chemin, o); return o; }
     const b = await gh(`/git/blobs/${info.sha}`);
     return depuisB64(b.content);
   }
@@ -78,6 +155,7 @@
   }
   async function ecrire(chemin, contenu, message) {
     const octets = typeof contenu === "string" ? new TextEncoder().encode(contenu) : contenu;
+    if (dossier) { await ecrirePc(chemin, octets, message); if (typeof contenu === "string") textes.set(chemin, contenu); else textes.delete(chemin); return; }
     const corps = { message, content: versB64(octets), branch: BRANCHE };
     if (arbre.has(chemin)) corps.sha = arbre.get(chemin).sha;
     const r = await gh(`/contents/${cheminApi(chemin)}`, { method: "PUT", body: JSON.stringify(corps) });
@@ -86,6 +164,7 @@
     return r;
   }
   async function supprimer(chemin, message) {
+    if (dossier) { await supprimerPc(chemin, message); textes.delete(chemin); return; }
     await gh(`/contents/${cheminApi(chemin)}`, { method: "DELETE", body: JSON.stringify({ message, sha: arbre.get(chemin).sha, branch: BRANCHE }) });
     arbre.delete(chemin); textes.delete(chemin);
   }
@@ -190,14 +269,14 @@
     etat("Envoi de « " + fichier.name + " »…");
     const octets = await nettoyer(fichier.name, new Uint8Array(await fichier.arrayBuffer()));
     await ecrire(chemin, octets, `En ligne : ${existe ? "remplacement" : "ajout"} du fichier ${chemin.replace(DOSSIER_FICHIERS, "")}`);
-    etat(`✅ « ${chemin.split("/").pop()} » est en ligne (les informations d'auteur ont été retirées).`, "ok");
+    etat(`✅ « ${chemin.split("/").pop()} » est ajouté (les informations d'auteur ont été retirées).`, "ok");
     return true;
   }
 
   /* ---------- Vérifier une page avant de l'enregistrer ---------- */
   const dossierDe = chemin => chemin.includes("/") ? chemin.slice(0, chemin.lastIndexOf("/") + 1) : "";
   function avecBase(html, chemin, espion) {
-    const tete = `<base href="${SITE + dossierDe(chemin)}">` + (espion ? `<script>window.onerror=function(m,s,l){parent.postMessage({espion:"${espion}",m:String(m),s:String(s||""),l:l},"*")}<\/script>` : "");
+    const tete = `<base href="${adresse() + dossierDe(chemin)}">` + (espion ? `<script>window.onerror=function(m,s,l){parent.postMessage({espion:"${espion}",m:String(m),s:String(s||""),l:l},"*")}<\/script>` : "");
     return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + tete) : tete + html;
   }
   function verifier(texte, chemin) {
@@ -250,7 +329,7 @@
     ["modele", "Le modèle à reproduire (PDF)", "Disponible dès le début."],
     ["consigne", "La consigne (PDF)", ""],
     ["consigneGros", "La consigne en gros caractères (PDF)", ""],
-    ["corrige", "Le corrigé (PDF)", "Débloqué quand toutes les étapes sont cochées."]
+    ["corrige", "Le corrigé (PDF)", "Gardé pour vous : les stagiaires ne le voient pas."]
   ];
   const lireExos = src => new Function(src + "\n;return EXERCICES;")();
   const canon = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(x => [x, v[x]])) : v);
@@ -422,7 +501,7 @@
       const blocPages = nouveau
         ? el("div", { class: "ligne" }, el("span", {}, "Dans la page"), fPage, el("span", {}, "après l'exercice"), fApres)
         : el("div", {}, lesPages.length ? lesPages.map(p => el("div", { class: "ligne", style: "margin:4px 0" }, el("span", { class: "pastille" }, titrePage(p)),
-            el("a", { class: "btn petit", href: SITE + p, target: "_blank" }, "Voir la page"),
+            el("a", { class: "btn petit", href: adresse() + p, target: "_blank" }, "Voir la page"),
             el("button", { class: "btn petit danger", type: "button", onclick: () => retirer(p) }, "Retirer de cette page")))
           : el("p", { class: "aide" }, "Cet exercice n'apparaît dans aucune page."),
           el("details", {}, el("summary", {}, "Ajouter aussi cet exercice dans une page"), el("div", { class: "ligne", style: "margin-top:6px" }, el("span", {}, "Dans la page"), fPage, el("span", {}, "après l'exercice"), fApres,
@@ -450,7 +529,7 @@
         if (!y.taches.length) return "Ajoutez au moins une étape à cocher.";
         if (nouveau && !/^[a-z0-9][a-z0-9-]*$/.test(nouvelId)) return "L'identifiant ne doit contenir que des lettres minuscules sans accent, des chiffres et des tirets.";
         if (nouveau && exos[nouvelId]) return "Cet identifiant est déjà pris : choisissez-en un autre.";
-        for (const [k, label] of CHAMPS_FICHIERS) if (y[k] && !arbre.has(DOSSIER_FICHIERS + y[k])) return `« ${label} » : le fichier ${y[k]} n'existe pas en ligne.`;
+        for (const [k, label] of CHAMPS_FICHIERS) if (y[k] && !arbre.has(DOSSIER_FICHIERS + y[k])) return `« ${label} » : le fichier ${y[k]} n'existe pas sur le site.`;
         return "";
       }
       async function enregistrer() {
@@ -475,7 +554,7 @@
           }
           Object.keys(exos).forEach(k => delete exos[k]); Object.assign(exos, relu);
           nonEnregistre = false;
-          etat(`✅ Enregistré en ligne. Les stagiaires verront le changement d'ici quelques minutes (Ctrl + F5 pour forcer).`, "ok");
+          etat(enregistreOk(), "ok");
           formulaire(nouvelId);
         } catch (e) { etat("⚠️ " + e.message, "ko"); bEnr.disabled = false; }
       }
@@ -515,13 +594,13 @@
       function apercu() {
         const nouvelId = nouveau ? (fId.value.trim() || "apercu") : id;
         const tous = { ...exos, [nouvelId]: lireFormulaire() };
-        const doc = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="${SITE}activites/"><link rel="stylesheet" href="livret/livret.css"></head><body><div id="livret"></div>
+        const doc = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="${adresse()}activites/"><link rel="stylesheet" href="livret/livret.css"></head><body><div id="livret"></div>
 <script src="livret/simulations.js"><\/script><script>const EXERCICES = ${JSON.stringify(tous).replace(/</g, "\\u003c")};<\/script><script src="livret/export-resultat.js"><\/script><script src="livret/livret.js"><\/script>
 <script>Livret.demarrer({ id: "apercu-modifier", etiquette: "APERÇU", titre: "Aperçu de l'exercice", icone: "👀", couleur: "#1d4ed8", pale: "#e9f0fb", accroche: "Ce que verront les stagiaires.", etapes: [{ titre: "Aperçu", icone: "👀", resume: "", ecrans: [{ t: "Aperçu", b: [{ exo: ${JSON.stringify(nouvelId)} }] }] }] });<\/script></body></html>`;
         cadre.hidden = false; cadre.srcdoc = doc; cadre.scrollIntoView({ behavior: "smooth" });
       }
 
-      const bEnr = el("button", { class: "btn fort", type: "button", onclick: enregistrer }, nouveau ? "💾 Créer l'exercice en ligne" : "💾 Enregistrer en ligne");
+      const bEnr = el("button", { class: "btn fort", type: "button", onclick: enregistrer }, nouveau ? "💾 Créer l'exercice" : motEnregistrer());
       const cadre = el("iframe", { class: "apercu", hidden: true, title: "Aperçu" });
       droite.replaceChildren(el("div", { class: "carte form" },
         el("h2", {}, nouveau ? "➕ Nouvel exercice" : "📝 " + (x.titre || id).replace(/<[^>]+>/g, "")),
@@ -530,7 +609,7 @@
         el("div", { class: "grille" }, champ("Logiciel", fApp), champ("Niveau", fNiveau), champ("Durée", fDuree), champ("Identifiant", fId, nouveau ? "Sans accent ni espace." : "")),
         champ("Objectif", fObjectif, "Une phrase qui dit ce que le stagiaire va apprendre."),
         el("h3", {}, "✅ Les étapes à cocher"), taches,
-        el("h3", {}, "📎 Les fichiers"), el("p", { class: "aide" }, "Tapez quelques lettres pour retrouver un fichier déjà en ligne, ou envoyez-en un depuis l'ordinateur."), blocFichiers,
+        el("h3", {}, "📎 Les fichiers"), el("p", { class: "aide" }, "Tapez quelques lettres pour retrouver un fichier déjà sur le site, ou envoyez-en un depuis l'ordinateur."), blocFichiers,
         el("h3", {}, "💡 Les indices"), el("p", { class: "aide" }, "Facultatif : des aides que le stagiaire ouvre s'il est bloqué."), indices,
         el("h3", {}, "➡️ L'exercice suivant"), fSuite,
         el("h3", {}, "📍 Où il apparaît"), blocPages,
@@ -593,7 +672,7 @@
       exos: Object.keys(exos).map(id => [id, `${APPS[exos[id].app] || ""} — ${String(exos[id].titre).replace(/<[^>]+>/g, "")}`]),
       activites: cat.activites.map(a => [a.fichier.replace(/\.html$/, ""), a.titre]),
       rubriques: cat.rubriques.map(r => [r.id, r.titre]),
-      adresseImage: nom => imagesEnvoyees.get(nom) || SITE + DOSSIER_IMAGES + nom + ".webp",
+      adresseImage: nom => imagesEnvoyees.get(nom) || adresse() + DOSSIER_IMAGES + nom + ".webp",
       envoyerImage
     };
     const vue = Editeur.afficher(doc, corps, outils, o.filtre);
@@ -639,7 +718,7 @@
           }
         } catch (e) { plus = " ⚠️ Mais l'évaluation du même thème n'a pas pu être mise à jour : " + e.message; }
         if (o.apres) await o.apres();
-        etat("✅ Enregistré en ligne. Visible par les stagiaires d'ici quelques minutes (Ctrl + F5 pour forcer)." + plus, plus.includes("⚠️") ? "ko" : "ok");
+        etat(enregistreOk() + plus, plus.includes("⚠️") ? "ko" : "ok");
       } catch (e) { etat("⚠️ " + e.message, "ko"); }
       finally { b.disabled = false; }
     }
@@ -662,7 +741,7 @@
     const page = o.page || (/\.html$/.test(chemin) ? chemin : "");
     zone.replaceChildren(el("div", { class: "carte" },
       el("h2", {}, o.titre),
-      page ? el("p", { class: "aide" }, el("a", { href: SITE + page, target: "_blank" }, "Voir la page en ligne")) : null,
+      page ? el("p", { class: "aide" }, el("a", { href: adresse() + page, target: "_blank" }, adresse() === SITE ? "Voir la page en ligne" : "Voir la page (version enregistrée sur ce PC)")) : null,
       o.note ? el("p", { class: "note-ed" }, o.note) : null,
       el("div", { class: "ligne", style: "margin-bottom:8px" }, cherche, el("button", { class: "btn petit", type: "button", onclick: suivant }, "Chercher"), compte),
       corps,
@@ -681,7 +760,7 @@
     const phrase = el("input", { type: "search", placeholder: "Une phrase à retrouver…", style: "flex:1;min-width:220px" }), resultats = el("div");
     const accueil = el("div", { class: "carte" }, el("h2", {}, "📚 Cours, quiz et jeux"),
       el("p", {}, "Choisissez une page dans la liste. Son contenu s'ouvre en champs simples : cliquez sur une étape, puis un écran, et modifiez les textes."),
-      el("ul", {}, el("li", {}, "↑ ↓ déplacent un élément, ⧉ le copie, ✕ le supprime."), el("li", {}, "« ➕ Ajouter » crée un écran, un texte, une image, un quiz, une question…"), el("li", {}, "Rien ne change sur le site tant que vous n'avez pas cliqué sur « Enregistrer en ligne ».")),
+      el("ul", {}, el("li", {}, "↑ ↓ déplacent un élément, ⧉ le copie, ✕ le supprime."), el("li", {}, "« ➕ Ajouter » crée un écran, un texte, une image, un quiz, une question…"), el("li", {}, "Rien ne change sur le site tant que vous n'avez pas cliqué sur « Enregistrer »."), dossier ? el("li", {}, "Quand vous avez fini, lancez METTRE_EN_LIGNE.bat pour envoyer vos modifications aux stagiaires.") : null),
       el("h3", {}, "🔎 Retrouver une phrase dans tout le site"),
       el("div", { class: "ligne" }, phrase, el("button", { class: "btn", type: "button", onclick: partout }, "Chercher partout")), resultats);
     const droite = el("div", {}, accueil);
@@ -861,10 +940,10 @@
         etat("✅ Page créée et ajoutée à l'accueil. Écrivez maintenant son contenu, puis enregistrez.", "ok");
       } catch (e) { etat("⚠️ " + e.message, "ko"); b.disabled = false; }
     }
-    const b = el("button", { class: "btn fort", type: "button", onclick: creer }, "➕ Créer la page en ligne");
+    const b = el("button", { class: "btn fort", type: "button", onclick: creer }, "➕ Créer la page");
     zone.replaceChildren(el("div", { class: "carte form" },
       el("h2", {}, "➕ Nouvelle page"),
-      el("p", {}, "La page est créée tout de suite sur le site, puis elle s'ouvre pour que vous la remplissiez. Pour créer un exercice à faire dans Word ou Excel, utilisez plutôt l'onglet « Exercices »."),
+      el("p", {}, (dossier ? "La page est créée dans le dossier du site, puis" : "La page est créée tout de suite sur le site, puis") + " elle s'ouvre pour que vous la remplissiez. Pour créer un exercice à faire dans Word ou Excel, utilisez plutôt l'onglet « Exercices »."),
       champ("Que voulez-vous créer ?", genre), blocModele,
       champ("Titre", titre), champ("Description", description, "Une phrase affichée sur la tuile de l'accueil."),
       el("div", { class: "grille" }, champ("Icône", icone, "Touche Windows + point pour choisir."), champ("Rubrique", rubrique), champ("Sous-titre dans la rubrique", groupe)),
@@ -948,14 +1027,14 @@
           etat("Enregistrement…");
           await ecrire(chemin, memesFinsDeLigne(zoneTexte.value, original), `En ligne : modification de ${titre}`);
           nonEnregistre = false;
-          etat("✅ Enregistré en ligne. Visible par les stagiaires d'ici quelques minutes (Ctrl + F5 pour forcer).", "ok");
+          etat(enregistreOk(), "ok");
         } catch (e) { etat("⚠️ " + e.message, "ko"); }
         b.disabled = false;
       }
       const b = el("button", { class: "btn fort", type: "button", onclick: enregistrer }, "💾 Enregistrer en ligne");
       droite.replaceChildren(el("div", { class: "carte" },
         el("h2", {}, titre),
-        el("p", { class: "aide" }, chemin, " · ", estPage ? el("a", { href: SITE + chemin, target: "_blank" }, "ouvrir la page en ligne") : "fichier de réglages : modifiez avec précaution"),
+        el("p", { class: "aide" }, chemin, " · ", estPage ? el("a", { href: adresse() + chemin, target: "_blank" }, "ouvrir la page") : "fichier de réglages : modifiez avec précaution"),
         el("div", { class: "ligne", style: "margin-bottom:8px" }, cherche, el("button", { class: "btn petit", type: "button", onclick: () => chercher(true) }, "Suivant"), compte),
         zoneTexte,
         el("div", { class: "actions" }, b,
@@ -1037,7 +1116,7 @@
         const nom = p.split("/").pop();
         if (f && !nom.toLowerCase().includes(f)) continue;
         ul.append(el("li", {}, el("div", { class: "fic" }, el("span", { class: "nom" }, nom), el("small", {}, taille(arbre.get(p).size)),
-          el("a", { class: "btn petit", href: SITE + p, target: "_blank" }, "⬇ Voir"),
+          el("a", { class: "btn petit", href: adresse() + p, target: "_blank" }, "⬇ Voir"),
           el("button", { class: "btn petit", type: "button", onclick: () => remplacer(p) }, "🔁 Remplacer"),
           el("button", { class: "btn petit danger", type: "button", onclick: () => effacer(p) }, "🗑"))));
       }
@@ -1049,7 +1128,34 @@
   }
 
   /* ---------- HISTORIQUE ---------- */
+  async function vueHistoriquePc(zone) {
+    await chargerArbre();
+    const versions = (await enBase("versions", m => m.getAll(), "readonly")).reverse(), groupes = [];
+    // Les fichiers écrits d'un seul geste (une page et sa tuile) s'annulent ensemble.
+    for (const v of versions) { const g = groupes[groupes.length - 1]; if (g && g[g.length - 1].date - v.date < 1500) g.push(v); else groupes.push([v]); }
+    const dire = g => g[g.length - 1].message.replace(/^En ligne : /, "");
+    const annuler = async g => {
+      if (!confirm(`Annuler « ${dire(g)} » ?\n\nLes fichiers concernés reprendront leur version d'avant. Si on les a modifiés depuis, ces modifications-là seront aussi perdues.`)) return;
+      try {
+        await chargerArbre(); lus.clear();
+        for (const v of g) {   // du plus récent au plus ancien
+          const message = "annulation de « " + dire(g) + " »";
+          if (v.avant) await ecrirePc(v.chemin, v.avant, message); else if (arbre.has(v.chemin)) await supprimerPc(v.chemin, message);
+        }
+        await ouvrirVue("historique");
+        etat("✅ Modification annulée.", "ok");
+      } catch (e) { etat("⚠️ " + e.message, "ko"); }
+    };
+    zone.replaceChildren(el("div", { class: "carte" },
+      el("h2", {}, "🕓 Les dernières modifications"),
+      el("p", {}, "Les modifications faites ici, avec ce navigateur, sur ce PC. « Annuler » remet la version d'avant dans le dossier."),
+      groupes.length ? el("div", { style: "overflow-x:auto" }, el("table", { class: "histo" }, el("thead", {}, el("tr", {}, el("th", {}, "Date"), el("th", {}, "Modification"), el("th", {}, ""))),
+        el("tbody", {}, groupes.slice(0, 60).map(g => el("tr", {}, el("td", { style: "white-space:nowrap" }, new Date(g[0].date).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })),
+          el("td", {}, dire(g), el("ul", {}, g.map(v => el("li", {}, v.chemin)))), el("td", {}, el("button", { class: "btn petit danger", type: "button", onclick: () => annuler(g) }, "↩ Annuler cette modification"))))))) : el("p", {}, "Aucune modification pour le moment.")));
+  }
+
   async function vueHistorique(zone) {
+    if (dossier) return vueHistoriquePc(zone);
     const versions = await gh(`/commits?sha=${BRANCHE}&per_page=40`);
     const corps = el("tbody");
     zone.replaceChildren(el("div", { class: "carte" },
@@ -1099,11 +1205,47 @@
     try { qui = (await gh("https://api.github.com/user")).login; } catch {}
     $("qui").textContent = qui ? "Connectée : " + qui : "";
   }
+  // Ouvre le dossier (déjà retenu ou choisi maintenant), après l'accord du navigateur.
+  async function ouvrirDossier(d, demander) {
+    const droit = { mode: "readwrite" };
+    if (d.queryPermission && await d.queryPermission(droit) !== "granted" && !(demander && await d.requestPermission(droit) === "granted")) return false;
+    const bon = await bonDossier(d);
+    await enBase("reglages", m => m.put(bon, "dossier"));
+    dossier = bon;
+    $("qui").textContent = "📁 Dossier : " + bon.name;
+    $("mode").textContent = "Les modifications sont enregistrées dans le dossier du site, sur ce PC. Les stagiaires les voient quand vous lancez METTRE_EN_LIGNE.bat.";
+    $("sortir").textContent = "Fermer";
+    $("connexion").hidden = true; $("outil").hidden = false;
+    ouvrirVue("contenus");
+    return true;
+  }
+  async function preparerDossier() {
+    const m = $("dossier-msg"), dire = t => { m.textContent = t ? "⚠️ " + t : ""; m.className = "msg ko"; };
+    if (!window.showDirectoryPicker) { $("ouvrir").hidden = true; dire("Ce navigateur ne sait pas modifier un dossier. Ouvrez cette page avec Edge ou Chrome, sur un ordinateur."); return false; }
+    let retenu = null;
+    try { retenu = await enBase("reglages", x => x.get("dossier"), "readonly"); } catch {}
+    const choisir = async () => {
+      try { if (!await ouvrirDossier(await window.showDirectoryPicker({ id: "cours-bureautique", mode: "readwrite", startIn: "documents" }), true)) dire("Le navigateur n'a pas reçu votre accord. Recommencez et cliquez sur « Autoriser » ou « Modifier les fichiers »."); }
+      catch (e) { if (e.name !== "AbortError") dire(e.message); }
+    };
+    $("autre-dossier").addEventListener("click", choisir);
+    $("ouvrir").addEventListener("click", async () => {
+      if (!retenu) return choisir();
+      try { if (!await ouvrirDossier(retenu, true)) dire("Le navigateur n'a pas reçu votre accord. Recommencez et cliquez sur « Autoriser »."); }
+      catch { retenu = null; $("ouvrir").textContent = "📁 Choisir le dossier du site"; dire("Le dossier retenu est introuvable. Choisissez-le de nouveau."); }
+    });
+    if (retenu) {
+      $("ouvrir").textContent = "📂 Ouvrir mon site"; $("autre-dossier").hidden = false; $("premiere-fois").hidden = true;
+      try { return await ouvrirDossier(retenu, false); } catch {}
+    }
+    return false;
+  }
   async function demarrer() {
     $("nom-depot").textContent = DEPOT.split("/")[1];
     document.querySelectorAll(".onglet").forEach(o => o.addEventListener("click", () => ouvrirVue(o.dataset.vue)));
     $("sortir").addEventListener("click", () => {
       if (!quitterOk()) return;
+      if (dossier) { nonEnregistre = false; location.href = "index.html"; return; }
       localStorage.removeItem(CLE_STOCKAGE); sessionStorage.removeItem(CLE_STOCKAGE); cle = ""; nonEnregistre = false;
       $("outil").hidden = true; $("connexion").hidden = false; $("cle").value = "";
     });
@@ -1118,6 +1260,7 @@
       } catch (e) { m.textContent = "⚠️ " + e.message; m.className = "msg ko"; cle = ""; }
     });
     $("cle").addEventListener("keydown", e => { if (e.key === "Enter") $("entrer").click(); });
+    if (await preparerDossier()) return;
     if (cle) {
       try { await connecter(cle); $("outil").hidden = false; ouvrirVue("contenus"); return; }
       catch (e) { $("connexion-msg").textContent = "⚠️ " + e.message; $("connexion-msg").className = "msg ko"; }

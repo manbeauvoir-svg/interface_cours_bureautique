@@ -41,7 +41,7 @@ const RUBRIQUES = [
     "Les modules de votre section": { icone: "🎯", intro: "Des modules en plus, prévus pour votre section." }
   } },
   { id: "exercices",   titre: "Exercices",    icone: "🛠️", couleur: "#b45309", intro: "Pour s'entraîner et mettre en pratique.", groupes: {
-    "Dans les logiciels": { icone: "💻", intro: "Word, Excel, PowerPoint, fichiers et mails : sur votre ordinateur, avec les fichiers et les corrigés." },
+    "Dans les logiciels": { icone: "💻", intro: "Word, Excel, PowerPoint, fichiers et mails : sur votre ordinateur, avec les fichiers à télécharger." },
     "Les diagrammes à compléter": { icone: "🏷️", intro: "Retrouver les zones du Bureau, de l'Explorateur, de Word, d'Excel, de PowerPoint et d'une page web." },
     "Les activités interactives": { icone: "🧩", intro: "Explorateur, icônes et extensions, équipement, dictées." }
   } },
@@ -207,7 +207,7 @@ const ACTIVITES = [
   // ---------- EXERCICES ----------
   {
     titre: "Les exercices Word",
-    description: "Tous les exercices à ouvrir dans Word, avec leurs corrigés.",
+    description: "Tous les exercices à faire dans Word, avec les modèles à reproduire.",
     icone: "📝",
     rubrique: "exercices",
     theme: "Word",
@@ -215,7 +215,7 @@ const ACTIVITES = [
     groupe: "Dans les logiciels"
   },
   {titre: "Fichiers et Windows",description: "Ranger, renommer et trier ses fichiers, puis maîtriser Windows : fenêtres, recherche, réglages, raccourcis.",icone: "📁",rubrique: "exercices",theme: "Fichiers",fichier: "exercices-fichiers-windows.html",groupe: "Dans les logiciels"},
-  {titre: "Exercices Excel",description: "Un parcours en 13 étapes, du premier tableau au tableau croisé dynamique et à RECHERCHEV, avec les fichiers et les corrigés.",icone: "📊",rubrique: "exercices",theme: "Excel",fichier: "exercices-excel.html",groupe: "Dans les logiciels"},
+  {titre: "Exercices Excel",description: "Un parcours en 13 étapes, du premier tableau au tableau croisé dynamique et à RECHERCHEV, avec les fichiers à télécharger.",icone: "📊",rubrique: "exercices",theme: "Excel",fichier: "exercices-excel.html",groupe: "Dans les logiciels"},
   {titre: "Exercices PowerPoint",description: "Se présenter, une affiche, un SmartArt et un tableau, animer une présentation.",icone: "🎞️",rubrique: "exercices",theme: "PowerPoint",fichier: "exercices-powerpoint.html",groupe: "Dans les logiciels"},
   {titre: "Internet et mails",description: "Naviguer, télécharger, vérifier une information, envoyer des mails et repérer les arnaques.",icone: "🌐",rubrique: "exercices",theme: "Internet",fichier: "exercices-internet.html",groupe: "Dans les logiciels"},
   {titre: "Diagramme : Le Bureau de Windows 11",description: "Barre des tâches, bouton Démarrer, zone de notification…",icone: "🪟",rubrique: "exercices",theme: "Interface",fichier: "diagramme-bureau.html",groupe: "Les diagrammes à compléter"},

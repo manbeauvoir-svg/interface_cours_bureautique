@@ -3,6 +3,7 @@
   --trait: #d5dde8; --ok: #15803d; --ko: #b91c1c; --soleil: #ffc83d;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--fond); color: var(--encre); font: 500 1rem/1.5 "Segoe UI", system-ui, sans-serif; }
 :focus-visible { outline: 3px solid #e8590c; outline-offset: 2px; }
 .tete { background: linear-gradient(120deg, var(--nuit), var(--nuit-2)); color: #fff; padding: 18px 16px 20px; }

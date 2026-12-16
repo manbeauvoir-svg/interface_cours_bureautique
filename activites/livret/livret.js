@@ -1057,7 +1057,7 @@ const Livret = (() => {
   }
   const boutonTelecharger = (chemin, texte) => el("a", { class: "btn btn-petit", href: lienFichier(chemin), download: chemin.split("/").pop() }, `⬇ ${texte}`);
 
-  // Le corrigé s'ouvre à droite des consignes, sans quitter la page. Sur un petit écran, il se place en bas.
+  // Le modèle, le texte à saisir et le corrigé s'ouvrent à droite des consignes, sans quitter la page. Sur un petit écran, le volet se place en bas.
   let boutonCorrige = null;
   function fermerCorrige() {
     const volet = document.querySelector(".volet-corrige");
@@ -1067,13 +1067,13 @@ const Livret = (() => {
     if (boutonCorrige && boutonCorrige.isConnected) boutonCorrige.focus();
     boutonCorrige = null;
   }
-  function ouvrirCorrige(chemin, titre, bouton) {
+  function ouvrirCorrige(chemin, titre, bouton, nom = "Le corrigé", page = 1) {
     fermerCorrige();
     boutonCorrige = bouton;
     const fermer = el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: fermerCorrige }, "✕ Fermer");
-    document.body.append(el("aside", { class: "volet-corrige", "aria-label": "Le corrigé", onkeydown: e => { if (e.key === "Escape") fermerCorrige(); } },
-      el("div", { class: "volet-tete" }, el("strong", { html: "Corrigé : " + titre }), boutonTelecharger(chemin, "Télécharger"), fermer),
-      el("iframe", { src: lienFichier(chemin) + "#navpanes=0&view=FitH", title: "Le corrigé en PDF" })));
+    document.body.append(el("aside", { class: "volet-corrige", "aria-label": nom, onkeydown: e => { if (e.key === "Escape") fermerCorrige(); } },
+      el("div", { class: "volet-tete" }, el("strong", { html: nom + " : " + titre }), boutonTelecharger(chemin, "Télécharger"), fermer),
+      el("iframe", { src: lienFichier(chemin) + "#page=" + page + "&navpanes=0&view=FitH", title: nom + " en PDF" })));
     document.body.classList.add("avec-corrige");
     bouton.scrollIntoView({ block: "center" });
     fermer.focus({ preventScroll: true });
@@ -1085,9 +1085,14 @@ const Livret = (() => {
       gros ? boutonTelecharger(gros, "En gros caractères") : null);
   }
 
+  // Les corrigés se font en groupe, avec le formateur : ils ne sont pas proposés aux stagiaires.
+  // Pour les proposer de nouveau (une fois toutes les étapes cochées), mettre true.
+  const CORRIGES_VISIBLES = false;
+
   function exercice(id, cle) {
     const x = (typeof EXERCICES !== "undefined" && EXERCICES[id]) || null;
     if (!x) return el("p", {}, "Exercice introuvable : " + id);
+    const corrige = CORRIGES_VISIBLES && x.corrige;
     const logiciel = LOGICIELS[x.app] || LOGICIELS.word;
     const niveaux = ["", "Débutant", "Intermédiaire", "Avancé"];
     const coche = i => `${cle}.${i}`;
@@ -1113,10 +1118,24 @@ const Livret = (() => {
       p.addEventListener("click", demarrage);
       fichiers.append(p);
     }
+    // modelePage et textePage : la page de la consigne où se trouve le modèle, ou le texte à recopier.
+    const aCote = (chemin, page, nom, texte) => fichiers.append(el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: e => { demarrage(); ouvrirCorrige(chemin, x.titre, e.currentTarget, nom, page); } }, texte));
+    if (x.modele) aCote(x.modele, 1, "Le modèle", "🖼️ Voir le modèle à côté");
+    else if (x.consigne && x.modelePage) aCote(x.consigne, x.modelePage, "Le modèle", "🖼️ Voir le modèle à côté");
+    if (x.consigne && x.textePage) aCote(x.consigne, x.textePage, "Le texte à saisir", "📄 Voir le texte à saisir à côté");
     if (x.modele) fichiers.append(boutonTelecharger(x.modele, "Le modèle à reproduire en PDF"));
     if (x.consigne) fichiers.append(boutonTelecharger(x.consigne, "La consigne en PDF"));
     if (x.consigneGros) fichiers.append(boutonTelecharger(x.consigneGros, "En PDF, gros caractères"));
-    if (fichiers.children.length) carte.append(fichiers);
+    // Le corrigé est toujours annoncé ici ; il s'ouvre quand toutes les étapes sont cochées.
+    const rappel = el("p", { class: "exo-note", role: "status" });
+    const voirCorrige = corrige ? el("button", { class: "btn btn-petit", type: "button", onclick: e => {
+      if (fini()) return ouvrirCorrige(corrige, x.titre, e.currentTarget);
+      const reste = x.taches.filter((t, i) => !etat.taches[coche(i)]).length;
+      rappel.textContent = `🔒 Faites d'abord l'exercice : le corrigé s'ouvrira ici, à droite, quand toutes les étapes seront cochées (encore ${reste}).`;
+    } }) : null;
+    const majCorrige = () => { if (voirCorrige) { voirCorrige.textContent = fini() ? "📄 Voir le corrigé à côté" : "🔒 Corrigé"; rappel.textContent = ""; } };
+    if (voirCorrige) fichiers.append(voirCorrige);
+    if (fichiers.children.length) carte.append(fichiers, rappel);
     if (x.pack) carte.append(el("p", { class: "exo-note", html: "Le fichier .zip est une archive : clic droit dessus > <strong>Extraire tout</strong>, puis travaillez dans le dossier obtenu." }));
     else if (x.fichier && logiciel.schema) carte.append(el("p", { class: "exo-note", html: `Si ${logiciel.nom} affiche « Mode protégé », cliquez sur <strong>Activer la modification</strong>. Puis <strong>Enregistrer sous</strong> ({F12}) dans votre dossier de formation, sinon votre travail ne sera pas conservé.` }));
 
@@ -1170,18 +1189,19 @@ const Livret = (() => {
         ecrire();
         bilan();
       });
-      zone.append(actions, el("h3", {}, "Et maintenant, comparez et notez-vous"), el("p", { class: "exo-note" }, x.corrige ? "Ouvrez le corrigé, comparez avec votre travail, puis indiquez pour chaque étape si c'est juste." : "Relisez votre travail, puis indiquez pour chaque étape si c'est juste."), ...lignes, el("div", { class: "barre-btn" }, valider));
+      zone.append(actions, el("h3", {}, "Et maintenant, comparez et notez-vous"), el("p", { class: "exo-note" }, corrige ? "Ouvrez le corrigé, comparez avec votre travail, puis indiquez pour chaque étape si c'est juste." : "Relisez votre travail, puis indiquez pour chaque étape si c'est juste."), ...lignes, el("div", { class: "barre-btn" }, valider));
       return zone;
     }
     const bilan = () => {
+      majCorrige();
       fin.replaceChildren();
       if (!fini()) {
-        if (x.corrige) fin.append(el("p", { class: "exo-note", html: "Cochez toutes les étapes pour débloquer le corrigé." }));
+        if (corrige) fin.append(el("p", { class: "exo-note", html: "Cochez toutes les étapes pour débloquer le corrigé." }));
         return;
       }
       fin.append(el("p", { class: "retour ok" }, "🌟 Exercice terminé, bravo ! ⭐"));
       const actions = el("div", { class: "barre-btn" });
-      if (x.corrige) actions.append(el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: e => ouvrirCorrige(x.corrige, x.titre, e.currentTarget) }, "📄 Voir le corrigé à côté"));
+      if (corrige) actions.append(el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: e => ouvrirCorrige(corrige, x.titre, e.currentTarget) }, "📄 Voir le corrigé à côté"));
       fin.append(autoEvaluation(actions));
       actions.append(el("button", { class: "btn btn-petit", type: "button", onclick: () => {
         fermerCorrige();
