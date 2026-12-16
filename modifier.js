@@ -27,7 +27,7 @@
     for (const c of enfants.flat()) if (c !== null && c !== undefined && c !== false) e.append(c);
     return e;
   }
-  const etat = (texte, genre = "") => { const m = $("etat"); m.textContent = texte; m.className = "msg " + genre; };
+  const etat = (texte, genre = "") => { const m = $("etat"); m.textContent = texte; m.className = "msg " + genre; m.onclick = () => etat(""); clearTimeout(m.delai); if (genre === "ok") m.delai = setTimeout(() => etat(""), 12000); };
   const pause = ms => new Promise(r => setTimeout(r, ms));
   const echapRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const taille = n => n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " Mo" : Math.max(1, Math.round(n / 1024)) + " Ko";
@@ -231,14 +231,14 @@
   let nonEnregistre = false;
   window.addEventListener("beforeunload", e => { if (nonEnregistre) { e.preventDefault(); e.returnValue = ""; } });
   const quitterOk = () => !nonEnregistre || confirm("Vos modifications ne sont pas enregistrées. Les abandonner ?");
-  const VUES = { exercices: vueExercices, pages: vuePages, fichiers: vueFichiers, historique: vueHistorique };
-  async function ouvrirVue(nom) {
+  const VUES = { contenus: vueContenus, accueil: vueAccueil, nouvelle: vueNouvelle, exercices: vueExercices, pages: vuePages, fichiers: vueFichiers, historique: vueHistorique };
+  async function ouvrirVue(nom, option) {
     if (!quitterOk()) return;
     nonEnregistre = false;
     document.querySelectorAll(".onglet").forEach(o => o.setAttribute("aria-selected", String(o.dataset.vue === nom)));
     $("vue").replaceChildren(el("p", {}, "Chargement…"));
     etat("");
-    try { await VUES[nom]($("vue")); } catch (e) { etat("⚠️ " + e.message, "ko"); $("vue").replaceChildren(); }
+    try { await VUES[nom]($("vue"), option); } catch (e) { etat("⚠️ " + e.message, "ko"); $("vue").replaceChildren(); }
   }
 
   /* ---------- EXERCICES ---------- */
@@ -534,7 +534,7 @@
         el("h3", {}, "💡 Les indices"), el("p", { class: "aide" }, "Facultatif : des aides que le stagiaire ouvre s'il est bloqué."), indices,
         el("h3", {}, "➡️ L'exercice suivant"), fSuite,
         el("h3", {}, "📍 Où il apparaît"), blocPages,
-        msgAutres.length ? el("p", { class: "aide" }, "Réglages particuliers conservés tels quels : " + msgAutres.join(", ") + ". Pour les changer, passez par l'onglet « Pages et quiz » (fichier exercices.js).") : null,
+        msgAutres.length ? el("p", { class: "aide" }, "Réglages particuliers conservés tels quels : " + msgAutres.join(", ") + ". Pour les changer, passez par l'onglet « Code » (fichier exercices.js).") : null,
         el("div", { class: "actions" }, bEnr,
           el("button", { class: "btn", type: "button", onclick: apercu }, "👀 Aperçu"),
           nouveau ? null : el("button", { class: "btn danger", type: "button", style: "margin-left:auto", onclick: effacer }, "🗑 Supprimer l'exercice"))),
@@ -543,7 +543,336 @@
     }
   }
 
-  /* ---------- PAGES ET QUIZ ---------- */
+  /* ---------- COURS, QUIZ, JEUX, ACCUEIL (champs simples : voir editeur.js) ---------- */
+  const FICHIER_BANQUE = "activites/livret/banque-questions.js";
+  const FICHIER_JEUX = "activites/livret/jeux-themes.js";
+  const DOSSIER_IMAGES = "activites/livret/images/";
+  const COMMUNS = [
+    ["index.html", "Les textes de la page d'accueil"], ["formateur.html", "L'espace formateur"], ["confidentialite.html", "La page confidentialité"],
+    [FICHIER_BANQUE, "Les questions des évaluations et quiz express"], [FICHIER_JEUX, "Intrus, vrai ou faux, mots mêlés (tous les thèmes)"],
+    ["activites/livret/diagrammes.js", "Les diagrammes à compléter"], ["activites/livret/jeu-express.js", "Les textes des évaluations et des petits jeux"]
+  ];
+  const imagesEnvoyees = new Map();   // une image envoyée met quelques minutes à arriver en ligne : on montre la copie locale
+  const dansListe = (doc, nom) => { const d = doc.data.find(x => x.nom === nom); return d ? Editeur.valeur(d.n) : []; };
+  async function lireCatalogue() {
+    const doc = Editeur.lire(await lireTexte("catalogue.js", true), "catalogue.js");
+    return { doc, activites: dansListe(doc, "ACTIVITES"), rubriques: dansListe(doc, "RUBRIQUES"), sections: dansListe(doc, "SECTIONS") };
+  }
+  async function envoyerImage() {
+    const f = await choisirFichier("image/*");
+    if (!f) return null;
+    try {
+      etat("Préparation de l'image…");
+      // L'image est réduite et refaite en .webp : elle est légère et ne garde aucune information (lieu, auteur).
+      const i = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(i.width, i.height));
+      const c = el("canvas", { width: Math.round(i.width * k), height: Math.round(i.height * k) });
+      c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, "image/webp", .88));
+      if (!blob || blob.type !== "image/webp") throw new Error("Cette image ne peut pas être convertie. Essayez avec Edge ou Chrome.");
+      const base = nomPropre(f.name).replace(/\.[^.]*$/, "");
+      let nom = base;
+      for (let n = 2; arbre.has(DOSSIER_IMAGES + nom + ".webp"); n++) nom = base + "-" + n;
+      await ecrire(DOSSIER_IMAGES + nom + ".webp", new Uint8Array(await blob.arrayBuffer()), `En ligne : ajout de l'image ${nom}`);
+      imagesEnvoyees.set(nom, URL.createObjectURL(blob));
+      etat("✅ Image envoyée. Enregistrez maintenant la page pour qu'elle s'affiche.", "ok");
+      return nom;
+    } catch (e) { etat("⚠️ " + e.message, "ko"); return null; }
+  }
+
+  // Ouvre un fichier en champs simples dans « zone ». o : { titre, page, filtre, note, supprimer, apres }
+  async function ouvrirDoc(zone, chemin, o, cat) {
+    nonEnregistre = false;
+    zone.replaceChildren(el("p", {}, "Chargement…"));
+    const exos = lireExos(await lireTexte(FICHIER_EXOS));
+    const doc = Editeur.lire(await lireTexte(chemin, true), chemin);
+    let enregistre = doc.texte;
+    const compose = () => memesFinsDeLigne(Editeur.composer(doc), doc.texte);
+    const corps = el("div"), cadre = el("iframe", { class: "apercu", hidden: true, title: "Aperçu" });
+    const outils = {
+      el, etat, change: () => { nonEnregistre = true; },
+      exos: Object.keys(exos).map(id => [id, `${APPS[exos[id].app] || ""} — ${String(exos[id].titre).replace(/<[^>]+>/g, "")}`]),
+      activites: cat.activites.map(a => [a.fichier.replace(/\.html$/, ""), a.titre]),
+      rubriques: cat.rubriques.map(r => [r.id, r.titre]),
+      adresseImage: nom => imagesEnvoyees.get(nom) || SITE + DOSSIER_IMAGES + nom + ".webp",
+      envoyerImage
+    };
+    const vue = Editeur.afficher(doc, corps, outils, o.filtre);
+
+    const cherche = el("input", { type: "search", placeholder: "🔎 Chercher un mot ou une phrase dans cette page", style: "flex:1;min-width:240px" }), compte = el("small");
+    let rang = -1, dernierMot = "";
+    const suivant = () => {
+      const q = cherche.value.trim(); if (!q) return;
+      const r = vue.chercher(q);
+      if (!r.length) { compte.textContent = "Introuvable"; return; }
+      rang = q === dernierMot ? (rang + 1) % r.length : 0; dernierMot = q;
+      compte.textContent = `${rang + 1} / ${r.length}`;
+      vue.montrer(r[rang]);
+    };
+    cherche.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); suivant(); } });
+
+    async function enregistrer() {
+      const texte = compose();
+      if (texte === enregistre) { nonEnregistre = false; return etat("Rien n'a changé.", ""); }
+      if (!Editeur.controler(doc, texte)) return etat("⚠️ Vérification échouée : rien n'a été enregistré. Un texte est peut-être vide : remplissez-le ou supprimez l'élément.", "ko");
+      const cassees = Editeur.balisesCassees(doc);
+      if (cassees.length && !confirm("⚠️ Une mise en forme est coupée (par exemple <strong> sans </strong>) dans :\n\n« " + cassees.join(" »\n« ") + " »\n\nEnregistrer quand même ?")) return;
+      const mm = doc.data.find(d => d.nom === "MOTS_MELES");
+      const faux = mm ? Object.values(Editeur.valeur(mm.n)).flat().filter(m => !/^[A-Z]{2,12}$/.test(m)) : [];
+      if (faux.length) return etat("⚠️ Mots mêlés : écrivez en MAJUSCULES, sans accent ni espace, 12 lettres maximum. À corriger : " + faux.map(m => m || "(vide)").join(", "), "ko");
+      b.disabled = true;
+      try {
+        etat("Vérification de la page…");
+        const er = await verifier(texte, chemin);
+        if (er.length && !confirm("⚠️ La page contient une erreur :\n\n" + texteErreurs(er) + "\n\nElle risque de ne plus fonctionner. Enregistrer quand même ?")) return etat("⚠️ Non enregistré :\n" + texteErreurs(er), "ko");
+        etat("Enregistrement…");
+        await ecrire(chemin, texte, `En ligne : modification de ${o.titre}`);
+        const avant = enregistre;
+        enregistre = texte;
+        nonEnregistre = compose() !== texte;
+        let plus = "";
+        if (/^activites\/quiz-/.test(chemin)) try {
+          const banque = await lireTexte(FICHIER_BANQUE, true);
+          const r = Editeur.reporter(avant, texte, chemin, banque, FICHIER_BANQUE);
+          if (r) {
+            await ecrire(FICHIER_BANQUE, memesFinsDeLigne(r.texte, banque), `En ligne : évaluations mises à jour d'après ${o.titre}`);
+            plus = ` L'évaluation et le quiz express du même thème ont été mis à jour aussi (${r.nb} question${r.nb > 1 ? "s" : ""}).`;
+          }
+        } catch (e) { plus = " ⚠️ Mais l'évaluation du même thème n'a pas pu être mise à jour : " + e.message; }
+        if (o.apres) await o.apres();
+        etat("✅ Enregistré en ligne. Visible par les stagiaires d'ici quelques minutes (Ctrl + F5 pour forcer)." + plus, plus.includes("⚠️") ? "ko" : "ok");
+      } catch (e) { etat("⚠️ " + e.message, "ko"); }
+      finally { b.disabled = false; }
+    }
+    async function apercu() {
+      const texte = compose();
+      let html = texte, page = chemin;
+      if (o.page) {   // le contenu est dans un fichier commun : on le glisse dans la page du jeu
+        page = o.page;
+        const nom = echapRe(chemin.split("/").pop());
+        html = (await lireTexte(page)).replace(new RegExp('<script src="[^"]*' + nom + '[^"]*"></script>'), () => "<script>\n" + texte.replace(/<\/script/gi, "<\\/script") + "\n</script>");
+      } else if (chemin === "catalogue.js") {
+        page = "index.html";
+        html = (await lireTexte(page)).replace(/<script src="catalogue\.js[^"]*"><\/script>/, () => "<script>\n" + texte + "\n</script>");
+      }
+      cadre.hidden = false;
+      cadre.srcdoc = avecBase(html, page);
+      cadre.scrollIntoView({ behavior: "smooth" });
+    }
+    const b = el("button", { class: "btn fort", type: "button", onclick: enregistrer }, "💾 Enregistrer en ligne");
+    const page = o.page || (/\.html$/.test(chemin) ? chemin : "");
+    zone.replaceChildren(el("div", { class: "carte" },
+      el("h2", {}, o.titre),
+      page ? el("p", { class: "aide" }, el("a", { href: SITE + page, target: "_blank" }, "Voir la page en ligne")) : null,
+      o.note ? el("p", { class: "note-ed" }, o.note) : null,
+      el("div", { class: "ligne", style: "margin-bottom:8px" }, cherche, el("button", { class: "btn petit", type: "button", onclick: suivant }, "Chercher"), compte),
+      corps,
+      el("div", { class: "actions" }, b,
+        page || chemin === "catalogue.js" ? el("button", { class: "btn", type: "button", onclick: () => apercu().catch(e => etat("⚠️ " + e.message, "ko")) }, "👀 Aperçu") : null,
+        el("button", { class: "btn", type: "button", onclick: () => { if (confirm("Annuler toutes vos modifications non enregistrées ?")) ouvrirDoc(zone, chemin, o, cat); } }, "↩ Annuler mes changements"),
+        o.supprimer ? el("button", { class: "btn danger", type: "button", style: "margin-left:auto", onclick: o.supprimer }, "🗑 Supprimer la page") : null)),
+      cadre);
+    return vue;
+  }
+
+  async function vueContenus(zone, ouvrirDabord) {
+    await chargerArbre();
+    let cat = await lireCatalogue();
+    const recherche = el("input", { type: "search", placeholder: "🔎 Chercher une page" }), items = el("div");
+    const phrase = el("input", { type: "search", placeholder: "Une phrase à retrouver…", style: "flex:1;min-width:220px" }), resultats = el("div");
+    const accueil = el("div", { class: "carte" }, el("h2", {}, "📚 Cours, quiz et jeux"),
+      el("p", {}, "Choisissez une page dans la liste. Son contenu s'ouvre en champs simples : cliquez sur une étape, puis un écran, et modifiez les textes."),
+      el("ul", {}, el("li", {}, "↑ ↓ déplacent un élément, ⧉ le copie, ✕ le supprime."), el("li", {}, "« ➕ Ajouter » crée un écran, un texte, une image, un quiz, une question…"), el("li", {}, "Rien ne change sur le site tant que vous n'avez pas cliqué sur « Enregistrer en ligne ».")),
+      el("h3", {}, "🔎 Retrouver une phrase dans tout le site"),
+      el("div", { class: "ligne" }, phrase, el("button", { class: "btn", type: "button", onclick: partout }, "Chercher partout")), resultats);
+    const droite = el("div", {}, accueil);
+    zone.replaceChildren(el("div", { class: "deux" }, el("div", { class: "liste" }, recherche, items), droite));
+    phrase.addEventListener("keydown", e => { if (e.key === "Enter") partout(); });
+    let actif = null;
+
+    function pages() {
+      const g = {}, vus = new Set();
+      for (const r of cat.rubriques) for (const a of cat.activites.filter(x => x.rubrique === r.id)) {
+        const p = "activites/" + a.fichier;
+        if (!arbre.has(p)) continue;
+        const nom = `${r.icone} ${r.titre}${a.groupe ? " — " + a.groupe : ""}`;
+        vus.add(p); (g[nom] = g[nom] || []).push([p, a.titre]);
+      }
+      const autres = [...arbre.keys()].filter(p => /^activites\/[^/]+\.html$/.test(p) && !vus.has(p)).map(p => [p, p.split("/").pop()]);
+      if (autres.length) g["📄 Pages sans tuile sur l'accueil"] = autres;
+      g["🧰 Textes communs"] = COMMUNS.filter(([p]) => arbre.has(p));
+      return g;
+    }
+    function dessinerListe() {
+      const f = recherche.value.trim().toLowerCase();
+      items.replaceChildren();
+      for (const [nom, ps] of Object.entries(pages())) {
+        const vis = ps.filter(([p, t]) => !f || (p + " " + t + " " + nom).toLowerCase().includes(f));
+        if (vis.length) items.append(el("h4", {}, nom), ...vis.map(([p, t]) => el("button", { class: "item" + (p === actif ? " actif" : ""), type: "button", onclick: () => { if (quitterOk()) ouvrir(p, t); } }, el("span", {}, t))));
+      }
+    }
+    recherche.addEventListener("input", dessinerListe);
+    dessinerListe();
+
+    async function ouvrir(p, titre) {
+      actif = p; dessinerListe(); etat("");
+      window.scrollTo({ top: 0 });
+      try {
+        let chemin = p;
+        const o = { titre };
+        const html = /^activites\/.*\.html$/.test(p) ? await lireTexte(p, true) : "";
+        // Les petits jeux et les évaluations lisent leur contenu dans un fichier commun.
+        const page = (html.match(/const PAGE\s*=\s*\{([^}]*)\}/) || [])[1] || "";
+        const lu = k => (page.match(new RegExp(k + '\\s*:\\s*"([^"]+)"')) || [])[1];
+        const mode = lu("mode"), theme = lu("theme"), diagramme = lu("diagramme");
+        if (diagramme) { chemin = "activites/livret/diagrammes.js"; o.filtre = { nom: "DIAGRAMMES", theme: diagramme }; }
+        else if (mode === "express" || mode === "evaluation") {
+          chemin = FICHIER_BANQUE; o.filtre = { nom: "BANQUE", theme: theme === "tout" ? "" : theme };
+          o.note = theme === "tout" ? "L'évaluation générale pioche dans les questions de tous les thèmes : ouvrez un thème pour les modifier." : "Ces questions servent à la fois à l'évaluation et au quiz express de ce thème. Le quiz du module a ses propres questions : modifiez-le à part.";
+        } else if (mode) { chemin = FICHIER_JEUX; o.filtre = { nom: { intrus: "INTRUS", "vrai-faux": "VRAI_FAUX", "mots-meles": "MOTS_MELES" }[mode], theme }; }
+        if (chemin !== p) o.page = p;
+        if (html) o.supprimer = () => supprimerPage(p, titre);
+        if (/^activites\/quiz-/.test(p) && !mode) o.note = "Si ce quiz a une évaluation du même thème, elle suivra automatiquement vos changements.";
+        return await ouvrirDoc(droite, chemin, o, cat);
+      } catch (e) { etat("⚠️ " + e.message, "ko"); droite.replaceChildren(accueil); }
+    }
+    async function supprimerPage(p, titre) {
+      const nom = p.split("/").pop(), court = nom.replace(/\.html$/, "");
+      try {
+        etat("Recherche des liens vers cette page…");
+        const lies = [];
+        await enLot([...arbre.keys()].filter(x => /^activites\/[^/]+\.html$/.test(x) && x !== p), async x => { if (new RegExp('["/]' + echapRe(court) + '(\\.html)?["?#]').test(await lireTexte(x))) lies.push((cat.activites.find(a => "activites/" + a.fichier === x) || { titre: x }).titre); });
+        etat("");
+        if (!confirm(`Supprimer la page « ${titre} » du site ?` + (lies.length ? `\n\n⚠️ Ces pages ont un lien vers elle, qui ne marchera plus :\n• ${lies.join("\n• ")}` : "") + "\n\nOn pourra la récupérer avec l'onglet Historique.")) return;
+        const c = await lireCatalogue(), liste = c.doc.data.find(d => d.nom === "ACTIVITES").n;
+        const i = liste.items.findIndex(it => (Editeur.champ(it.n, "fichier") || {}).v === nom);
+        if (i >= 0) {
+          liste.items.splice(i, 1);
+          const t = Editeur.composer(c.doc);
+          if (!Editeur.controler(c.doc, t)) throw new Error("Vérification échouée : rien n'a été supprimé.");
+          await ecrire("catalogue.js", memesFinsDeLigne(t, c.doc.texte), `En ligne : la page « ${titre} » est retirée de l'accueil`);
+        }
+        await supprimer(p, `En ligne : suppression de la page « ${titre} »`);
+        nonEnregistre = false; actif = null; cat = await lireCatalogue();
+        dessinerListe(); droite.replaceChildren(accueil);
+        etat("✅ Page supprimée.", "ok");
+      } catch (e) { etat("⚠️ " + e.message, "ko"); }
+    }
+    async function partout() {
+      const q = phrase.value.trim();
+      if (q.length < 3) return etat("Tapez au moins 3 lettres.", "ko");
+      const tout = Object.values(pages()).flat().concat([["catalogue.js", "Les tuiles de l'accueil"], [FICHIER_EXOS, "Les exercices"]]);
+      const trouves = []; let fait = 0;
+      try {
+        await enLot(tout, async ([p, t]) => {
+          const doc = Editeur.lire(await lireTexte(p), p);
+          etat(`Recherche… ${++fait} / ${tout.length}`);
+          const r = Editeur.trouver(doc, q);
+          if (r.length) trouves.push([p, t, r]);
+        });
+      } catch (e) { return etat("⚠️ " + e.message, "ko"); }
+      etat("");
+      const total = trouves.reduce((s, x) => s + x[2].length, 0);
+      resultats.replaceChildren(el("p", {}, total ? `${total} résultat${total > 1 ? "s" : ""} :` : "Aucun résultat. Essayez avec moins de mots."),
+        ...trouves.flatMap(([p, t, r]) => r.slice(0, 8).map(x => el("button", { class: "trouve", type: "button", onclick: async () => {
+          if (p === FICHIER_EXOS) return ouvrirVue("exercices");
+          if (p === "catalogue.js") return ouvrirVue("accueil");
+          const vue = await ouvrir(p, t);
+          const y = vue && vue.chercher(q).find(z => z.texte === x);
+          if (y) vue.montrer(y);
+        } }, el("strong", {}, t), el("span", {}, x.length > 160 ? "…" + x.slice(Math.max(0, x.toLowerCase().indexOf(q.toLowerCase()) - 60)).slice(0, 160) + "…" : x)))));
+    }
+    if (typeof ouvrirDabord === "string") await ouvrir(ouvrirDabord, (cat.activites.find(a => "activites/" + a.fichier === ouvrirDabord) || {}).titre || ouvrirDabord);
+  }
+  // Traite une liste par petits groupes, sans envoyer cent demandes d'un coup.
+  async function enLot(liste, f) {
+    const reste = liste.slice();
+    await Promise.all(Array.from({ length: 6 }, async () => { while (reste.length) await f(reste.shift()); }));
+  }
+
+  async function vueAccueil(zone) {
+    await chargerArbre();
+    await ouvrirDoc(zone, "catalogue.js", { titre: "🏠 Les tuiles et les rubriques de l'accueil", note: "Ici, vous changez le nom, la description, l'icône, l'ordre et la section des tuiles. Supprimer une tuile la retire de l'accueil, mais garde sa page. Pour créer une page, utilisez l'onglet « Nouvelle page »." }, await lireCatalogue());
+  }
+
+  async function vueNouvelle(zone) {
+    await chargerArbre();
+    const cat = await lireCatalogue();
+    const champ = (label, controle, aide) => el("div", {}, el("label", { class: "champ" }, label), aide ? el("p", { class: "aide" }, aide) : null, controle);
+    const change = () => { nonEnregistre = true; };
+    const titre = el("input", { type: "text", oninput: change, style: "width:100%" }), description = el("input", { type: "text", oninput: change, style: "width:100%" });
+    const icone = el("input", { type: "text", value: "📘", style: "width:80px" });
+    const genre = el("select", {}, el("option", { value: "cours" }, "📖 Un cours (textes, images, petits jeux)"), el("option", { value: "quiz" }, "❓ Un quiz"), el("option", { value: "copie" }, "⧉ Une copie d'une page existante"));
+    const modele = el("select", {}, cat.activites.filter(a => arbre.has("activites/" + a.fichier)).map(a => el("option", { value: a.fichier }, a.titre)));
+    const blocModele = champ("La page à copier", modele); blocModele.hidden = true;
+    const rubrique = el("select", {}, cat.rubriques.map(r => el("option", { value: r.id }, `${r.icone} ${r.titre}`)));
+    const groupe = el("select");
+    const majGroupes = () => groupe.replaceChildren(...Object.keys((cat.rubriques.find(r => r.id === rubrique.value) || {}).groupes || {}).map(g => el("option", { value: g }, g)));
+    rubrique.addEventListener("change", majGroupes);
+    genre.addEventListener("change", () => { blocModele.hidden = genre.value !== "copie"; rubrique.value = genre.value === "quiz" ? "jeux" : "cours"; majGroupes(); });
+    majGroupes();
+    const cases = Object.entries(cat.sections).map(([k, t]) => [k, el("input", { type: "checkbox" }), t]);
+
+    async function creer() {
+      const t = titre.value.trim();
+      if (!t) return etat("Donnez un titre à la page.", "ko");
+      b.disabled = true;
+      try {
+        etat("Création…");
+        await chargerArbre();
+        const prefixe = genre.value === "quiz" ? "quiz-" : genre.value === "cours" ? "livret-" : "";
+        const base = prefixe + nomPropre(t).replace(/\.[^.]*$/, "").slice(0, 50).replace(/-$/, "");
+        let id = base;
+        for (let n = 2; arbre.has("activites/" + id + ".html"); n++) id = base + "-" + n;
+        const chemin = "activites/" + id + ".html";
+        // On part d'une page du site : la nouvelle a ainsi les mêmes réglages que les autres.
+        const source = "activites/" + (genre.value === "copie" ? modele.value : "jeu-police.html");
+        const doc = Editeur.lire(await lireTexte(source, true), source);
+        const livret = doc.data.find(d => d.nom === "PAGE_LIVRET");
+        let html;
+        if (genre.value !== "copie") {
+          if (!livret) throw new Error("La page modèle est introuvable.");
+          const ecran = genre.value === "quiz"
+            ? { t: "Les questions", b: [{ quiz: [{ q: "Votre première question ?", r: ["La bonne réponse", "Une mauvaise réponse", "Une autre mauvaise réponse"], e: "L'explication affichée après la réponse." }] }] }
+            : { t: "Premier écran", b: [{ p: "Écrivez ici votre texte." }] };
+          const contenu = { id, etiquette: genre.value === "quiz" ? "QUIZ" : "COURS", titre: t, icone: icone.value.trim() || "📘", couleur: genre.value === "quiz" ? "#a21caf" : "#0b7285", pale: genre.value === "quiz" ? "#f8e8fb" : "#e3f4f7", accroche: description.value.trim(), etapes: [{ titre: genre.value === "quiz" ? "Le quiz" : "Première étape", icone: icone.value.trim() || "📘", resume: "", ecrans: [ecran] }] };
+          html = doc.texte.slice(0, livret.a) + JSON.stringify(contenu, null, 2).replace(/</g, "\\u003c") + doc.texte.slice(livret.b);
+        } else {
+          if (livret) for (const [k, v] of [["id", id], ["titre", t]]) { const c = Editeur.champ(livret.n, k); if (c) c.v = v; }
+          html = Editeur.composer(doc);
+        }
+        html = memesFinsDeLigne(html.replace(/<title>[^<]*<\/title>/i, () => `<title>${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</title>`), doc.texte);
+        const er = await verifier(html, chemin);
+        if (er.length) throw new Error("La nouvelle page contient une erreur, elle n'a pas été créée :\n" + texteErreurs(er));
+
+        const c = await lireCatalogue(), liste = c.doc.data.find(d => d.nom === "ACTIVITES").n;
+        const tuile = { titre: t, description: description.value.trim(), icone: icone.value.trim() || "📘", rubrique: rubrique.value, theme: "", fichier: id + ".html" };
+        if (groupe.value) tuile.groupe = groupe.value;
+        const sections = cases.filter(x => x[1].checked).map(x => x[0]);
+        if (sections.length) tuile.sections = sections;
+        const voisins = liste.items.map((it, i) => [i, Editeur.valeur(it.n)]).filter(([, a]) => a.rubrique === tuile.rubrique);
+        const proche = voisins.filter(([, a]) => a.groupe === tuile.groupe).pop() || voisins.pop();
+        liste.items.splice(proche ? proche[0] + 1 : liste.items.length, 0, { n: Editeur.creer(tuile) });
+        const tc = Editeur.composer(c.doc);
+        if (!Editeur.controler(c.doc, tc)) throw new Error("Vérification échouée : rien n'a été créé.");
+        await ecrire(chemin, html, `En ligne : nouvelle page « ${t} »`);
+        await ecrire("catalogue.js", memesFinsDeLigne(tc, c.doc.texte), `En ligne : tuile « ${t} » ajoutée à l'accueil`);
+        nonEnregistre = false;
+        await ouvrirVue("contenus", chemin);
+        etat("✅ Page créée et ajoutée à l'accueil. Écrivez maintenant son contenu, puis enregistrez.", "ok");
+      } catch (e) { etat("⚠️ " + e.message, "ko"); b.disabled = false; }
+    }
+    const b = el("button", { class: "btn fort", type: "button", onclick: creer }, "➕ Créer la page en ligne");
+    zone.replaceChildren(el("div", { class: "carte form" },
+      el("h2", {}, "➕ Nouvelle page"),
+      el("p", {}, "La page est créée tout de suite sur le site, puis elle s'ouvre pour que vous la remplissiez. Pour créer un exercice à faire dans Word ou Excel, utilisez plutôt l'onglet « Exercices »."),
+      champ("Que voulez-vous créer ?", genre), blocModele,
+      champ("Titre", titre), champ("Description", description, "Une phrase affichée sur la tuile de l'accueil."),
+      el("div", { class: "grille" }, champ("Icône", icone, "Touche Windows + point pour choisir."), champ("Rubrique", rubrique), champ("Sous-titre dans la rubrique", groupe)),
+      champ("Réservée à une section ?", el("div", { class: "ligne" }, cases.map(([, c, t]) => el("label", { class: "case" }, c, " " + t))), "Rien de coché : tout le monde la voit."),
+      el("div", { class: "actions" }, b)));
+  }
+
+  /* ---------- LE CODE DES PAGES (avancé) ---------- */
   async function vuePages(zone) {
     await chargerArbre();
     const titres = new Map((typeof ACTIVITES !== "undefined" ? ACTIVITES : []).map(a => ["activites/" + a.fichier, a]));
@@ -561,7 +890,7 @@
     const recherche = el("input", { type: "search", placeholder: "🔎 Chercher une page" });
     const items = el("div");
     const liste = el("div", { class: "liste" }, recherche, items);
-    const droite = el("div", {}, el("div", { class: "carte" }, el("h2", {}, "📄 Pages et quiz"),
+    const droite = el("div", {}, el("div", { class: "carte" }, el("h2", {}, "⚙️ Le code des pages (avancé)"),
       el("p", {}, "Choisissez une page : son contenu s'affiche, vous pouvez corriger un texte, une question de quiz, une réponse… puis enregistrer."),
       el("p", {}, "💡 Le plus simple : utilisez la case « Chercher dans la page » pour retrouver la phrase à corriger. Modifiez seulement le texte entre guillemets, sans toucher aux guillemets, virgules ni accolades. Avant chaque enregistrement, la page est vérifiée : en cas d'erreur, rien n'est enregistré sans votre accord.")));
     zone.replaceChildren(el("div", { class: "deux" }, liste, droite));
@@ -785,12 +1114,12 @@
       try {
         await connecter(essai);
         (($("memoriser").checked) ? localStorage : sessionStorage).setItem(CLE_STOCKAGE, essai);
-        $("connexion").hidden = true; $("outil").hidden = false; ouvrirVue("exercices");
+        $("connexion").hidden = true; $("outil").hidden = false; ouvrirVue("contenus");
       } catch (e) { m.textContent = "⚠️ " + e.message; m.className = "msg ko"; cle = ""; }
     });
     $("cle").addEventListener("keydown", e => { if (e.key === "Enter") $("entrer").click(); });
     if (cle) {
-      try { await connecter(cle); $("outil").hidden = false; ouvrirVue("exercices"); return; }
+      try { await connecter(cle); $("outil").hidden = false; ouvrirVue("contenus"); return; }
       catch (e) { $("connexion-msg").textContent = "⚠️ " + e.message; $("connexion-msg").className = "msg ko"; }
     }
     $("connexion").hidden = false;

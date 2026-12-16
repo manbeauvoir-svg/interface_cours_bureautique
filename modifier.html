@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Modifier le site</title>
-<link rel="stylesheet" href="modifier.css?v=202612141558">
+<link rel="stylesheet" href="modifier.css?v=202612161427">
 </head>
 <body>
 <header class="tete">
@@ -28,7 +28,7 @@
     <p>Pour modifier le site, collez votre <strong>clé GitHub</strong>. Sans cette clé, personne ne peut rien changer.</p>
     <div class="ligne">
       <input id="cle" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Clé GitHub">
-      <label class="case"><input id="memoriser" type="checkbox" checked> Se souvenir sur cet ordinateur</label>
+      <label class="case"><input id="memoriser" type="checkbox"> Se souvenir (seulement sur mon ordinateur à moi)</label>
       <button id="entrer" class="btn fort" type="button">Se connecter</button>
     </div>
     <p id="connexion-msg" class="msg" role="status"></p>
@@ -52,10 +52,13 @@
   <section id="outil" hidden>
     <div class="barre-haut">
       <nav class="onglets" role="tablist">
+        <button class="onglet" type="button" data-vue="contenus">📚 Cours, quiz et jeux</button>
         <button class="onglet" type="button" data-vue="exercices">📝 Exercices</button>
-        <button class="onglet" type="button" data-vue="pages">📄 Pages et quiz</button>
+        <button class="onglet" type="button" data-vue="accueil">🏠 Accueil</button>
+        <button class="onglet" type="button" data-vue="nouvelle">➕ Nouvelle page</button>
         <button class="onglet" type="button" data-vue="fichiers">📎 Fichiers</button>
         <button class="onglet" type="button" data-vue="historique">🕓 Historique</button>
+        <button class="onglet" type="button" data-vue="pages">⚙️ Code (avancé)</button>
       </nav>
       <span id="qui" class="qui"></span>
       <button id="sortir" class="btn petit" type="button">Se déconnecter</button>
@@ -65,7 +68,8 @@
   </section>
 </main>
 <script>window.CATALOGUE_COMPLET = true;</script>
-<script src="catalogue.js?v=202612141558"></script>
-<script src="modifier.js?v=202612141558"></script>
+<script src="catalogue.js?v=202612161427"></script>
+<script src="editeur.js?v=202612161427"></script>
+<script src="modifier.js?v=202612161427"></script>
 </body>
 </html>

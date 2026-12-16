@@ -298,6 +298,7 @@ const Livret = (() => {
   }
 
   function accueil() {
+    fermerCorrige();
     arreterVoix();
     pointer(null);
     retourVers = null;
@@ -407,6 +408,7 @@ const Livret = (() => {
   }
 
   function dessiner() {
+    fermerCorrige();
     arreterVoix();
     const e = M.etapes[numEtape];
     const ec = e.ecrans[numEcran];
@@ -456,6 +458,7 @@ const Livret = (() => {
   }
 
   function finEtape() {
+    fermerCorrige();
     arreterVoix();
     pointer(null);
     retourVers = null;
@@ -1054,6 +1057,28 @@ const Livret = (() => {
   }
   const boutonTelecharger = (chemin, texte) => el("a", { class: "btn btn-petit", href: lienFichier(chemin), download: chemin.split("/").pop() }, `⬇ ${texte}`);
 
+  // Le corrigé s'ouvre à droite des consignes, sans quitter la page. Sur un petit écran, il se place en bas.
+  let boutonCorrige = null;
+  function fermerCorrige() {
+    const volet = document.querySelector(".volet-corrige");
+    if (!volet) return;
+    volet.remove();
+    document.body.classList.remove("avec-corrige");
+    if (boutonCorrige && boutonCorrige.isConnected) boutonCorrige.focus();
+    boutonCorrige = null;
+  }
+  function ouvrirCorrige(chemin, titre, bouton) {
+    fermerCorrige();
+    boutonCorrige = bouton;
+    const fermer = el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: fermerCorrige }, "✕ Fermer");
+    document.body.append(el("aside", { class: "volet-corrige", "aria-label": "Le corrigé", onkeydown: e => { if (e.key === "Escape") fermerCorrige(); } },
+      el("div", { class: "volet-tete" }, el("strong", { html: "Corrigé : " + titre }), boutonTelecharger(chemin, "Télécharger"), fermer),
+      el("iframe", { src: lienFichier(chemin) + "#navpanes=0&view=FitH", title: "Le corrigé en PDF" })));
+    document.body.classList.add("avec-corrige");
+    bouton.scrollIntoView({ block: "center" });
+    fermer.focus({ preventScroll: true });
+  }
+
   function fiche({ titre, fichier, gros }) {
     return el("div", { class: "fiche" }, el("span", { html: "📎 " + titre }),
       boutonTelecharger(fichier, "La fiche"),
@@ -1156,9 +1181,10 @@ const Livret = (() => {
       }
       fin.append(el("p", { class: "retour ok" }, "🌟 Exercice terminé, bravo ! ⭐"));
       const actions = el("div", { class: "barre-btn" });
-      if (x.corrige) actions.append(boutonTelecharger(x.corrige, "Comparer avec le corrigé en PDF"));
+      if (x.corrige) actions.append(el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: e => ouvrirCorrige(x.corrige, x.titre, e.currentTarget) }, "📄 Voir le corrigé à côté"));
       fin.append(autoEvaluation(actions));
       actions.append(el("button", { class: "btn btn-petit", type: "button", onclick: () => {
+        fermerCorrige();
         x.taches.forEach((t, i) => delete etat.taches[coche(i)]);
         delete etat.memo[cle];
         ecrire();

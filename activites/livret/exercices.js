@@ -16,19 +16,19 @@ const EXERCICES = {
     app: "word", niveau: 1, duree: "15 min", titre: "La princesse Bérénice",
     objectif: "Saisir un texte, puis corriger ses fautes avec le bouton droit de la souris.",
     consigne: "word/consignes/saisie-verifications.pdf", consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/princesse-berenice.pdf", suite: "saisie-electricite",
-    taches: ["Saisissez le texte « La princesse Bérénice » de la consigne.", "Corrigez les fautes à l'aide du bouton droit de la souris.", "Relisez le texte.", "Enregistrez le fichier dans votre dossier avec un nom qui permet de l'identifier rapidement."]
+    taches: ["Saisir le texte ci-dessous « La princesse Bérénice", "Corriger les fautes à l'aide du bouton droit de la souris.", "Relire le texte.", "Enregistrer le fichier dans le dossier Bases. N’oubliez pas de nommer votre fichier avec un nom qui vous permettra de l’identifier rapidement."]
   },
   "saisie-electricite": {
     app: "word", niveau: 1, duree: "15 min", titre: "L'électricité",
     objectif: "Le même entraînement, sur un texte un peu plus long.",
     consigne: "word/consignes/saisie-verifications.pdf", consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/electricite.pdf", suite: "saisie-large",
-    taches: ["Saisissez le texte « L'électricité » de la consigne.", "Corrigez les fautes à l'aide du bouton droit de la souris.", "Relisez le texte.", "Enregistrez le fichier avec un nom clair."]
+    taches: ["Saisir le texte ci-dessous « L’électricité »", "Corriger les fautes à l'aide du bouton droit de la souris.", "Relire le texte.", "Enregistrer le fichier dans le dossier Bases. N’oubliez pas de nommer votre fichier avec un nom qui vous permettra de l’identifier rapidement."]
   },
   "saisie-large": {
     app: "word", niveau: 1, duree: "15 min", titre: "Direction le grand large",
     objectif: "Dernier entraînement à la saisie : visez la régularité, sans vous presser.",
     consigne: "word/consignes/saisie-verifications.pdf", consigneGros: "word/consignes/saisie-verifications-gros.pdf", corrige: "word/corriges/grand-large.pdf",
-    taches: ["Saisissez le texte « Direction le grand large » de la consigne.", "Corrigez les fautes à l'aide du bouton droit de la souris.", "Relisez le texte.", "Enregistrez le fichier avec un nom clair."]
+    taches: ["Saisir le texte ci-dessous « Direction le grand large »", "Corriger les fautes à l'aide du bouton droit de la souris.", "Relire le document.", "Enregistrer le fichier dans le dossier Bases. N’oubliez pas de nommer votre fichier avec un nom qui vous permettra de l’identifier rapidement."]
   },
 
   /* ---------- WORD : couper, copier, coller ---------- */
@@ -36,19 +36,25 @@ const EXERCICES = {
     app: "word", niveau: 1, duree: "15 min", titre: "Les jours de la semaine",
     objectif: "Remettre un texte dans l'ordre en déplaçant des paragraphes.",
     fichier: "word/jours-de-la-semaine.docx", consigne: "word/consignes/couper-copier-coller.pdf", consigneGros: "word/consignes/couper-copier-coller-gros.pdf", corrige: "word/corriges/jours-de-la-semaine.pdf", suite: "ccc-tante",
-    taches: ["Mettez le titre « Jours de la semaine » en gras, taille 18.", "Déplacez le paragraphe « Le lundi… » en dessous du titre.", "Déplacez le paragraphe « Le samedi… » tout en bas du document.", "Déplacez le paragraphe « il y a des régions… » au-dessus du paragraphe « Le jeudi… ».", "Dans le paragraphe « Le jeudi », placez « la journée » avant « … est longue ». N'oubliez pas la majuscule.", "Écrivez vos prénom et nom à la fin du texte.", "Corrigez les fautes, enregistrez, puis imprimez."]
+    taches: ["Ouvrir le document « Jours de la semaine » du dossier CCC.", "Sélectionner le titre « Jours de la semaine », le mettre en gras, en taille 18.", "Sélectionner le paragraphe commençant par « Le lundi… » et le déplacer en dessous du titre.", "Sélectionner le paragraphe commençant par « Le samedi… » et le déplacer tout en bas du document.", "Sélectionner le paragraphe commençant par « il y a des régions… » et le déplacer au-dessus du paragraphe commençant par « Le jeudi… ».", "Sélectionner le texte « la journée » se trouvant dans le paragraphe commençant par « Le jeudi » et le mettre avant « … est longue » se trouvant dans le même paragraphe n’oubliez pas la majuscule.", "Écrire ses prénoms et noms à la fin du texte.", "Enregistrer vos modifications puis imprimer (attention, pensez à corriger les fautes !)."]
   },
   "ccc-tante": {
     app: "word", niveau: 2, duree: "20 min", titre: "Chez ma tante",
     objectif: "Déplacer des paragraphes et gérer les lignes blanches.",
     fichier: "word/chez-ma-tante.docx", consigne: "word/consignes/couper-copier-coller.pdf", consigneGros: "word/consignes/couper-copier-coller-gros.pdf", corrige: "word/corriges/chez-ma-tante.pdf", suite: "ccc-ecologie",
-    taches: ["Sélectionnez tout le document : taille 13, police Comic Sans MS.", "Mettez le titre « Chez ma tante… » en gras, taille 20.", "Placez le paragraphe « À la fin du siècle… » en dessous du titre.", "Placez le paragraphe « En 1984… » avant le paragraphe « Les prêts sur gages ».", "Placez la ligne « D'après un article… » en bas du document.", "Mettez le sous-titre « Les prêts sur gages » en gras, taille 15.", "Sautez une ligne entre chaque paragraphe, et 3 lignes entre le titre et le début du texte.", "Corrigez les fautes, enregistrez, puis imprimez."]
+    taches: ["Ouvrir le document « Chez ma tante » dans le dossier CCC.", "Sélectionner l’ensemble du document et le mettre en taille 13 et en police Comic Sans MS.", "Sélectionner le titre « Chez ma tante… », le mettre en gras, taille 20", "Sélectionner le paragraphe commençant par « À la fin du siècle… » et le placer en dessous du titre.", "Sélectionner le paragraphe commençant par « En 1984… » et le placer avant le paragraphe commençant par « Les prêts sur gages ».", "Sélectionner la ligne commençant par « D’après un article… » et la placer en bas du document.", "Sélectionner le sous-titre « les prêts sur gages », le mettre en gras, taille 15,", "Sauter une ligne entre chaque paragraphe.", "Sauter 3 lignes blanches entre le titre et le début du texte.", "Enregistrer vos modifications puis imprimer (attention, pensez à corriger les fautes !)."]
   },
   "ccc-ecologie": {
     app: "word", niveau: 2, duree: "20 min", titre: "L'écologie au quotidien",
     objectif: "Compléter un texte et reproduire sa présentation.",
     fichier: "word/ecologie.docx", consigne: "word/consignes/couper-copier-coller.pdf", consigneGros: "word/consignes/couper-copier-coller-gros.pdf", corrige: "word/corriges/ecologie.pdf",
-    taches: ["Mettez tout le document en taille 13 et en police Arial.", "Mettez le titre centré, en taille 20 et en gras.", "Ajoutez en fin de document les définitions de la consigne : Recyclage, Ressources naturelles, Tri sélectif, Zéro déchet.", "Présentez l'ensemble comme le document de la consigne (attention au gras et à l'italique).", "Enregistrez, puis imprimez."]
+    taches: ["Ouvrir le document L’écologie", "Mettre tout le document en taille 13 et en police Arial", "Mettre le titre centré, en taille 20 et en gras", "Rajouter en fin de document, le texte suivant : <em>(le texte est dans la consigne en PDF)</em>", "Présenter l’ensemble du texte comme le document ci-joint (attention au gras et à l’italique).", "Imprimer."]
+  },
+  "ccc-pouvoir": {
+    app: "word", niveau: 2, duree: "25 min", titre: "Pouvoir exécutif et législatif",
+    objectif: "Déplacer des paragraphes et des mots pour remettre un texte en ordre.",
+    fichier: "word/pouvoir-executif-et-legislatif.docx", consigne: "word/consignes/ccc-pouvoir.pdf", consigneGros: "word/consignes/ccc-pouvoir-gros.pdf",
+    taches: ["Ouvrir le document « Pouvoir exécutif et législatif » du dossier CCC.", "Sélectionner le titre « Relation entre le pouvoir exécutif et législatif », le mettre en gras, en taille 18.", "Sélectionner le paragraphe commençant par « La constitution prévoit… » et le déplacer en dessous du titre.", "Sélectionner le paragraphe commençant par « L’utilisation de l’Article 49… » et le déplacer tout en bas du document.", "Sélectionner le paragraphe commençant par « Le président de la république… » et le déplacer au dessus du paragraphe commençant par « Engagement de la responsabilité… ».", "Sélectionner le texte « (majorité des exprimés) se trouvant dans le paragraphe commençant par « Le président… » et le mettre après « … la confiance » se trouvant dans le paragraphe commençant par « Engagement de la responsabilité… ».", "Sélectionner le mot « ministre » se trouvant dans le paragraphe « L’utilisation de l’Article 49… » et le copier après « … le Premier » se trouvant dans le paragraphe « Engagement de la responsabilité ».", "Enregistrer vos modifications puis imprimer (attention, pensez à corriger les fautes !)."]
   },
 
   /* ---------- WORD : police ---------- */
@@ -57,20 +63,56 @@ const EXERCICES = {
     objectif: "Saisir, corriger, puis appliquer des mises en forme de police.",
     consigne: "word/consignes/police-bureautique.pdf", consigneGros: "word/consignes/police-bureautique-gros.pdf",
     suite: "police-chien",
-    taches: ["Saisissez le texte de la consigne et enregistrez le document dans votre dossier.", "Corrigez les fautes.", "Mettez tout le document en police High Tower Text et justifié.", "Mettez le titre en gras, taille 18, aligné à gauche.", "Mettez le reste du document en taille 14.", "Mettez le deuxième paragraphe en gras.", "Soulignez la première ligne du troisième paragraphe.", "Remettez ou envoyez le document à votre formateur."]
+    taches: ["Saisir le texte « La bureautique » ci-dessous", "Enregistrer le document dans le dossier Bases", "Corriger les fautes", "Mettre tout le document en police High Tower Text et justifié", "Mettre le titre en Gras, taille 18, alignement gauche", "Mettre le reste du document en taille 14", "Mettre le deuxième paragraphe en gras", "Mettre la première ligne du troisième paragraphe en souligné", "Envoyer par mail le document au formateur"]
   },
   "police-chien": {
     app: "word", niveau: 2, duree: "25 min", titre: "La vie du chien",
     objectif: "Combiner les polices, les couleurs et les espacements, puis corriger les fautes.",
-    fichier: "word/la-vie-du-chien.docx", corrige: "word/corriges/la-vie-du-chien.pdf", suite: "police-alignements",
-    taches: ["Mettez tout le document en police Bradley Hand ITC, taille 14, gras et justifié.", "Appliquez un interligne de 1.", "Mettez le titre en police ALGERIAN, taille 26, couleur orange à 50 %.", "Ajoutez un espace avant le premier sous-titre et mettez-le en couleur orange à 25 %.", "Appliquez cette mise en forme à tous les sous-titres.", "Sautez une ligne entre chaque paragraphe.", "Corrigez les fautes.", "Remettez ou envoyez le document à votre formateur."]
+    fichier: "word/la-vie-du-chien.docx", consigne: "word/consignes/police-chien.pdf", consigneGros: "word/consignes/police-chien-gros.pdf", corrige: "word/corriges/la-vie-du-chien.pdf", suite: "police-alignements",
+    taches: ["Charger le texte « La vie du chien» du dossier Bases", "Mettre tout le document en police Bradley Hand ITC taille 14, gras et justifié", "Appliquer un interligne de 1", "Mettre le titre en police ALGERIAN taille 26, couleur orange à 50%", "Ajouter un espace avant le premier sous titre", "Mettre le sous-titre en couleur orange à 25%", "Appliquer cette mise en forme à tous les sous titres", "Sauter une ligne entre chaque paragraphe", "Vous devez mettre en forme le document pour qu’il soit identique à celui de la page suivante", "Corriger les fautes", "Envoyer par mail le document au formateur"]
   },
   "police-alignements": {
     app: "word", niveau: 2, duree: "25 min", titre: "Police et alignements",
     objectif: "Un exercice de reproduction : chaque phrase dit ce qu'il faut lui appliquer.",
     corrige: "word/corriges/police-et-alignements.pdf",
     consigne: "word/consignes/police-alignements.pdf", consigneGros: "word/consignes/police-alignements-gros.pdf",
-    taches: ["Saisissez tout le texte de la consigne.", "Appliquez à chaque ligne ce qu'elle demande.", "Enregistrez sous le nom « Police et alignements » dans votre dossier."]
+    taches: ["Saisir tout ce document", "Lire et reproduire la mise en forme", "Enregistrer sous le nom : « Police et alignements » dans le dossier Police."]
+  },
+  "police-mercedes": {
+    app: "word", niveau: 1, duree: "20 min", titre: "Mercedes",
+    objectif: "Saisir un texte, puis mettre en forme un paragraphe, une ligne ou un mot précis. Le texte à saisir est dans la consigne en PDF.",
+    consigne: "word/consignes/police-mercedes.pdf", consigneGros: "word/consignes/police-mercedes-gros.pdf", suite: "police-feuille",
+    taches: ["Saisir le texte « Mercedes » ci-dessous", "Enregistrer le fichier dans le dossier ExercicesWORD/Police", "Mettre le texte en police Comic sans Ms", "Mettre le titre en Gras, taille 18", "Mettre le reste du document en taille 14", "Mettre le deuxième paragraphe en gras", "Mettre la première ligne du troisième paragraphe en souligné", "Mettre \"Arles\" (3ème paragraphe) en Italique", "Imprimer le document et le remettre au formateur"]
+  },
+  "police-feuille": {
+    app: "word", niveau: 1, duree: "15 min", titre: "La dernière feuille",
+    objectif: "Saisir un poème et le présenter. Le texte à saisir est dans la consigne en PDF.",
+    consigne: "word/consignes/police-feuille.pdf", consigneGros: "word/consignes/police-feuille-gros.pdf", suite: "police-herisson",
+    taches: ["Saisir le texte « La dernière feuille » ci-dessous", "Enregistrer le document dans le dossier ExercicesWORD/Police", "Mettre tout le document avec la Police Baskerville Old Face", "Titre en taille 24 et en gras", "Le reste du texte en taille 18", "Théophile Gautier en Italique", "Imprimer le document et le remettre au formateur"]
+  },
+  "police-herisson": {
+    app: "word", niveau: 2, duree: "30 min", titre: "La vie du Hérisson",
+    objectif: "Saisir, corriger, puis reproduire une mise en forme. Le texte et le modèle sont dans la consigne en PDF.",
+    consigne: "word/consignes/police-herisson.pdf", consigneGros: "word/consignes/police-herisson-gros.pdf", suite: "police-congres",
+    taches: ["Saisir le texte « La vie du Hérisson » ci dessous", "Enregistrer le fichier dans le dossier ExercicesWORD/Police", "Corriger les fautes", "Mettre tout le document en police Bradley Hand ITC taille 16", "Mettre le titre en police ALGERIAN taille 26", "Vous devez mettre en forme le document pour qu’il soit identique à celui de la page suivante", "Imprimer le document et remettez au formateur"]
+  },
+  "police-congres": {
+    app: "word", niveau: 1, duree: "20 min", titre: "Congrès, séminaires et conférences à bord",
+    objectif: "Saisir un texte, l'aligner et le justifier. Le texte à saisir est dans la consigne en PDF.",
+    consigne: "word/consignes/police-congres.pdf", consigneGros: "word/consignes/police-congres-gros.pdf", suite: "police-apprentissage",
+    taches: ["Saisir le texte « Congrès » ci-dessous", "Enregistrer le sous le nom « Conférences à bord »dans le dossier Police", "Mettre tout le document en police taille 12", "Mettre en Italique le paragraphe commençant par « A bord…. »", "Mettre la dernière ligne en Gras, Italique et Souligné", "Centrer le titre et le mettre en gras", "Insérer une ligne entre le titre et le premier paragraphe du document", "Ecrivez votre Prénom en bas à droite à la fin du document", "Justifier le texte", "Imprimer"]
+  },
+  "police-apprentissage": {
+    app: "word", niveau: 2, duree: "25 min", titre: "Apprentissage",
+    objectif: "Saisir, corriger, puis appliquer des effets de texte. Le texte à saisir est dans la consigne en PDF.",
+    consigne: "word/consignes/police-apprentissage.pdf", consigneGros: "word/consignes/police-apprentissage-gros.pdf", suite: "police-types",
+    taches: ["Saisir le texte « Apprentissage » ci-dessous", "Enregistrer le sous le nom « L’apprentissage » dans le dossier Police", "Corriger les fautes", "Justifier le texte", "Mettre tout le document en police Forte taille 14", "Mettre le titre en taille 22, centré et appliquer un effet remplissage bleu", "Accentuer la réflexion en semi-réflexion contact", "Souligner la phrase commençant par « L’apprentissage…. »", "Centrer la dernière phrase, surlignage Jaune", "Insérer une ligne entre le titre et le texte", "Écrire son Prénom en alignement droite à la fin du texte", "Imprimer"]
+  },
+  "police-types": {
+    app: "word", niveau: 2, duree: "30 min", titre: "Types de documents",
+    objectif: "Reproduire un document à l'identique : puces, soulignements et couleurs. Le modèle est dans la consigne en PDF.",
+    consigne: "word/consignes/police-types.pdf", consigneGros: "word/consignes/police-types-gros.pdf",
+    taches: ["Saisir tout ce document", "Présenter à l’identique (police utilisée : Comic Sans MS)", "Enregistrer sous le nom « Types de documents » dans le dans le dossier Police"]
   },
 
   /* ---------- WORD : mise en page ---------- */
@@ -78,13 +120,31 @@ const EXERCICES = {
     app: "word", niveau: 2, duree: "30 min", titre: "Voyages",
     objectif: "Retraits, surbrillance et mise en page, avec tout le texte sur une seule page.",
     fichier: "word/voyages.docx", consigne: "word/consignes/mise-en-page.pdf", consigneGros: "word/consignes/mise-en-page-gros.pdf", corrige: "word/corriges/voyages.pdf", suite: "mep-effets",
-    taches: ["Mettez le texte en Comic Sans MS, taille 14.", "Mettez le titre en police Matura MT Script, taille 26, avec le WordArt remplissage vert d'eau et contour bleu.", "Soulignez le premier paragraphe avec des vagues.", "Appliquez aux 2ᵉ et 3ᵉ paragraphes un retrait à droite de 2 cm et une surbrillance cyan.", "Faites l'inverse sur les deux paragraphes suivants, avec une surbrillance grise.", "Mettez le dernier paragraphe en italique, avec une lumière bleue de 1,8 pt.", "Faites tenir le tout sur une page, sans toucher à la taille du titre, en restant lisible à 100 %.", "Corrigez les fautes, puis remettez le travail au formateur."]
+    taches: ["Ouvrir sur le réseau le texte « Voyages » se trouvant dans Mise en page", "Présenter le document comme le résultat final se trouvant en deuxième page.", "Mettre le texte en COMIC Sans MS, en taille 14.", "Le titre est en police Matura MT Script, en taille 26 avec le Word Art Remplissage Vert d’eau et un contour bleu", "Le premier paragraphe est en souligné vagues", "Les deuxièmes et troisièmes paragraphes ont un retrait à droite de 2 cm avec un surbrillance cyan.", "Les deux paragraphes suivants sont à l’inverse avec une surbrillance grise.", "Mettre le dernier paragraphe en italique, avec de la lumière bleue de 1,8 pts.", "Faite en sorte que le tout tienne sur une page sans toucher à la taille du titre tout en restant lisible à 100%.", "ATTENTION AUX FAUTES"]
   },
   "mep-effets": {
     app: "word", niveau: 3, duree: "40 min", titre: "Les effets spéciaux au cinéma",
     objectif: "Reproduire un modèle avec interlignes, surbrillance, bordure de paragraphe et bordure de page.",
     fichier: "word/effets-speciaux.docx", consigne: "word/consignes/mise-en-page.pdf", consigneGros: "word/consignes/mise-en-page-gros.pdf", corrige: "word/corriges/effets-speciaux.pdf",
-    taches: ["Mettez le titre en Old English Text, taille 25, centré, avec un effet de texte (remplissage vert olive, contour noir, lumière violette de 18 points).", "Mettez le texte en Agency FB, taille 12.", "Utilisez les interlignes, la surbrillance, le soulignement, la bordure de paragraphe et la bordure de page pour obtenir le résultat de la consigne.", "Vérifiez, puis présentez le travail au formateur."]
+    taches: ["Ouvrir sur le réseau le texte « Effets spéciaux » se trouvant dans Mise en page", "Mettre le titre est en Old English Text taille 25, centré avec effet de texte remplissage vert olive en jaune, contour noir et lumière violet en 18 points", "Le texte est en Agency FB taille 12", "Utiliser les interlignes, la surbrillance, le soulignement, la bordure de paragraphe et la bordure de page", "Faire la mise en forme pour obtenir un résultat identique à la page suivante", "Une fois terminé, vérifier et présenter le travail au formateur"]
+  },
+  "mep-cruise": {
+    app: "word", niveau: 2, duree: "35 min", titre: "Le cruise blue",
+    objectif: "Retraits, effets de texte et correction des fautes. Le modèle est dans la consigne en PDF.",
+    fichier: "word/le-cruise-blue.docx", consigne: "word/consignes/mep-cruise.pdf", consigneGros: "word/consignes/mep-cruise-gros.pdf", suite: "mep-europe",
+    taches: ["Ouvrir sur le réseau le texte « Le cruise blue » se trouvant dans Paragraphes", "Présenter le document comme le résultat final se trouvant en deuxième page.", "La police utilisée pour les paragraphes du texte est la COMIC Sans MS, en taille 12.", "Le titre est en police Matura MT Script, en taille 26 avec le Word Art Remplissage Vert d’eau et un contour bleu", "Les retraits gauche et droit sont tous à 4 cm", "L’énumération de « cabines confortables… à transats » sont en ombré externe décalage vers le centre", "Dans le dernier paragraphe « îlots flottants d’hospitalité » est en gras, italique Word Art Remplissage Noir avec le contour bleu et une lumière variation vert d’eau accentuation 5.", "ATTENTION AUX FAUTES"]
+  },
+  "mep-europe": {
+    app: "word", niveau: 2, duree: "40 min", titre: "L'Europe « à la carte »",
+    objectif: "Saisir un texte, puis reproduire sa mise en page. Le texte et le modèle sont dans la consigne en PDF.",
+    consigne: "word/consignes/mep-europe.pdf", consigneGros: "word/consignes/mep-europe-gros.pdf", suite: "mep-cruise-bordures",
+    taches: ["Saisir le texte « L’europe à la carte » ci-dessous", "Enregistrer le fichier dans le dossier Paragraphes sous le nom « L’Europe »", "Faire la mise en forme pour obtenir un résultat identique à la page suivante", "Imprimer le document"]
+  },
+  "mep-cruise-bordures": {
+    app: "word", niveau: 3, duree: "40 min", titre: "Le cruise blue : bordures et trames",
+    objectif: "Bordures de paragraphe, trames de fond et bordure de page.",
+    fichier: "word/le-cruise-blue.docx", consigne: "word/consignes/mep-cruise-bordures.pdf", consigneGros: "word/consignes/mep-cruise-bordures-gros.pdf",
+    taches: ["Ouvrir le fichier « Le cruise Blue »", "Enregistrer le dans le dossier Paragraphes dans ExercicesWord à l’aide de la commande enregistrer-sous", "Nommer le fichier « cruise blue bordures »", "Effacer la mise en forme du document", "Mettre le titre en Mistral taille 30", "Mettre le reste du texte en Agency taille 16", "Appliquer 12 pt avant et 6 après chaque paragraphe sauf pour le paragraphe « cabine confortables…jusqu’à transats »", "Appliquer au titre un effet Word Art noir accentuation 1", "Mettre un contour noir et un remplissage bleu foncé 40%", "Appliquer une bordure au titre double vague bleue en haut et en bas, remplissage bleu accentuation 1", "Appliquer au titre une trame de fond remplissage blanc 15% et une trame style 5% avec un remplissage bleu foncé à 40%", "Appliquer au 5e paragraphe une bordure encadrement double ligne bleu foncé texte 2, largeur 1<sup>1/2</sup> pt et une trame de fond bleu accentuation 1 en 60%", "Appliquer un alignement droit à la signature", "Mettre une bordure de page en rapport au sujet du texte", "Prévenir par mail le formateur une fois le travail effectué."]
   },
 
   /* ---------- WORD : paragraphes, puces et numéros ---------- */
@@ -92,13 +152,19 @@ const EXERCICES = {
     app: "word", niveau: 2, duree: "40 min", titre: "Le Canada",
     objectif: "Maîtriser les espacements, les retraits et l'interligne sur un long document.",
     fichier: "word/le-canada.docx", consigne: "word/consignes/puces-et-numeros.pdf", consigneGros: "word/consignes/puces-et-numeros-gros.pdf", corrige: "word/corriges/le-canada.pdf", suite: "puces-coniferes",
-    taches: ["Mettez tout le document en Comic Sans MS, justifié.", "Mettez le titre « LE CANADA » en taille 20, centré, avec la couleur de votre choix.", "Mettez le paragraphe sous le titre en justifié, ombré, avec un espace de 12 pts au-dessus.", "Mettez « Les premières explorations » en Arial 12, gras, rouge accentuation 2, avec 9 pts au-dessus et 6 pts en dessous.", "Appliquez cette présentation à tous les autres titres.", "Appliquez aux paragraphes les retraits et interlignes indiqués dans la consigne, partie par partie.", "Numérotez les pages en bas à droite : I, II, III…", "Enregistrez le document."]
+    taches: ["Ouvrir le document \"Le Canada\" se trouvant dans le dossier Paragraphes", "Mettre tout le document en police COMIC SANS MS et en justifié.", "Mettre le titre « LE CANADA » en taille 20, centré, avec la couleur de police que vous voulez.", "Sélectionner le paragraphe se trouvant sous le titre « Le Canada » et le mettre en justifié, en ombré et avec un espace de 12 pts au dessus.", "Sélectionner le titre « Les premières explorations » et le mettre en police ARIAL, en taille 12, en gras, avec les caractères en rouge accentuation 2 et avec un espace de 9 pts au dessus et 6 pts en dessous.", "Appliquer la présentation du titre « Les premières explorations » sur tous les autres titres.", "Sélectionner tous les paragraphes concernant « Les premières explorations » et leur appliquer 1 ligne blanche après ainsi qu’un retrait à gauche de 1 cm.", "Sélectionner le paragraphe concernant « Colons européens au Canada » et leur appliquer 1 ligne blanche après ainsi qu’un interligne double.", "Sélectionner tous les paragraphes concernant « Le Canada devient colonie anglaise » et leur appliquer 1 ligne blanche après ainsi qu’un retrait à gauche de 2 cm.", "Sélectionner tous les paragraphes concernant « Le droit des colons » et leur appliquer 1 ligne blanche après ainsi qu’un interligne de 1,5.", "Sélectionner tous les paragraphes concernant « Dominion du Canada » et leur appliquer 1 ligne blanche après ainsi qu’un retrait à gauche de 1 cm.", "Sélectionner tous les paragraphes concernant « Nation indépendante » et leur appliquer 1 ligne blanche après ainsi qu’un retrait à droite de 1 cm.", "Numéroter les pages en bas à droite avec une numérotation I, II, III etc…."]
   },
   "puces-coniferes": {
     app: "word", niveau: 2, duree: "40 min", titre: "Les conifères et leurs belles variétés",
     objectif: "Lettrine, titres numérotés et puces personnalisées.",
     fichier: "word/les-coniferes.docx", consigne: "word/consignes/puces-et-numeros.pdf", consigneGros: "word/consignes/puces-et-numeros-gros.pdf", corrige: "word/corriges/les-coniferes.pdf",
-    taches: ["Mettez tout le document en Comic Sans MS, taille 11, justifié.", "Présentez le titre sur deux lignes, de façon lisible, et ajoutez 4 lignes blanches après lui.", "Mettez le texte de « Les conifères… » à « …comme ceux des pins. » en italique, avec un interligne de 1,5.", "Mettez une lettrine sur le L de « Les conifères… ».", "Mettez « Pin Sylvestre » en taille 14, en bleu, avec 9 pts au-dessus et 6 pts en dessous, numéroté au format 1.", "Appliquez cette présentation à tous les autres titres, en vérifiant la numérotation.", "Appliquez des puces aux lignes de chaque partie, comme indiqué dans la consigne.", "Enregistrez vos modifications."]
+    taches: ["Ouvrir le document \"Les conifères et leurs belles variétés\" se trouvant dans le dossier Paragraphes.", "Mettre tout le document en police COMIC Sans MS, en taille 11 et en justifié", "Présenter le titre « Les conifères et leurs belles variétés » sur deux lignes comme vous voulez de façon à ce qu’il ressorte et qu’il soit lisible.", "Rajouter 4 lignes blanches entre le titre et le début du texte.", "Sélectionner le texte de « Les conifères... » à « ...comme ceux des pins. » et le mettre en italique avec un interligne de 1,5 lignes.", "Mettre une lettrine dans le texte sur le L de « Les conifères…. ».", "Sélectionner le titre « Pin Sylvestre » et le mettre en taille 14, en bleu, avec un espace de 9 pts au dessus et 6 pt en dessous. Numéroter ce titre au format 1.", "Appliquer la présentation du titre « Pins Sylvestre » sur tous les autres titres en vérifiant la numérotation.", "Sélectionner toutes les lignes concernant « Pins sylvestre » et leur appliquer des puces •.", "Sélectionner toutes les lignes concernant « Pin montagnard » et leur appliquer des puces ♦.", "Sélectionner toutes les lignes concernant « Pin noir » et leur appliquer des puces ■ en couleur rouge.", "Sélectionner toutes les lignes concernant « Pin cembro » et leur appliquer des puces ♦ en couleur bleu.", "Sélectionner toutes les lignes concernant « Pin parasol » et leur appliquer des puces • et appliquer une couleur de votre choix.", "Sélectionner toutes les lignes concernant « Pin maritime » et leur appliquer des puces ♦ couleur noire, en taille 12.", "Sélectionner toutes les lignes concernant « Sapin blanc» et leur appliquer des puces ■ couleur noire, en taille 12.", "Sélectionner toutes les lignes concernant « Sapin roux» et leur appliquer des puces • couleur noire, en taille 12.", "Sélectionner toutes les lignes concernant « Mélèze» et leur appliquer des puces ☎ se trouvant dans les symboles sous le nom de la police Wingdings (sur la première ligne).", "N’oubliez pas d’enregistrer vos modifications"]
+  },
+  "puces-matoutou": {
+    app: "word", niveau: 3, duree: "45 min", titre: "Le matoutou de crabes",
+    objectif: "Récupérer une recette sur Internet et la mettre en forme, avec des puces personnalisées. La consigne est à la dernière page du PDF.",
+    consigne: "word/consignes/puces-et-numeros.pdf", consigneGros: "word/consignes/puces-et-numeros-gros.pdf",
+    taches: ["Rechercher sur Internet la recette de Matoutou de crabes du site ma cuisine créole", "Faites un copier-coller de la recette dans un document Word (attention conserver uniquement le texte)", "Positionner le titre à droite.", "Mettre le titre en police Brush Script MT taille 50, effet Word Art remplissage rouge", "Le reste du texte est en Lucida Calligraphy", "Sélectionner de \"Préparation à 30 minutes\" et mettez le taille 16, en gras, en souligné Vague et appliquez un espacement avant de 6 pt et un espacement après de 12 pt", "Sélectionner tous les ingrédients et mettez les en taille 16, centré avec un espacement de 1,15 entre les lignes.", "Appliquez une puce assiette à tous les ingrédients (Police Webdings)", "Sélectionner le titre la recette et mettez-le en taille 20 en gras couleur rouge foncé avec un effet Word Art Remplissage Blanc Contour.", "Justifier les 4ers paragraphes et appliquez à chacun d'eux un espacement avant et après de 12 pts.", "Appliquez à ces paragraphes, une puce alignement des nombres gauche : 1), 2)…en rouge.", "Sautez une ligne, le 5e paragraphe à un alignement droit avec un retrait gauche à 5 cm, un surlignement rouge foncé et une couleur de police blanche.", "Appliquez à ce paragraphe un effet Word Art Remplissage Noir Contour Brun tanné", "Sautez deux lignes, le dernier paragraphe est en taille 20, italique avec un effet de lumière rouge accentuation 2.", "Enregistrer le document dans le dossier ExercicesWord/Paragraphes sous le nom \"Matoutou\".", "Imprimer en recto-verso"]
   },
 
   /* ---------- WORD : tabulations ---------- */
@@ -128,19 +194,19 @@ const EXERCICES = {
     app: "word", niveau: 2, duree: "30 min", titre: "Les métiers du laboratoire",
     objectif: "WordArt, image avec habillage et en-tête.",
     fichier: "word/metiers-du-laboratoire.docx", consigne: "word/consignes/insertion.pdf", consigneGros: "word/consignes/insertion-gros.pdf", corrige: "word/corriges/metiers-du-laboratoire.pdf", suite: "ins-entrepreneuriat",
-    taches: ["Centrez le titre, taille 20, gras et majuscules, remplissage bleu, contour noir, lumière bleu accentuation 5.", "Justifiez les 1er et 3ᵉ paragraphes, centrez le 2ᵉ.", "Interligne de 1,5 aux 1er et 3ᵉ paragraphes, de 1,15 au 2ᵉ.", "Insérez une image en ligne d'un outil de laboratoire : habillage carré, position centrée.", "Appliquez un retrait gauche de 1 cm sur les deux premiers paragraphes.", "Insérez un en-tête intégral à trame rouge foncé avec « DOCUMENT CONFIDENTIEL » à droite, en Arial gras.", "Sautez une ligne avant le dernier paragraphe et mettez en rouge les étapes critiques de l'analyse.", "Corrigez les fautes, puis envoyez le document au formateur."]
+    taches: ["Charger le texte « Les métiers du Laboratoire » depuis le dossier Mise en page.", "Centrer le titre taille 20, en gras et majuscules, remplissage bleu, contour noir, lumière bleu accentuation 5.", "Justifier les 1er et 3e paragraphes.", "Centrer le 2e paragraphe.", "Appliquer un interligne de 1.5 pt aux 1er et 3e paragraphe.", "Appliquer un interligne de 1.15 pt au 2e paragraphe.", "Insérer une image en ligne d’un outil de laboratoire.", "Mettez l’image en habillage carré, position centrée.", "Appliquer un retrait gauche de 1 cm sur les deux premiers paragraphes.", "Insérer une en-tête intégrale trame de fond rouge foncé", "Saisir la mention \"Document confidentiel\" à droite, en majuscules, police Arial en gras.", "Sauter une ligne avant le dernier paragraphe.", "Appliquer la couleur rouge aux étapes critiques de l’analyse en laboratoire.", "Corriger les fautes"]
   },
   "ins-entrepreneuriat": {
     app: "word", niveau: 2, duree: "30 min", titre: "L'entrepreneuriat",
     objectif: "Liste numérotée, forme, image et pied de page.",
     fichier: "word/entrepreneuriat.docx", consigne: "word/consignes/insertion.pdf", consigneGros: "word/consignes/insertion-gros.pdf", corrige: "word/corriges/entrepreneuriat.pdf", suite: "ins-formations",
-    taches: ["Mettez en forme le titre selon votre choix et sautez une ligne après « …une fois lancée ».", "Créez une liste numérotée pour les étapes de la création d'entreprise.", "Insérez une flèche orange, habillage carré, d'environ 6 cm de large, à gauche du 2ᵉ paragraphe.", "Ajoutez à droite du 1er paragraphe une image d'une personne au travail : cadre rectangle arrondi réfléchi, habillage rapproché.", "Insérez un pied de page avec la date et le numéro de page, aligné à droite.", "Mettez en vert les exemples de dispositifs d'accompagnement.", "Corrigez les fautes."]
+    taches: ["Charger le texte « L’entrepreneuriat ».", "Mettre en forme le titre selon votre choix.", "Sauter une ligne après « …une fois lancée »", "Créer une liste numérotée pour les différentes étapes de la création d’entreprise.", "Insérer une forme flèche remplissage orange habillage carré d’environ 6 cm de large à gauche du 2e paragraghe pour illustrer les étapes de la création d’entreprise (étude de marché, business plan, recherche de financement, etc.).", "Ajouter une image représentant une personne au travail à droite du 1er paragraphe.", "Appliquer un cadre rectangle arrondi réfléchi avec un habillage rapproché.", "Insérez un pied de page avec la date et le numéro de page, aligné à droite.", "Appliquer une couleur verte aux exemples de dispositifs d’accompagnement.", "Corriger les fautes"]
   },
   "ins-formations": {
     app: "word", niveau: 3, duree: "35 min", titre: "Les formations qualifiantes",
     objectif: "Effets WordArt, illustration, pied de page prédéfini et surlignage.",
     fichier: "word/formations-qualifiantes.docx", consigne: "word/consignes/insertion.pdf", consigneGros: "word/consignes/insertion-gros.pdf", corrige: "word/corriges/formations-qualifiantes.pdf",
-    taches: ["Appliquez un interligne de 1,15 à tout le texte, justifiez-le, et ajoutez 12 points avant et après les paragraphes.", "Mettez le titre en majuscules et centré, avec un WordArt à dégradé violet, taille 20.", "Sautez une ligne après « qualifiantes » et après « les » dans le titre.", "Insérez une illustration de personnes en situation de handicap en formation.", "Ajoutez un pied de page Rétrospective : « Document pédagogique » à gauche, numérotation à droite.", "Surlignez en jaune les phrases clés sur les domaines de formation.", "Mettez en gras les mots importants, comme « accessibilité » et « inclusion »."]
+    taches: ["Chargez le texte « Les formations qualifiantes » depuis le dossier Mise en page.", "Appliquer un interligne de 1,15 point depuis le titre à tout le texte.", "Justifiez tout le texte et ajoutez un espace avant et après les paragraphes de 12 points.", "Mettre le titre en majuscules et centré", "Appliquer un effet Word Art remplissage dégradé violet, taille 20", "Sauter une ligne après « qualifiantes » et après « les » dans le titre.", "Insérez une illustration de ClipArt représentant des personnes en situation de handicap en formation.", "Ajoutez un pied de page Rétrospective avec la mention \"Document pédagogique\" à gauche et la numérotation des pages à droite.", "Appliquer un surlignage jaune aux phrases clés mentionnant les domaines de formation.", "Mettez les mots importants, comme \"accessibilité\" et \"inclusion\", en gras."]
   },
 
   /* ---------- EXCEL ET POWERPOINT ---------- */

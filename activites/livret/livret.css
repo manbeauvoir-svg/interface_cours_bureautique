@@ -663,3 +663,14 @@ ul.liste li { margin-bottom: 6px; }
 .souris-page-contenu p { margin-bottom: 90px; }
 .souris-etapes { margin: .5rem 0 0 1.4rem; padding: 0; font-weight: 500; }
 .souris-etapes li { margin: .3rem 0; }
+
+/* Le corrigé, ouvert à droite des consignes */
+.volet-corrige { position: fixed; top: 0; right: 0; bottom: 0; z-index: 60; width: 50%; display: flex; flex-direction: column; background: #fff; border-left: 4px solid var(--nuit); }
+.volet-tete { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: var(--nuit); color: #fff; }
+.volet-tete strong { flex: 1; min-width: 8em; }
+.volet-corrige iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+body.avec-corrige { padding-right: 50%; }
+@media (max-width: 800px) {
+  .volet-corrige { top: auto; left: 0; width: auto; height: 55vh; border-left: 0; border-top: 4px solid var(--nuit); }
+  body.avec-corrige { padding-right: 0; padding-bottom: 55vh; }
+}

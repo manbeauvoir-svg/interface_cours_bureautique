@@ -80,3 +80,49 @@ code { background: #eef2f7; padding: 0 4px; border-radius: 4px; }
 .histo td, .histo th { padding: 7px 9px; border-top: 1px solid var(--trait); text-align: left; vertical-align: top; }
 .histo th { background: var(--nuit); color: #fff; }
 .histo ul { margin: 4px 0 0; padding-left: 18px; font-size: .88rem; color: var(--doux); }
+
+/* L'éditeur en champs simples (editeur.js) */
+.note-ed { background: #fffdf4; border-left: 4px solid var(--soleil); padding: 6px 10px; margin: 0 0 10px; font-size: .93rem; }
+.aide { color: var(--doux); font-size: .88rem; margin: 2px 0 8px; }
+.ed-barre { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #eef3fa; border: 1px solid var(--trait); border-radius: 9px; padding: 6px 10px; margin-bottom: 10px; }
+.ed-barre .aide { margin: 0; }
+.ed-section, .ed-item { border: 2px solid var(--trait); border-radius: 10px; margin: 8px 0; background: #fff; }
+.ed-section > summary { margin: 0; padding: 10px 12px; font-size: 1.08rem; font-weight: 800; color: var(--nuit); background: #eef3fa; border-radius: 8px; }
+.ed-item { border-width: 1px; border-left: 4px solid #8fa9c6; }
+.ed-item[open] { border-left-color: var(--bleu); }
+.ed-item > summary { display: flex; gap: 8px; align-items: center; margin: 0; padding: 5px 8px; color: var(--encre); font-weight: 600; list-style: none; }
+.ed-item > summary::-webkit-details-marker { display: none; }
+.ed-item > summary::before { content: "▸"; color: var(--bleu); }
+.ed-item[open] > summary::before { content: "▾"; }
+.ed-item > summary:hover { background: #f4f7fb; }
+.ed-nom { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ed-corps { padding: 4px 10px 10px; }
+.ed-champ { margin: 8px 0; }
+.ed-label { font-weight: 800; font-size: .9rem; margin-bottom: 3px; color: var(--nuit); }
+.ed-champ input[type=text], .ed-rang input[type=text], .ed-champ select, .ed-table input[type=text] { width: 100%; }
+.ed-champ input[type=number], .ed-rang input[type=number] { font: inherit; width: 110px; padding: 6px 10px; border: 2px solid #9fb0c2; border-radius: 9px; }
+.ed-rang { display: flex; gap: 6px; align-items: flex-start; margin: 5px 0; }
+.ed-rang > small { flex: 0 0 130px; padding-top: 9px; font-weight: 700; }
+.ed-rang.bonne > small { color: var(--ok); }
+.ed-rang > input, .ed-rang > textarea, .ed-cols { flex: 1; min-width: 0; }
+.ed-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; background: #f7f9fc; border-radius: 8px; padding: 6px 8px; }
+.ed-cols small { color: var(--doux); font-weight: 700; }
+.ed-outils { display: inline-flex; gap: 3px; flex: none; }
+.ed-outils button { width: 28px; height: 28px; border: 1px solid #9fb0c2; background: #fff; border-radius: 6px; cursor: pointer; color: var(--encre); font: inherit; line-height: 1; }
+.ed-outils button:hover { background: #e9f0fb; }
+.ed-outils button:disabled { opacity: .3; cursor: default; }
+.ed-champ select.ed-ajout, .ed-ajout { width: auto; max-width: 100%; border-color: var(--nuit); color: var(--nuit); font-weight: 700; margin-top: 4px; }
+.ed-reglages { margin-top: 8px; padding: 4px 8px; background: #f7f7f7; border-radius: 8px; font-size: .92rem; }
+.ed-table { overflow-x: auto; }
+.ed-table table { border-collapse: collapse; width: 100%; }
+.ed-table td, .ed-table th { padding: 3px; vertical-align: top; min-width: 120px; }
+.ed-table td:last-child { min-width: 0; white-space: nowrap; }
+.ed-img { max-width: 220px; max-height: 130px; border: 1px solid var(--trait); border-radius: 8px; }
+.ed-trouve { outline: 4px solid var(--soleil); }
+.trouve { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 7px 10px; border: 1px solid var(--trait); border-radius: 8px; background: #fff; font: inherit; color: inherit; cursor: pointer; }
+.trouve:hover { background: #e9f0fb; }
+.trouve strong, .trouve span { display: block; }
+.trouve span { font-size: .9rem; color: var(--doux); }
+@media (max-width: 600px) { .ed-rang { flex-wrap: wrap; } .ed-rang > small { flex-basis: 100%; } }
+/* Le message reste visible, où que l'on soit dans la page ; un clic le ferme. */
+#etat:not(:empty) { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 10; width: max-content; max-width: min(760px, 94vw); margin: 0; padding: 10px 16px; background: #fff; border: 3px solid currentColor; border-radius: 12px; box-shadow: 0 6px 24px #0003; white-space: pre-line; cursor: pointer; }
