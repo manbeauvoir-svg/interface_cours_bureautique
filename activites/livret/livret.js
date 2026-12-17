@@ -1073,14 +1073,28 @@ const Livret = (() => {
     const fermer = el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: fermerCorrige }, "✕ Fermer");
     // Une image s'affiche seule, sans la barre du lecteur PDF.
     const image = /\.(webp|png|jpe?g|gif|svg)$/i.test(chemin) ? el("img", { src: lienFichier(chemin), alt: nom + " : " + titre.replace(/<[^>]+>/g, "") }) : null;
-    const loupe = image ? el("button", { class: "btn btn-petit", type: "button", "aria-pressed": "false", onclick: () => {
-      const grand = image.classList.toggle("agrandie");
-      loupe.setAttribute("aria-pressed", String(grand));
-      loupe.textContent = grand ? "🔍 Réduire" : "🔍 Agrandir";
-    } }, "🔍 Agrandir") : null;
+    const cadre = image ? el("div", { class: "volet-image", tabindex: "0", role: "region", "aria-label": nom }, image) : null;
+    let zoom = 100;
+    const regler = z => {
+      zoom = Math.min(300, Math.max(50, z));
+      // On garde sous les yeux la partie du modèle qu'on regardait.
+      const x = (cadre.scrollLeft + cadre.clientWidth / 2) / cadre.scrollWidth, y = (cadre.scrollTop + cadre.clientHeight / 2) / cadre.scrollHeight;
+      const enHaut = cadre.scrollTop === 0, aGauche = cadre.scrollLeft === 0;
+      image.style.setProperty("--zoom", zoom / 100);
+      cadre.scrollLeft = aGauche ? 0 : x * cadre.scrollWidth - cadre.clientWidth / 2;
+      cadre.scrollTop = enHaut ? 0 : y * cadre.scrollHeight - cadre.clientHeight / 2;
+      taux.textContent = zoom + " %";
+      moins.disabled = zoom <= 50;
+      plus.disabled = zoom >= 300;
+    };
+    const moins = el("button", { class: "btn btn-petit", type: "button", "aria-label": "Réduire le modèle", title: "Réduire", onclick: () => regler(zoom - 25) }, "−");
+    const taux = el("button", { class: "btn btn-petit", type: "button", "aria-live": "polite", title: "Revenir à la taille normale", onclick: () => regler(100) }, "100 %");
+    const plus = el("button", { class: "btn btn-petit", type: "button", "aria-label": "Agrandir le modèle", title: "Agrandir", onclick: () => regler(zoom + 25) }, "+");
+    const loupe = image ? el("div", { class: "volet-zoom", role: "group", "aria-label": "Zoom" }, el("span", { "aria-hidden": "true" }, "🔍"), moins, taux, plus) : null;
+    if (cadre) cadre.addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); regler(zoom + (e.deltaY < 0 ? 25 : -25)); } }, { passive: false });
     document.body.append(el("aside", { class: "volet-corrige", "aria-label": nom, onkeydown: e => { if (e.key === "Escape") fermerCorrige(); } },
       el("div", { class: "volet-tete" }, el("strong", { html: nom + " : " + titre }), loupe, boutonTelecharger(chemin, "Télécharger"), fermer),
-      image ? el("div", { class: "volet-image", tabindex: "0", role: "region", "aria-label": nom }, image)
+      cadre ? cadre
         : el("iframe", { src: lienFichier(chemin) + "#navpanes=0&view=FitH", title: nom + " en PDF" })));
     document.body.classList.add("avec-corrige");
     bouton.scrollIntoView({ block: "center" });

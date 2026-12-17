@@ -199,10 +199,10 @@ const ACTIVITES = [
     theme: "Lexique",
     fichier: "livret-memo.html"
   },
-  {titre: "La visioconférence",description: "Zoom, Teams et Google Meet : rejoindre une réunion, micro, caméra, partage d'écran et bonnes pratiques.",icone: "🎥",rubrique: "cours",groupe: "Internet, sécurité et mémo",theme: "Visio Zoom Teams Meet",fichier: "livret-visio.html"},
+  {titre: "La visioconférence",description: "Zoom, Teams et Google Meet : rejoindre une réunion avec ou sans lien, micro, caméra, partage d'écran et bonnes pratiques.",icone: "🎥",rubrique: "cours",groupe: "Internet, sécurité et mémo",theme: "Visio Zoom Teams Meet",fichier: "livret-visio.html"},
   {titre: "Le CV",description: "Optim'Pro : les rubriques, des intitulés professionnels et la mise en forme dans Word, avec exercices.",icone: "📄",rubrique: "cours",groupe: "Les modules de votre section",theme: "CV emploi",fichier: "livret-cv.html",sections: ["OPTIM"]},
   {titre: "Les outils Google",description: "Optim'Pro : Google Docs, Sheets et Slides, le Drive, le partage et le travail à plusieurs, avec exercices.",icone: "🟦",rubrique: "cours",groupe: "Les modules de votre section",theme: "Google Docs Sheets Slides Drive",fichier: "livret-google.html",sections: ["OPTIM"]},
-  {titre: "L'intelligence artificielle",description: "ESAT : ce qu'est l'IA, parler à un assistant, vérifier ses réponses et protéger ses informations.",icone: "🤖",rubrique: "cours",groupe: "Les modules de votre section",theme: "IA intelligence artificielle Copilot",fichier: "livret-ia.html",sections: ["ESAT"]},
+  {titre: "L'intelligence artificielle",description: "ESAT : ce qu'est l'IA, bien demander, s'en servir tous les jours et au travail, repérer les erreurs et les arnaques, avec 9 exercices.",icone: "🤖",rubrique: "cours",groupe: "Les modules de votre section",theme: "IA intelligence artificielle Copilot",fichier: "livret-ia.html",sections: ["ESAT"]},
 
   // ---------- EXERCICES ----------
   {

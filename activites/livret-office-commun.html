@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les fonctions communes d'Office</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612161540">
+<link rel="stylesheet" href="livret/livret.css?v=202612171400">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612161540"></script>
-<script src="livret/exercices.js?v=202612161540"></script>
-<script src="livret/export-resultat.js?v=202612161540"></script>
-<script src="livret/livret.js?v=202612161540"></script>
+<script src="livret/simulations.js?v=202612171400"></script>
+<script src="livret/exercices.js?v=202612171400"></script>
+<script src="livret/export-resultat.js?v=202612171400"></script>
+<script src="livret/livret.js?v=202612171400"></script>
 <script>
 Livret.demarrer({
   id: "office-commun",
@@ -95,16 +95,25 @@ Livret.demarrer({
           { liste: [
             "<strong>Testez</strong> votre modèle sur un cas réel avant de le diffuser.",
             "<strong>Protégez</strong> les cellules ou zones sensibles.",
-            "<strong>Nommez</strong> vos modèles de façon explicite : <code>Modèle_CR_Réunion_2025.dotx</code>.",
+            "<strong>Nommez</strong> vos modèles de façon explicite : <code>Modele_Compte_Rendu_2026.dotx</code>.",
             "<strong>Stockez-les</strong> dans un dossier partagé (réseau P:) accessible à toute l'équipe.",
             "<strong>Mettez-les à jour</strong> lors des changements de charte graphique ou d'organisation."
           ] },
           { trier: {
-            titre: "Modèle ou document ordinaire ?",
+            titre: "Un bon modèle : à faire ou à éviter ?",
             v: "modele",
-            consigne: "Qu'est-ce qui fait la valeur d'un modèle ?",
-            bacs: ["✅ Il faut le prévoir", "❌ À éviter"],
-            items: [["Des styles définis à l'avance", 0], ["Des champs automatiques pour la date", 0], ["Des instructions entre crochets", 0], ["Le logo dans l'en-tête", 0], ["Une date saisie à la main", 1], ["Un modèle diffusé sans test", 1], ["Le nom « document1.dotx »", 1]]
+            consigne: "Vous préparez un modèle Word que toute l'équipe va réutiliser. Lisez chaque carte : est-ce une bonne idée ?",
+            bacs: ["✅ À faire", "❌ À éviter"],
+            items: [
+              ["Préparer les styles des titres et du texte", 0, "Tous les documents créés avec le modèle auront la même présentation."],
+              ["Insérer une date qui se met à jour toute seule", 0, "Personne n'a besoin de corriger la date à chaque nouveau document."],
+              ["Écrire [Nom du client] à l'endroit à compléter", 0, "Les crochets montrent à vos collègues ce qu'ils doivent remplir."],
+              ["Placer le logo dans l'en-tête", 0, "Le logo apparaît sur toutes les pages, sans rien faire."],
+              ["Donner un nom clair au fichier : Modele_Compte_Rendu.dotx", 0, "On sait à quoi sert le modèle sans l'ouvrir."],
+              ["Taper la date du jour au clavier", 1, "La date resterait la même dans tous les documents. Insérez une date automatique."],
+              ["Envoyer le modèle à l'équipe sans l'avoir essayé", 1, "Testez-le d'abord sur un vrai document pour repérer les oublis."],
+              ["Garder le nom proposé par Word : Document1.dotx", 1, "Ce nom ne dit pas à quoi sert le modèle. Choisissez par exemple Modele_Compte_Rendu.dotx."]
+            ]
           } }
         ] }
       ]

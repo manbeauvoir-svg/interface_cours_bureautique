@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz : Microsoft Word</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612161540">
+<link rel="stylesheet" href="livret/livret.css?v=202612171400">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612161540"></script>
-<script src="livret/exercices.js?v=202612161540"></script>
-<script src="livret/export-resultat.js?v=202612161540"></script>
-<script src="livret/livret.js?v=202612161540"></script>
+<script src="livret/simulations.js?v=202612171400"></script>
+<script src="livret/exercices.js?v=202612171400"></script>
+<script src="livret/export-resultat.js?v=202612171400"></script>
+<script src="livret/livret.js?v=202612171400"></script>
 <script>
 Livret.demarrer({
   id: "quiz-word",
@@ -208,8 +208,8 @@ Livret.demarrer({
             {"v":"saisie","q":"Comment corriger un mot souligné par Word ?","r":["Clic droit sur le mot, puis choisir une proposition","Double-clic sur la marge","{Ctrl+S}"]},
             {"v":"saisie","q":"Où placer l'espace avec une virgule ?","r":["Après la virgule seulement","Avant la virgule seulement","Avant et après"]},
             { v: "saisie", q: "Quelle phrase est bien écrite ?", r: ["Fait-il beau ? Si oui, sortons.", "Fait-il beau? Si oui, sortons.", "Fait-il beau ?Si oui, sortons."], e: "Un espace avant et après le point d'interrogation." },
-            { v: "saisie", q: "Quelle écriture est correcte ?", r: ["50 % de réussite", "50% de réussite", "50 %de réussite"] },
-            { v: "saisie", q: "Et ici ?", r: ["Il fait beau, nous sortons.", "Il fait beau , nous sortons.", "Il fait beau ,nous sortons."] },
+            { v: "saisie", q: "Quel pourcentage est bien écrit ?", r: ["50 % de réussite", "50% de réussite", "50 %de réussite"] },
+            { v: "saisie", q: "Où la virgule est-elle bien placée ?", r: ["Il fait beau, nous sortons.", "Il fait beau , nous sortons.", "Il fait beau ,nous sortons."] },
             { v: "saisie", q: "Comment écrire les guillemets français ?", r: ["Il fait « beau ».", "Il fait «beau».", "Il fait «beau »."] }
           ], titre: "La bonne ponctuation" }
         ] }
@@ -226,7 +226,7 @@ Livret.demarrer({
             {"v":"ccc","q":"Quel raccourci coupe le texte sélectionné ?","r":["{Ctrl+X}","{Ctrl+C}","{Ctrl+Z}"]},
             {"v":"ccc","q":"Que faut-il faire avant de couper ou de copier ?","r":["Sélectionner le texte","Enregistrer en PDF","Fermer le document"]},
             {"v":"ccc","q":"Où apparaît le texte collé ?","r":["Là où se trouve le curseur","Toujours en fin de document","Dans l'en-tête"]},
-            {"v":"ccc","q":"Dans quel groupe de l'onglet Accueil se trouvent ces commandes ?","r":["Presse-papiers","Styles","Paragraphe"]},
+            {"v":"ccc","q":"Dans quel groupe de l'onglet Accueil se trouvent Couper, Copier et Coller ?","r":["Presse-papiers","Styles","Paragraphe"]},
             {"v":"ccc","q":"Peut-on coller plusieurs fois le même texte copié ?","r":["Oui, plusieurs fois de suite","Non, une seule fois","Seulement après avoir enregistré"]},
             {"v":"annuler","q":"Quel raccourci rétablit ce que vous venez d'annuler ?","r":["{Ctrl+Y}","{Ctrl+Z}","{Ctrl+S}"]},
             { v: "ccc", q: "Pour déplacer un paragraphe ailleurs dans le document, quel raccourci utiliser d'abord ?", r: ["{Ctrl+X}", "{Ctrl+C}", "{Ctrl+P}"] },
@@ -328,7 +328,7 @@ Livret.demarrer({
         { t: "La table des matières", b: [
           { quiz: [
             {"v":"tdm","q":"À quoi sert une table des matières ?","r":["À donner un aperçu de la structure d'un document long","À calculer des totaux","À envoyer des courriers"]},
-            {"v":"tdm","q":"Où la place-t-on en général ?","r":["Au début du document ou après la page de garde","Dans le pied de page","Dans une pièce jointe"]},
+            {"v":"tdm","q":"Où place-t-on en général la table des matières ?","r":["Au début du document ou après la page de garde","Dans le pied de page","Dans une pièce jointe"]},
             {"v":"tdmmaj","q":"Seul le contenu a bougé, pas les titres. Quelle mise à jour choisir ?","r":["Uniquement les numéros de page","Toute la table","Supprimer la table"]},
             {"v":"tdmmaj","q":"Où supprimer la table des matières ?","r":["Références > Table des matières > Supprimer","Accueil > Effacer","Fichier > Fermer"]},
             {"v":"tdm","q":"Comment inclure plus de niveaux dans la table ?","r":["Appliquer aussi Titre 3, Titre 4…","Agrandir la police","Ajouter des lignes vides"]},
@@ -371,9 +371,9 @@ Livret.demarrer({
           { quiz: [
             {"v":"publi","q":"Que faut-il pour un publipostage ?","r":["Un document type et une source de données","Deux documents Word identiques","Une imprimante couleur"]},
             {"v":"publi","q":"Que représente une ligne du tableau Excel source ?","r":["Un destinataire","Un champ de fusion","Une page"]},
-            {"v":"publi","q":"Que deviennent les titres de colonnes ?","r":["Les noms des champs de fusion","Les titres du document","Les noms des feuilles"]},
+            {"v":"publi","q":"Dans un publipostage, que deviennent les titres des colonnes du fichier Excel ?","r":["Les noms des champs de fusion","Les titres du document","Les noms des feuilles"]},
             {"v":"publi4","q":"Quel bouton montre le résultat destinataire par destinataire ?","r":["Aperçu des résultats","Enregistrer sous","Zoom"]},
-            {"v":"publi","q":"Quels documents peut-on produire ?","r":["Lettres, étiquettes, enveloppes, e-mails","Seulement des lettres","Seulement des tableaux"]},
+            {"v":"publi","q":"Quels documents peut-on produire avec le publipostage ?","r":["Lettres, étiquettes, enveloppes, e-mails","Seulement des lettres","Seulement des tableaux"]},
             { v: "publi", q: "À quoi sert le publipostage dans Word ?", r: ["À créer des documents personnalisés en masse à partir d'un modèle et d'une source de données", "À envoyer un e-mail depuis Word", "À fusionner deux documents Word en un seul"] },
             { v: "publi4", q: "Quel onglet contient les outils de publipostage dans Word ?", r: ["Onglet Publipostage", "Onglet Insertion", "Onglet Révision"] },
             { v: "publi4", q: "Quel type de fichier est généralement utilisé comme source de données pour un publipostage ?", r: ["Un fichier Excel (.xlsx) contenant la liste des destinataires", "Un fichier PowerPoint (.pptx)", "Un fichier PDF"] },
@@ -409,7 +409,7 @@ Livret.demarrer({
             {"v":"tdmmaj","q":"On a ajouté des titres. Quelle mise à jour choisir ?","r":["Mettre à jour toute la table","Uniquement les numéros de page","Aucune : c'est automatique"]},
             {"v":"tableau","q":"Quel onglet permet de fusionner des cellules ?","r":["Disposition","Accueil","Révision"]},
             {"v":"lien","q":"Quel raccourci insère un lien hypertexte ?","r":["{Ctrl+K}","{Ctrl+L}","{Ctrl+H}"]},
-            {"v":"publi4","q":"Que faire avant de fusionner ?","r":["Vérifier l'aperçu des résultats","Fermer le fichier Excel source","Enregistrer en PDF"]}
+            {"v":"publi4","q":"Dans un publipostage, que faire avant de fusionner ?","r":["Vérifier l'aperçu des résultats","Fermer le fichier Excel source","Enregistrer en PDF"]}
           ] }
         ] }
       ]

@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz : Les bonnes pratiques</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612161540">
+<link rel="stylesheet" href="livret/livret.css?v=202612171400">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612161540"></script>
-<script src="livret/exercices.js?v=202612161540"></script>
-<script src="livret/export-resultat.js?v=202612161540"></script>
-<script src="livret/livret.js?v=202612161540"></script>
+<script src="livret/simulations.js?v=202612171400"></script>
+<script src="livret/exercices.js?v=202612171400"></script>
+<script src="livret/export-resultat.js?v=202612171400"></script>
+<script src="livret/livret.js?v=202612171400"></script>
 <script>
 Livret.demarrer({
   id: "quiz-bonnes-pratiques",
@@ -78,7 +78,7 @@ Livret.demarrer({
             {"v":"sauv","q":"Que signifie la règle de sauvegarde 3-2-1 ?","r":["3 copies, 2 supports, 1 copie hors ligne","3 ordinateurs, 2 écrans, 1 clé","3 mots de passe, 2 comptes, 1 mail"]},
             {"v":"desinfo","q":"Comment vérifier une information ?","r":["Comparer au moins 3 sources indépendantes","La partager pour voir les réactions","Croire le premier site"]},
             {"v":"netiquette","q":"Écrire tout un message en majuscules, c'est…","r":["À éviter : cela donne l'impression de crier","Plus poli","Obligatoire au travail"]},
-            {"v":"co2","q":"Quel usage émet généralement le plus ?","r":["Une heure de visioconférence","Un e-mail sans pièce jointe","Une heure de chat texte"]}
+            {"v":"co2","q":"Quel usage émet le plus de CO₂, le gaz qui réchauffe la planète ?","r":["Une heure de visioconférence","Un e-mail sans pièce jointe","Une heure de chat texte"]}
           ] }
         ] }
       ]
@@ -111,16 +111,16 @@ Livret.demarrer({
       ecrans: [
         { t: "L'écologie numérique", b: [
           { quiz: [
-            {"v":"co2","q":"Quel usage émet le moins selon le tableau du cours ?","r":["Une heure de chat texte","Une heure de streaming HD","Une heure de visioconférence"]},
-            {"v":"co2","q":"Quel e-mail émet le plus ?","r":["Celui avec une pièce jointe","Celui sans pièce jointe","Ils émettent autant"]},
-            {"v":"co2","q":"Quelle part des émissions mondiales le numérique représente-t-il environ ?","r":["4 %","40 %","0,1 %"]},
-            {"v":"co2","q":"Pour limiter son empreinte, que préférer au réseau mobile ?","r":["Le Wi-Fi","La 5G","La 4G"]},
-            {"v":"co2","q":"Quel achat est le plus sobre ?","r":["Un appareil reconditionné","Un appareil neuf chaque année","Deux appareils neufs"]},
-            {"v":"co2","q":"Que faire de sa boîte mail ?","r":["La vider régulièrement","Tout garder","S'abonner à plus de newsletters"]},
-            {"v":"co2","q":"Comment utiliser l'IA de façon plus sobre ?","r":["La réserver aux besoins réels","L'utiliser pour chaque petite question","Poser plusieurs fois la même question"]},
-            {"v":"co2","q":"Quel moteur de recherche le cours cite-t-il ?","r":["Ecosia","Paint","Teams"]},
-            { v: "co2", q: "Quel geste réduit le plus l'empreinte d'une visioconférence ?", r: ["Couper la caméra", "Parler moins fort", "Fermer la fenêtre du navigateur"] },
-            { v: "co2", q: "Pour un échange rapide avec un collègue, que préférer ?", r: ["Le chat texte", "Une visioconférence", "Un mail avec une pièce jointe"] }
+            {"v":"co2","q":"Quel usage émet le moins de CO₂, le gaz qui réchauffe la planète ?","r":["Une heure de chat texte","Une heure de streaming HD","Une heure de visioconférence"]},
+            {"v":"co2","q":"Quel e-mail émet le plus de CO₂ ?","r":["Celui avec une pièce jointe","Celui sans pièce jointe","Les deux en émettent autant"]},
+            {"v":"co2","q":"Quelle part des émissions mondiales de gaz à effet de serre vient du numérique, environ ?","r":["4 %","40 %","0,1 %"]},
+            {"v":"co2","q":"Pour polluer moins, que préférer au réseau mobile ?","r":["Le Wi-Fi","La 5G","La 4G"]},
+            {"v":"co2","q":"Quel achat pollue le moins ?","r":["Un appareil reconditionné","Un appareil neuf chaque année","Deux appareils neufs"]},
+            {"v":"co2","q":"Pour polluer moins, que faire de sa boîte mail ?","r":["La vider régulièrement","Tout garder","S'abonner à plus de newsletters"]},
+            {"v":"co2","q":"Comment utiliser l'IA en polluant moins ?","r":["La réserver aux besoins réels","L'utiliser pour chaque petite question","Poser plusieurs fois la même question"]},
+            {"v":"co2","q":"Quel moteur de recherche finance la plantation d'arbres ?","r":["Ecosia","Paint","Teams"]},
+            { v: "co2", q: "Quel geste réduit le plus la pollution d'une visioconférence ?", r: ["Couper la caméra", "Parler moins fort", "Fermer la fenêtre du navigateur"] },
+            { v: "co2", q: "Pour un échange rapide avec un collègue, que préférer pour polluer moins ?", r: ["Le chat texte", "Une visioconférence", "Un mail avec une pièce jointe"] }
           ], titre: "Vérifiez vos réflexes" }
         ] }
       ]
@@ -142,7 +142,7 @@ Livret.demarrer({
             {"v":"desinfo","q":"Quelles questions se poser avant de partager ?","r":["Est-ce vérifié, utile et respectueux ?","Est-ce que ce sera très partagé ?","Est-ce que le titre est drôle ?"]},
             {"v":"netiquette","q":"En visioconférence, que faire quand on ne parle pas ?","r":["Couper son micro","Quitter la réunion","Monter le son"]},
             {"v":"netiquette","q":"Que faut-il avant de publier la photo d'une personne ?","r":["Son accord","Son adresse","Rien de particulier"]},
-            {"v":"co2","q":"Quel geste réduit fortement l'empreinte d'une visioconférence ?","r":["Couper la caméra","Parler moins longtemps au micro","Changer de fond d'écran"]},
+            {"v":"co2","q":"Quel geste réduit fortement la pollution d'une visioconférence ?","r":["Couper la caméra","Parler moins longtemps au micro","Changer de fond d'écran"]},
             {"v":"piliers","q":"Avant de remplacer un appareil, que faire ?","r":["Chercher à le réparer ou à le mettre à niveau","Le jeter tout de suite","En acheter deux"]}
           ] }
         ] }

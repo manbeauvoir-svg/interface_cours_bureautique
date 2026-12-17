@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internet et communication</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612161540">
+<link rel="stylesheet" href="livret/livret.css?v=202612171400">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612161540"></script>
-<script src="livret/exercices.js?v=202612161540"></script>
-<script src="livret/export-resultat.js?v=202612161540"></script>
-<script src="livret/livret.js?v=202612161540"></script>
+<script src="livret/simulations.js?v=202612171400"></script>
+<script src="livret/exercices.js?v=202612171400"></script>
+<script src="livret/export-resultat.js?v=202612171400"></script>
+<script src="livret/livret.js?v=202612171400"></script>
 <script>
 Livret.demarrer({
   id: "internet",
@@ -59,6 +59,10 @@ Livret.demarrer({
   },
   plus: {"fichier": "devinettes", "titre": "les devinettes du numérique"},
   quizPage: "quiz-internet",
+  parties: [
+    { titre: "Communiquer et chercher", icone: "✉️", intro: "Les mails, le travail à plusieurs, la recherche, puis le bilan.", etapes: 5 },
+    { titre: "Liens, raccourcis et téléchargements", icone: "🔗", intro: "Mettre un site sur le bureau ou dans un dossier, télécharger un fichier, enregistrer une image.", etapes: 2 }
+  ],
   etapes: [
     {
       titre: "La messagerie électronique",
@@ -200,6 +204,146 @@ Livret.demarrer({
         ] },
         { t: "Défi 2 : collaborer", b: [
           { activite: { fichier: "exercices-internet", etape: "Internet et mails", titre: "Faire l'exercice dans la rubrique Exercices", texte: "Collaborer sur Teams et Outlook Calendar", icone: "📝" } }
+        ] }
+      ]
+    },
+    {
+      titre: "Les liens et les raccourcis",
+      icone: "🔗",
+      resume: "Retrouver un site en un double-clic.",
+      ecrans: [
+        { t: "Qu'est-ce qu'un lien ?", b: [
+          { p: "Un <strong>lien</strong> est un endroit sur lequel on clique pour ouvrir une autre page, une image ou un fichier. Quand on passe dessus, la flèche de la souris devient une <strong>main</strong> 👆." },
+          { cartes: [
+            ["🔤 Un texte", "Il est souvent bleu ou souligné : « Voir les horaires »."],
+            ["🔘 Un bouton", "« En savoir plus », « Télécharger », « S'inscrire »."],
+            ["🖼️ Une image", "Un logo ou une photo peut aussi être un lien."]
+          ] },
+          { table: { tete: ["Pour…", "Le geste"], lignes: [
+            ["Ouvrir le lien", "Clic gauche"],
+            ["L'ouvrir dans un nouvel onglet", "{Ctrl} + clic, ou clic droit > Ouvrir le lien dans un nouvel onglet"],
+            ["Voir où il mène", "Passer la souris dessus <strong>sans cliquer</strong> : l'adresse s'affiche en bas de la fenêtre"],
+            ["Le copier", "Clic droit > Copier le lien"]
+          ] } },
+          { attention: "Avant de cliquer sur un lien reçu par mail, regardez où il mène. Si l'adresse est bizarre, ne cliquez pas." }
+        ] },
+        { t: "Copier un lien pour l'envoyer", b: [
+          { pas: [
+            "Cliquez dans la <strong>barre d'adresse</strong> : toute l'adresse devient bleue.",
+            "Copiez avec {Ctrl+C}.",
+            "Allez dans votre mail ou votre document.",
+            "Collez avec {Ctrl+V}.",
+            "Appuyez sur {Espace} ou {Entrée} : l'adresse devient un lien sur lequel on peut cliquer."
+          ], progressif: false }
+        ] },
+        { t: "Un raccourci, à quoi ça sert ?", b: [
+          { p: "Un <strong>raccourci</strong> est une icône qui ouvre directement un site, un dossier ou un logiciel. On le reconnaît à sa <strong>petite flèche</strong> ↗." },
+          { table: { tete: ["", "⭐ Le favori", "↗ Le raccourci"], lignes: [
+            ["<strong>Où le trouver</strong>", "Dans le navigateur", "Sur le bureau ou dans un dossier"],
+            ["<strong>Comment le créer</strong>", "Cliquer sur l'étoile ☆", "Glisser le cadenas, ou clic droit > Nouveau > Raccourci"],
+            ["<strong>Comment l'ouvrir</strong>", "Un clic", "Un double-clic"]
+          ] } },
+          { retenir: "Le raccourci montre le chemin vers le site. Si on supprime le raccourci, le site existe toujours. Et sans Internet, le raccourci ne peut pas ouvrir le site." }
+        ] },
+        { t: "Méthode 1 : glisser le cadenas", b: [
+          { pas: [
+            "Ouvrez le site dans Edge ou Chrome.",
+            "Réduisez un peu la fenêtre pour voir le bureau à côté.",
+            "Placez la souris sur la petite icône à gauche de l'adresse (un cadenas 🔒 ou des curseurs).",
+            "Gardez le bouton gauche appuyé et <strong>glissez jusqu'au bureau</strong>, puis lâchez."
+          ], progressif: false },
+          { sim: "raccourci", mode: "glisser" }
+        ] },
+        { t: "Méthode 2 : clic droit, Nouveau, Raccourci", b: [
+          { p: "Cette méthode est un peu plus longue, mais on choisit tout de suite le nom du raccourci." },
+          { sim: "raccourci", mode: "nouveau" }
+        ] },
+        { t: "Mettre le raccourci dans un dossier", b: [
+          { p: "Plusieurs raccourcis sur le bureau ? Rangez-les dans un dossier, par exemple « Mes sites »." },
+          { onglets: [
+            ["Depuis le bureau", { pas: ["Créez un dossier : clic droit sur le bureau > <strong>Nouveau</strong> > <strong>Dossier</strong>.", "Donnez-lui un nom : « Mes sites ».", "<strong>Glissez</strong> le raccourci sur le dossier, puis lâchez."] }],
+            ["Directement dans le dossier", { pas: ["Ouvrez le dossier.", "Clic droit dans la partie vide > <strong>Nouveau</strong> > <strong>Raccourci</strong>.", "Collez l'adresse du site, puis cliquez sur <strong>Suivant</strong>.", "Donnez un nom, puis cliquez sur <strong>Terminer</strong>."] }],
+            ["Avec Couper et Coller", { pas: ["Cliquez une fois sur le raccourci.", "Coupez avec {Ctrl+X}.", "Ouvrez le dossier.", "Collez avec {Ctrl+V}."] }]
+          ] },
+          { astuce: "Pour un dossier ou un fichier de l'ordinateur : clic droit > <strong>Afficher d'autres options</strong> > <strong>Envoyer vers</strong> > <strong>Bureau (créer un raccourci)</strong>." }
+        ] },
+        { t: "Raccourci, favori ou fichier ?", b: [
+          { trier: {
+            titre: "De quoi parle-t-on ?",
+            bacs: ["↗ Raccourci", "⭐ Favori", "📄 Fichier"],
+            items: [
+              ["Une icône du bureau avec une petite flèche", 0, "La petite flèche est le signe du raccourci."],
+              ["Je clique sur l'étoile dans la barre d'adresse", 1, "L'étoile ajoute la page aux favoris du navigateur."],
+              ["La photo tournesol.jpg dans le dossier Images", 2, "C'est l'image elle-même, enregistrée sur l'ordinateur."],
+              ["J'ai glissé le cadenas du site sur le bureau", 0, "Cela crée un raccourci vers le site."],
+              ["Le programme.pdf que je viens de télécharger", 2, "Le fichier est sur l'ordinateur : il s'ouvre même sans Internet."],
+              ["La liste de mes sites, rangée dans Edge", 1, "Les favoris restent dans le navigateur."]
+            ]
+          } },
+          { activite: { fichier: "exercices-internet", etape: "Liens, raccourcis et images", titre: "Faire les exercices dans la rubrique Exercices", texte: "Créer un raccourci sur le bureau, puis dans un dossier", icone: "📝" } }
+        ] }
+      ]
+    },
+    {
+      titre: "Télécharger et enregistrer",
+      icone: "⬇️",
+      resume: "Les fichiers, les images, et où les retrouver.",
+      ecrans: [
+        { t: "Télécharger, c'est quoi ?", b: [
+          { p: "<strong>Télécharger</strong>, c'est copier un fichier d'Internet sur son ordinateur. Il arrive presque toujours dans le dossier <strong>Téléchargements</strong>." },
+          { table: { tete: ["Pour retrouver le fichier", "Le geste"], lignes: [
+            ["Dans le navigateur", "{Ctrl+J} affiche la liste des téléchargements"],
+            ["Dans Windows", "{Windows+E}, puis le dossier <strong>Téléchargements</strong> à gauche"],
+            ["Juste après le téléchargement", "Cliquer sur le petit dossier 📁 à côté du nom du fichier"]
+          ] } },
+          { retenir: "Téléchargements est une salle d'attente. On range ensuite le fichier dans le bon dossier, avec un nom clair." }
+        ] },
+        { t: "Entraînez-vous : télécharger et ranger", b: [
+          { sim: "telecharger", mode: "fichier" }
+        ] },
+        { t: "Enregistrer une image", b: [
+          { pas: [
+            "Faites un <strong>clic droit</strong> sur l'image.",
+            "Choisissez <strong>Enregistrer l'image sous</strong>.",
+            "Choisissez le dossier, par exemple <strong>Images</strong>.",
+            "Donnez un nom clair, puis cliquez sur <strong>Enregistrer</strong>."
+          ], progressif: false },
+          { astuce: "Dans les résultats d'un moteur de recherche, cliquez d'abord sur l'image pour l'ouvrir en grand. Sinon, vous enregistrez une petite image floue." },
+          { attention: "Une image trouvée sur Internet appartient à quelqu'un. Pour la publier, il faut une image libre de droits ou l'accord de son auteur." }
+        ] },
+        { t: "Entraînez-vous : enregistrer une image", b: [
+          { sim: "telecharger", mode: "image" }
+        ] },
+        { t: "Choisir le dossier à chaque fois", b: [
+          { p: "Edge peut vous demander où ranger chaque fichier." },
+          { pas: [
+            "Dans Edge, cliquez sur les trois points <strong>…</strong> en haut à droite.",
+            "Cliquez sur <strong>Paramètres</strong>, puis sur <strong>Téléchargements</strong>.",
+            "Activez l'option qui <strong>demande quoi faire avant chaque téléchargement</strong>.",
+            "Pour changer le dossier habituel, cliquez sur <strong>Modifier</strong> à côté de « Emplacement »."
+          ], progressif: false },
+          { note: "Les mots peuvent changer un peu selon la version d'Edge." }
+        ] },
+        { t: "Télécharger sans danger", b: [
+          { table: { tete: ["Le fichier", "Ce que c'est", "Attention"], lignes: [
+            [".pdf .docx .xlsx", "Des documents", "Vérifier d'où ils viennent"],
+            [".jpg .png", "Des images", "Respecter les droits de l'auteur"],
+            [".zip", "Un dossier compressé", "Clic droit > <strong>Extraire tout</strong>"],
+            [".exe .msi", "Un programme à installer", "Seulement depuis le site officiel, et avec l'accord du formateur"]
+          ] } },
+          { trier: {
+            titre: "Je télécharge ?",
+            bacs: ["✅ Oui", "🚫 Non"],
+            items: [
+              ["Un formulaire PDF sur un site en .gouv.fr", 0, "C'est un site officiel de l'administration."],
+              ["Un bouton clignotant « Votre PC est infecté, téléchargez l'antivirus »", 1, "C'est une fausse alerte. On ferme la page."],
+              ["Le programme de la semaine, sur le site de la médiathèque", 0, "Un document attendu, sur le bon site."],
+              ["La pièce jointe « facture.exe » d'un inconnu", 1, "Une facture n'est jamais un programme. C'est un piège."],
+              ["Un film tout juste sorti au cinéma, gratuit", 1, "C'est illégal, et souvent rempli de virus."],
+              ["Le document envoyé par votre formateur", 0, "Vous le connaissez et vous l'attendiez."]
+            ]
+          } },
+          { activite: { fichier: "exercices-internet", etape: "Liens, raccourcis et images", titre: "Faire les exercices dans la rubrique Exercices", texte: "Télécharger un fichier · Enregistrer une image", icone: "📝" } }
         ] }
       ]
     }

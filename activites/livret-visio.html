@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La visioconférence</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612161540">
+<link rel="stylesheet" href="livret/livret.css?v=202612171400">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612161540"></script>
-<script src="livret/exercices.js?v=202612161540"></script>
-<script src="livret/export-resultat.js?v=202612161540"></script>
-<script src="livret/livret.js?v=202612161540"></script>
+<script src="livret/simulations.js?v=202612171400"></script>
+<script src="livret/exercices.js?v=202612171400"></script>
+<script src="livret/export-resultat.js?v=202612171400"></script>
+<script src="livret/livret.js?v=202612171400"></script>
 <script>
 Livret.demarrer({
   id: "visio",
@@ -112,6 +112,52 @@ Livret.demarrer({
           { exo: "visio-teams" },
           { exo: "visio-meet" },
           { exo: "visio-entretien" }
+        ] }
+      ]
+    },
+    {
+      titre: "Se connecter à Zoom sans lien",
+      icone: "🔢",
+      resume: "Avec l'ID de réunion et le code secret.",
+      ecrans: [
+        { t: "Pas de lien ? Deux informations suffisent", b: [
+          { p: "Parfois, on ne reçoit pas de lien. On vous donne deux informations, sur un papier, par SMS ou au téléphone." },
+          { table: { tete: ["L'information", "À quoi elle ressemble", "À quoi elle sert"], lignes: [
+            ["<strong>L'ID de réunion</strong> (l'identifiant)", "Un long numéro : 845 1234 5678", "Trouver la bonne réunion"],
+            ["<strong>Le code secret</strong> (le mot de passe)", "Des lettres, des chiffres : Soleil24", "Avoir le droit d'entrer"]
+          ] } },
+          { attention: "Le code secret fait la différence entre les <strong>majuscules</strong> et les minuscules : « Soleil24 » n'est pas « soleil24 »." },
+          { retenir: "Il ne faut <strong>pas de compte Zoom</strong> pour rejoindre une réunion." }
+        ] },
+        { t: "Deux chemins : le navigateur ou l'application", b: [
+          { table: { tete: ["", "🌐 Le navigateur", "🟦 L'application"], lignes: [
+            ["<strong>Où aller</strong>", "Taper <strong>zoom.us/join</strong> dans la barre d'adresse", "Ouvrir <strong>Zoom Workplace</strong>"],
+            ["<strong>À installer</strong>", "Rien", "L'application, une seule fois"],
+            ["<strong>Quand s'en servir</strong>", "Sur un ordinateur qui n'est pas à vous", "Sur votre ordinateur ou votre téléphone"],
+            ["<strong>Les fonctions</strong>", "L'essentiel, avec quelques limites", "Toutes"]
+          ] } },
+          { note: "Selon la version, Zoom écrit « Rejoindre » ou « Participer » : c'est la même chose. Si le lien « depuis votre navigateur » n'apparaît pas, l'animateur ne l'a pas permis. Il faut alors l'application." }
+        ] },
+        { t: "Simulation 1 : avec le navigateur", b: [
+          { p: "Rejoignez la réunion avec le papier. Le numéro et le code changent à chaque partie." },
+          { sim: "zoom", mode: "navigateur" }
+        ] },
+        { t: "Simulation 2 : avec l'application", b: [
+          { p: "Même objectif, mais cette fois l'application Zoom est installée sur l'ordinateur." },
+          { sim: "zoom", mode: "application" }
+        ] },
+        { t: "Ça ne marche pas ?", b: [
+          { associer: [
+            ["« ID de réunion non valide »", "Vérifier le numéro, chiffre par chiffre"],
+            ["« Code secret incorrect »", "Vérifier les majuscules"],
+            ["« L'animateur vous fera bientôt entrer »", "Attendre sans rien fermer"],
+            ["Je n'entends rien", "Rejoindre l'audio par ordinateur, puis monter le son"],
+            ["On ne m'entend pas", "Rallumer mon micro"],
+            ["Le navigateur veut ouvrir l'application", "Cliquer sur Annuler, puis rejoindre depuis le navigateur"]
+          ], titre: "Le problème et sa solution" }
+        ] },
+        { t: "À vous, avec une vraie réunion", b: [
+          { exo: "visio-sans-lien" }
         ] }
       ]
     }

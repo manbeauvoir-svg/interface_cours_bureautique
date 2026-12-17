@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'intelligence artificielle</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612161540">
+<link rel="stylesheet" href="livret/livret.css?v=202612171400">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612161540"></script>
-<script src="livret/exercices.js?v=202612161540"></script>
-<script src="livret/export-resultat.js?v=202612161540"></script>
-<script src="livret/livret.js?v=202612161540"></script>
+<script src="livret/simulations.js?v=202612171400"></script>
+<script src="livret/exercices.js?v=202612171400"></script>
+<script src="livret/export-resultat.js?v=202612171400"></script>
+<script src="livret/livret.js?v=202612171400"></script>
 <script>
 Livret.demarrer({
   id: "ia",
@@ -25,6 +25,12 @@ Livret.demarrer({
   couleur: "#7c3aed",
   pale: "#f1eafd",
   accroche: "Comprendre ce qu'est l'IA, l'utiliser pour se faire aider, et garder les bons réflexes. Module ESAT.",
+  parties: [
+    { titre: "Les bases", icone: "💡", intro: "Ce qu'est l'IA, bien demander, les bons réflexes et les premiers exercices.", etapes: 4 },
+    { titre: "Aller plus loin", icone: "🚀", intro: "Comment elle apprend, la bonne demande, l'IA tous les jours et au travail.", etapes: 4 },
+    { titre: "Rester prudent", icone: "🛡️", intro: "Les erreurs, les fausses images, les arnaques, mes informations.", etapes: 4 },
+    { titre: "Pratiquer et faire le point", icone: "🏁", intro: "Six autres exercices, puis le bilan.", etapes: 2 }
+  ],
   etapes: [
     {
       titre: "C'est quoi, l'IA ?",
@@ -110,7 +116,7 @@ Livret.demarrer({
       ]
     },
     {
-      titre: "À vous : les exercices",
+      titre: "À vous : les premiers exercices",
       icone: "🛠️",
       resume: "Demander, vérifier, écrire.",
       ecrans: [
@@ -118,6 +124,429 @@ Livret.demarrer({
           { exo: "ia-premiere-question" },
           { exo: "ia-verifier" },
           { exo: "ia-mail" }
+        ] }
+      ]
+    },
+    {
+      titre: "Comment l'IA apprend",
+      icone: "🧠",
+      resume: "Des exemples, encore des exemples.",
+      ecrans: [
+        { t: "Elle apprend avec des exemples", b: [
+          { p: "Comment apprendre à un ordinateur à reconnaître un chat ? On ne lui explique pas ce qu'est un chat. On lui montre <strong>des milliers de photos</strong>." },
+          { pas: [
+            "<strong>On donne des exemples</strong> : des photos de chats et des photos sans chat.",
+            "<strong>L'IA cherche les points communs</strong> : les oreilles, les moustaches, la forme du corps.",
+            "<strong>L'IA essaie</strong>, et on lui dit si c'est juste ou faux.",
+            "<strong>Elle se corrige</strong>, un très grand nombre de fois.",
+            "<strong>On lui montre une nouvelle photo</strong> : elle dit « c'est sans doute un chat »."
+          ] },
+          { retenir: "Les exemples s'appellent des <strong>données</strong>. Si les exemples sont mauvais, l'IA apprend mal." }
+        ] },
+        { t: "Comment elle écrit une phrase", b: [
+          { p: "Un assistant comme Copilot a lu énormément de textes. Pour écrire, il choisit <strong>la suite la plus probable</strong>, petit bout par petit bout." },
+          { p: "Par exemple : « Le matin, je bois un… ». Vous pensez sans doute à « café ». L'IA fait un peu pareil, mais elle calcule." },
+          { attention: "L'IA cherche une phrase <strong>qui sonne bien</strong>. Elle ne vérifie pas toujours que la phrase est <strong>vraie</strong>." },
+          { titre: "La suite la plus probable", quiz: [
+            { q: "« Il pleut, je prends mon… » Quel mot l'IA va-t-elle sans doute choisir ?", r: ["Parapluie", "Frigo", "Canapé"], e: "C'est le mot qui suit le plus souvent dans les textes qu'elle a lus." },
+            { q: "Pourquoi l'IA peut-elle écrire une chose fausse ?", r: ["Elle cherche une phrase probable, pas forcément vraie", "Elle veut nous faire une blague", "Elle est fatiguée"], e: "L'IA n'a pas d'intention et n'est jamais fatiguée. Elle calcule." }
+          ] }
+        ] },
+        { t: "Ce que l'IA sait créer", b: [
+          { p: "Une IA qui fabrique quelque chose de nouveau s'appelle une <strong>IA générative</strong>. On lui écrit une demande, et elle crée." },
+          { cartes: [
+            ["📝 Du texte", "Un message, un résumé, une liste, une recette, une histoire."],
+            ["🖼️ Une image", "« Dessine un chien qui fait du vélo », et l'image apparaît."],
+            ["🎵 De la musique", "Une chanson dans le style demandé."],
+            ["🗣️ Une voix", "Elle lit un texte à voix haute, ou imite une voix."],
+            ["🎬 Une vidéo", "Quelques secondes de film qui n'a jamais été tourné."],
+            ["🌍 Une traduction", "Un texte français devient anglais, arabe, portugais…"]
+          ] }
+        ] },
+        { t: "Les mots à connaître", b: [
+          { titre: "Chaque mot avec son sens", associer: [
+            ["Un assistant IA", "Un programme à qui on pose des questions"],
+            ["Un prompt", "La demande que j'écris à l'IA"],
+            ["Les données", "Les exemples qui servent à apprendre"],
+            ["Une hallucination", "Une réponse inventée par l'IA"],
+            ["Un deepfake", "Une fausse vidéo ou une fausse voix très réaliste"],
+            ["Une source", "L'endroit d'où vient l'information"]
+          ] },
+          { note: "« Prompt » et « deepfake » sont des mots anglais. En français, on peut dire « une demande » et « un hypertrucage »." }
+        ] },
+        { t: "Une petite histoire de l'IA", b: [
+          { p: "L'IA n'est pas née hier." },
+          { table: { tete: ["Année", "Ce qui s'est passé"], lignes: [
+            ["1950", "Alan Turing, un savant anglais, se demande si une machine peut penser."],
+            ["1956", "Des chercheurs se réunissent aux États-Unis et lancent le nom « intelligence artificielle »."],
+            ["1997", "L'ordinateur Deep Blue bat le champion du monde d'échecs, Garry Kasparov."],
+            ["2011", "L'assistant vocal Siri arrive sur l'iPhone."],
+            ["2022", "ChatGPT est ouvert à tous. Des millions de personnes l'essaient."]
+          ] } },
+          { titre: "Du plus ancien au plus récent", ordre: ["Alan Turing se demande si une machine peut penser", "Deep Blue gagne aux échecs", "Siri arrive sur l'iPhone", "ChatGPT est ouvert à tous"] }
+        ] }
+      ]
+    },
+    {
+      titre: "La recette d'une bonne demande",
+      icone: "🧾",
+      resume: "Quoi, pour qui, comment.",
+      ecrans: [
+        { t: "Les 4 ingrédients", b: [
+          { p: "Une demande à l'IA, c'est comme une commande au restaurant. Plus elle est précise, plus on est content du résultat." },
+          { table: { tete: ["Ingrédient", "La question à se poser", "Exemple"], lignes: [
+            ["1. <strong>Quoi</strong>", "Qu'est-ce que je veux ?", "« Écris un message »"],
+            ["2. <strong>Pour qui</strong>", "Qui va le lire ?", "« pour mon moniteur »"],
+            ["3. <strong>Les détails</strong>", "Que faut-il savoir ?", "« j'ai un rendez-vous jeudi à 14 h »"],
+            ["4. <strong>La forme</strong>", "Comment je le veux ?", "« court et poli »"]
+          ] } },
+          { retenir: "Quoi + pour qui + les détails + la forme = une bonne demande." }
+        ] },
+        { t: "Entraînez-vous : la demande qui s'améliore", b: [
+          { p: "Complétez la demande, morceau par morceau. Regardez comment la réponse change." },
+          { sim: "demandeIA", situations: [
+            { titre: "Le message d'absence", depart: "Écris un message.", reponse: "Bonjour, j'espère que vous allez bien. Je vous écris pour vous donner de mes nouvelles. À bientôt !", etapes: [
+              { question: "La réponse ne va pas : l'IA ne sait pas à qui on écrit. Qu'ajouter ?", bonne: "C'est pour mon moniteur d'atelier.", pieges: [["Fais mieux.", "L'IA ne sait pas ce qui ne va pas. Il faut lui dire quoi changer."], ["Vite, je suis pressé.", "Cela n'aide pas l'IA : elle ne sait toujours pas à qui on écrit."]], reponse: "Bonjour, je vous écris au sujet de l'atelier. Pouvez-vous me contacter quand vous serez disponible ? Merci." },
+              { question: "C'est mieux, mais l'IA ne sait pas pourquoi on écrit. Qu'ajouter ?", bonne: "Je serai absent jeudi à 14 h pour un rendez-vous.", pieges: [["Voici mon numéro de sécurité sociale.", "Jamais ! C'est une information personnelle, et elle ne sert à rien ici."], ["Parle aussi de la météo.", "Cela n'a rien à voir avec le message."]], reponse: "Bonjour, je me permets de vous informer que je serai dans l'impossibilité d'être présent à l'atelier ce jeudi à 14 heures, en raison d'un rendez-vous prévu de longue date. Je vous prie de bien vouloir m'excuser pour la gêne occasionnée. Je reste à votre disposition pour tout renseignement." },
+              { question: "Tout y est, mais c'est long et compliqué. Qu'ajouter ?", bonne: "Fais 2 phrases, avec des mots simples.", pieges: [["Recommence.", "L'IA risque de refaire la même chose. Dites-lui la forme voulue."], ["Ajoute des détails.", "Le message serait encore plus long."]], reponse: "Bonjour, je serai absent jeudi à 14 h car j'ai un rendez-vous. Merci et bonne journée." }
+            ], fin: "Le message est prêt. Il reste à le relire et à ajouter son prénom soi-même." },
+            { titre: "L'idée de repas", depart: "Donne-moi une recette.", reponse: "Voici la recette du bœuf bourguignon. Préparation : 45 minutes. Cuisson : 3 heures. Il vous faut 1,5 kg de bœuf, 200 g de lardons, 5 carottes…", etapes: [
+              { question: "C'est trop long à faire. L'IA ne connaît pas vos besoins. Qu'ajouter ?", bonne: "C'est pour 2 personnes, en 20 minutes.", pieges: [["Je n'aime pas.", "L'IA ne sait pas ce que vous n'aimez pas : le goût, la durée, le prix ?"], ["J'habite au 3e étage.", "Cette information ne sert pas pour une recette."]], reponse: "Voici une omelette aux champignons pour 2 personnes : 4 œufs, 200 g de champignons, 20 g de beurre. Prêt en 15 minutes." },
+              { question: "Il n'y a pas de champignons à la maison. Qu'ajouter ?", bonne: "J'ai des œufs, des tomates et du fromage.", pieges: [["Trouve tout seul.", "L'IA ne voit pas dans votre frigo. Il faut lui dire ce que vous avez."], ["Voici la photo de ma carte bancaire.", "Jamais ! Et cela ne sert à rien pour cuisiner."]], reponse: "Voici une omelette tomates et fromage. Battez les œufs. Faites revenir les tomates coupées. Versez les œufs. Ajoutez le fromage. Laissez cuire 5 minutes à feu doux. Servez." },
+              { question: "On voudrait suivre la recette facilement en cuisine. Qu'ajouter ?", bonne: "Écris 4 étapes numérotées.", pieges: [["Écris plus.", "La recette serait plus longue, pas plus facile à suivre."], ["Écris en anglais.", "Ce ne serait pas plus simple à lire."]], reponse: "1. Battre 4 œufs dans un bol.<br>2. Couper 2 tomates et les cuire 5 minutes.<br>3. Verser les œufs et ajouter le fromage.<br>4. Cuire 5 minutes à feu doux. C'est prêt !" }
+            ], fin: "La recette correspond à ce que l'on a, et elle est facile à suivre." }
+          ] }
+        ] },
+        { t: "Des phrases toutes prêtes", b: [
+          { p: "Vous ne savez pas comment demander ? Commencez par une de ces phrases." },
+          { onglets: [
+            ["Comprendre", ["« Explique-moi ce mot avec un exemple simple : … »", "« Résume ce texte en 3 phrases. »", "« Réécris ce texte avec des mots faciles et des phrases courtes. »"]],
+            ["Écrire", ["« Écris un message court et poli pour… »", "« Corrige les fautes de ce texte, sans changer le sens. »", "« Propose-moi 3 façons de dire… »"]],
+            ["S'organiser", ["« Fais une liste de ce qu'il faut préparer pour… »", "« Mets ces tâches dans l'ordre. »", "« Découpe ce travail en petites étapes. »"]],
+            ["Apprendre", ["« Pose-moi 5 questions pour réviser… »", "« Explique-moi comme si je débutais. »", "« Dis-moi si ma réponse est juste, et pourquoi. »"]]
+          ] },
+          { astuce: "Vous pouvez aussi écrire : « Pose-moi des questions avant de répondre. » L'IA vous demandera ce qui lui manque." }
+        ] },
+        { t: "Quand la réponse ne va pas", b: [
+          { titre: "Que dire à l'IA ?", associer: [
+            ["C'est trop long", "« Résume en 3 phrases. »"],
+            ["Les mots sont difficiles", "« Utilise des mots simples. »"],
+            ["Je ne comprends pas l'idée", "« Donne-moi un exemple. »"],
+            ["C'est en désordre", "« Présente sous forme de liste. »"],
+            ["Le message est trop familier", "« Écris de façon plus polie. »"]
+          ] },
+          { retenir: "La première réponse n'est pas toujours la meilleure. On a le droit de redemander." }
+        ] }
+      ]
+    },
+    {
+      titre: "L'IA m'aide tous les jours",
+      icone: "🤝",
+      resume: "Lire, écrire, parler, comprendre.",
+      ecrans: [
+        { t: "Une aide pour chaque besoin", b: [
+          { p: "L'IA peut rendre la vie plus facile, surtout quand lire, écrire, voir ou entendre est difficile. Beaucoup de ces aides sont déjà dans l'ordinateur ou le téléphone." },
+          { onglets: [
+            ["👂 Écouter un texte", { pas: ["Ouvrez une page Internet dans <strong>Edge</strong>.", "Appuyez sur {Ctrl+Maj+U}.", "Edge lit la page à voix haute.", "Appuyez encore sur {Ctrl+Maj+U} pour arrêter."] }],
+            ["🎤 Parler au lieu d'écrire", { pas: ["Cliquez à l'endroit où vous voulez écrire.", "Appuyez sur {Windows+H}.", "Parlez : votre phrase s'écrit toute seule.", "Relisez et corrigez les erreurs."] }],
+            ["💬 Voir ce que l'on dit", ["Les <strong>sous-titres automatiques</strong> écrivent les paroles d'une vidéo.", "En visioconférence, Teams ou Meet peuvent aussi afficher des sous-titres.", "Sur un téléphone Android, l'application <strong>Transcription instantanée</strong> écrit ce que disent les gens autour de vous."]],
+            ["📷 Comprendre une image", ["<strong>Google Lens</strong> traduit un panneau ou reconnaît une plante à partir d'une photo.", "L'application <strong>Seeing AI</strong> décrit à voix haute ce que voit l'appareil photo. Elle aide les personnes qui voient mal."]],
+            ["📖 Simplifier un texte", ["On enlève d'abord les noms et les informations personnelles.", "On colle le texte difficile dans l'assistant.", "On demande : « Réécris avec des mots simples et des phrases courtes. »"]]
+          ] }
+        ] },
+        { t: "Quelle aide choisir ?", b: [
+          { titre: "Un besoin, une aide", associer: [
+            ["Je lis lentement", "La lecture à voix haute"],
+            ["J'ai du mal à taper au clavier", "La dictée vocale"],
+            ["J'entends mal une vidéo", "Les sous-titres automatiques"],
+            ["Un courrier est trop compliqué", "Demander une version simple"],
+            ["Je ne connais pas la langue", "La traduction automatique"]
+          ] }
+        ] },
+        { t: "Des idées pour la maison", b: [
+          { cartes: [
+            ["🍳 Cuisiner", "« J'ai du riz, des œufs et des carottes. Que puis-je faire ? »"],
+            ["🛒 Faire les courses", "« Fais la liste des courses pour ces 3 repas. »"],
+            ["🚌 Préparer une sortie", "« Que faut-il emporter pour une journée à la mer ? »"],
+            ["🎂 Écrire un mot gentil", "« Écris 2 phrases pour l'anniversaire d'une amie. »"],
+            ["🧹 S'organiser", "« Aide-moi à répartir le ménage sur la semaine. »"],
+            ["🎓 Réviser", "« Pose-moi des questions sur les tables de multiplication. »"]
+          ] },
+          { attention: "Pour les horaires de bus, les prix ou les adresses, regardez toujours le site officiel." }
+        ] }
+      ]
+    },
+    {
+      titre: "L'IA au travail",
+      icone: "🧰",
+      resume: "Une aide, pas un remplaçant.",
+      ecrans: [
+        { t: "Dans les métiers", b: [
+          { p: "L'IA entre dans beaucoup de métiers. Voici des exemples." },
+          { cartes: [
+            ["🌿 Espaces verts", "Aider à reconnaître une plante ou une maladie des feuilles à partir d'une photo."],
+            ["🍽️ Cuisine et restauration", "Proposer des menus et prévoir les quantités."],
+            ["📦 Conditionnement et logistique", "Une caméra repère les colis abîmés. Un logiciel prévoit les commandes."],
+            ["🧼 Nettoyage", "Des robots lavent les grands sols et évitent les obstacles."],
+            ["🖥️ Bureau", "Résumer une réunion, corriger un courrier, trier des messages."],
+            ["🏥 Santé", "Aider le médecin à lire une radio. C'est le médecin qui décide."]
+          ] }
+        ] },
+        { t: "L'IA ou la personne ?", b: [
+          { trier: {
+            titre: "Qui est le mieux placé ?",
+            bacs: ["🤖 L'IA peut aider", "🙋 Il faut une personne"],
+            items: [
+              ["Corriger les fautes d'un texte", 0, "L'IA le fait bien. On relit quand même."],
+              ["Consoler un collègue triste", 1, "L'IA ne ressent rien. Une personne sait écouter vraiment."],
+              ["Proposer 10 idées de menus", 0, "L'IA donne vite beaucoup d'idées. On choisit ensuite."],
+              ["Décider si une machine est dangereuse", 1, "Pour la sécurité, on demande à son moniteur ou à son responsable."],
+              ["Traduire une notice en français", 0, "La traduction aide à comprendre. Pour la sécurité, on fait vérifier."],
+              ["Signer un contrat", 1, "Une signature engage une personne. On lit et on demande conseil."],
+              ["Résumer un long texte", 0, "L'IA résume vite. On vérifie que rien d'important ne manque."]
+            ]
+          } }
+        ] },
+        { t: "Les règles au travail", b: [
+          { liste: [
+            "<strong>Je demande l'autorisation</strong> avant d'utiliser une IA pour mon travail.",
+            "<strong>J'utilise l'outil choisi par ma structure</strong>, pas un autre.",
+            "<strong>Je ne donne pas d'informations</strong> sur les collègues, les clients ou la structure.",
+            "<strong>Je relis toujours</strong> avant d'envoyer.",
+            "<strong>Je dis que l'IA m'a aidé</strong> si on me le demande."
+          ] },
+          { titre: "Au travail, que faire ?", quiz: [
+            { q: "L'IA a écrit un message pour un client. Que faire avant de l'envoyer ?", r: ["Le relire et le corriger", "L'envoyer tout de suite", "Le traduire en anglais"], e: "La personne qui envoie le message est responsable de ce qu'il contient." },
+            { q: "Un collègue veut donner à l'IA la liste des clients avec leurs adresses. Qu'en penser ?", r: ["Non, ce sont des données personnelles", "Oui, cela va plus vite", "Oui, si la liste est courte"], e: "Les informations des clients ne se donnent pas à une IA sans l'accord de la structure." },
+            { q: "L'IA explique comment réparer une machine. Que faire ?", r: ["Demander à son moniteur", "Suivre les conseils de l'IA", "Réparer seul, sans rien dire"], e: "L'IA peut se tromper. Pour la sécurité, on demande toujours à la personne responsable." }
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "Quand l'IA se trompe",
+      icone: "🔍",
+      resume: "Les erreurs, et comment les trouver.",
+      ecrans: [
+        { t: "Pourquoi elle se trompe", b: [
+          { cartes: [
+            ["🎭 Elle invente", "Quand elle ne sait pas, elle peut répondre quand même. On appelle cela une <strong>hallucination</strong>."],
+            ["📅 Elle n'est pas à jour", "Elle peut donner un ancien prix ou un ancien horaire."],
+            ["❓ Elle a mal compris", "La demande n'était pas assez claire."],
+            ["⚖️ Elle répète des clichés", "Si ses exemples sont injustes, ses réponses le sont aussi. On appelle cela un <strong>biais</strong>."]
+          ] },
+          { p: "Un exemple de biais : on demande l'image d'une personne qui fait le ménage, et l'IA dessine souvent une femme. Pourtant, des hommes font aussi ce métier." },
+          { attention: "L'IA se trompe avec <strong>beaucoup d'assurance</strong>. Une phrase bien écrite n'est pas forcément une phrase vraie." }
+        ] },
+        { t: "Trouvez les erreurs de l'IA", b: [
+          { sim: "reperer", consigne: "L'IA a préparé une sortie. Cliquez sur les 4 passages faux ou à vérifier.", auteur: "🤖 Réponse de l'IA (inventée pour l'exercice)", lignes: [
+            "Voici votre sortie à Paris ! [[?Prenez une bouteille d'eau.|Un conseil simple et utile : rien à redire.]]",
+            "Visitez la tour Eiffel. Elle se trouve [[à Lyon|La tour Eiffel est à Paris. L'IA s'est trompée, et elle se contredit.]]. [[?Elle a été inaugurée en 1889.|C'est vrai. On peut le vérifier dans une encyclopédie.]]",
+            "Elle est ouverte [[8 jours par semaine|Une semaine compte 7 jours : cette phrase est impossible.]].",
+            "Le billet coûte [[5 euros pour tout le monde|Un prix change souvent. On le vérifie toujours sur le site officiel.]].",
+            "Pour en savoir plus, lisez [[le livre « Ma sortie facile à Paris », page 412|L'IA invente parfois des livres et des pages. On cherche si ce livre existe vraiment.]]."
+          ], fin: "Les 4 pièges sont trouvés : un lieu, une durée, un prix et une source." }
+        ] },
+        { t: "Vérifier en 3 gestes", b: [
+          { pas: [
+            "<strong>Je réfléchis</strong> : est-ce possible ? Est-ce que cela me paraît bizarre ?",
+            "<strong>Je cherche ailleurs</strong> : un site officiel, un livre, un journal sérieux.",
+            "<strong>Je demande à quelqu'un</strong> : un formateur, un moniteur, un proche."
+          ], progressif: false },
+          { trier: {
+            titre: "Faut-il vérifier ?",
+            bacs: ["🔎 Je vérifie toujours", "🙂 Ce n'est pas grave"],
+            items: [
+              ["La dose d'un médicament", 0, "C'est dangereux. On demande au médecin ou au pharmacien."],
+              ["Une idée de prénom pour un chat", 1, "Aucun risque : on choisit ce qui nous plaît."],
+              ["La date limite d'une démarche", 0, "On vérifie sur le site officiel, par exemple service-public.gouv.fr."],
+              ["Une blague pour un ami", 1, "Pas besoin qu'elle soit vraie. Mais elle doit rester gentille."],
+              ["Le montant d'une aide", 0, "On vérifie auprès de la CAF, de la MDPH ou de son assistant social."],
+              ["Trois idées de dessins à faire", 1, "Ce sont juste des idées."]
+            ]
+          } }
+        ] },
+        { t: "Les sujets sérieux", b: [
+          { p: "Pour la <strong>santé</strong>, l'<strong>argent</strong>, la <strong>loi</strong> et la <strong>sécurité</strong>, l'IA ne remplace jamais un professionnel." },
+          { table: { tete: ["Le sujet", "La bonne personne"], lignes: [
+            ["Santé, médicaments", "Le médecin ou le pharmacien"],
+            ["Urgence", "Le <strong>15</strong> ou le <strong>112</strong>. Par SMS : le <strong>114</strong>"],
+            ["Argent, banque", "Le conseiller de la banque, le curateur ou le tuteur"],
+            ["Papiers, droits, aides", "L'assistant social, une maison France services"],
+            ["Sécurité au travail", "Le moniteur ou le responsable"]
+          ] } }
+        ] }
+      ]
+    },
+    {
+      titre: "Fausses images et arnaques",
+      icone: "🎭",
+      resume: "Se méfier, vérifier, demander de l'aide.",
+      ecrans: [
+        { t: "On ne peut plus croire ses yeux", b: [
+          { p: "Les fausses images sont de mieux en mieux faites. Les mains bizarres et les textes illisibles sont de bons indices, mais <strong>ils ne suffisent plus</strong>." },
+          { p: "Il faut surtout se poser les bonnes questions :" },
+          { liste: [
+            "<strong>Qui</strong> a publié cette image ? Est-ce que je connais ce site ?",
+            "<strong>Où</strong> en parle-t-on encore ? Dans un journal sérieux ?",
+            "<strong>Pourquoi</strong> me la montre-t-on ? Pour me faire peur, me mettre en colère, me faire acheter ?"
+          ] },
+          { note: "En Europe, la loi demande de signaler les fausses vidéos très réalistes faites avec l'IA. Mais les escrocs ne respectent pas la loi. S'il n'y a pas d'étiquette, cela ne prouve pas que c'est vrai." }
+        ] },
+        { t: "La fausse voix d'un proche", b: [
+          { p: "Avec un petit enregistrement, une IA peut <strong>imiter une voix</strong>. Des escrocs s'en servent : ils appellent et se font passer pour un proche qui a besoin d'argent." },
+          { pas: [
+            "<strong>Je raccroche.</strong> Ce n'est pas impoli.",
+            "<strong>Je rappelle</strong> mon proche sur son numéro habituel.",
+            "<strong>J'en parle</strong> à une personne de confiance.",
+            "<strong>Je n'envoie rien</strong> : ni argent, ni code, ni photo de carte."
+          ], progressif: false },
+          { astuce: "En famille, choisissez un <strong>mot secret</strong>. Si l'appel est bizarre, demandez le mot secret." }
+        ] },
+        { t: "Arnaque ou pas ?", b: [
+          { trier: {
+            titre: "Je me méfie ?",
+            bacs: ["🚨 Je me méfie", "✅ Plutôt normal"],
+            items: [
+              ["Un acteur célèbre m'écrit et me demande de l'argent", 0, "C'est une arnaque connue. Les photos et les vidéos peuvent être fausses."],
+              ["Mon frère appelle d'un numéro inconnu et veut un virement tout de suite", 0, "La voix peut être imitée. Je raccroche et je le rappelle sur son vrai numéro."],
+              ["Mon moniteur me rappelle l'heure de la réunion", 1, "Un message habituel, qui ne demande ni argent ni code."],
+              ["Une vidéo promet de gagner 1 000 euros par jour sans rien faire", 0, "Méfiez-vous de l'argent facile, même si une personne connue en parle dans la vidéo."],
+              ["Une conversation me demande mon mot de passe", 0, "Personne ne doit vous demander votre mot de passe."],
+              ["La médiathèque annonce ses nouveaux horaires sur son site officiel", 1, "Une information simple, sur le bon site."]
+            ]
+          } }
+        ] },
+        { t: "J'ai un doute, qui peut m'aider ?", b: [
+          { table: { tete: ["La situation", "Que faire"], lignes: [
+            ["Un SMS bizarre", "Le transférer au <strong>33700</strong>, puis le supprimer"],
+            ["J'ai donné mes codes de banque", "Appeler la banque <strong>tout de suite</strong>"],
+            ["Je suis victime d'une arnaque", "Aller sur <strong>17cyber.gouv.fr</strong>, avec l'aide de quelqu'un"],
+            ["Je ne suis pas sûr", "En parler à un proche, un éducateur ou un formateur"]
+          ] } },
+          { retenir: "Se faire avoir peut arriver à tout le monde. Il ne faut pas avoir honte : plus on en parle vite, mieux c'est." }
+        ] }
+      ]
+    },
+    {
+      titre: "Mes informations et mes droits",
+      icone: "🔐",
+      resume: "Ce que je garde pour moi.",
+      ecrans: [
+        { t: "Cachez les informations personnelles", b: [
+          { p: "Samir veut que l'IA l'aide à écrire un message. Mais il a donné trop d'informations." },
+          { sim: "reperer", consigne: "Cliquez sur les 5 informations à ne pas donner à l'IA.", auteur: "🙋 La demande de Samir (personne inventée)", lignes: [
+            "[[?Aide-moi à écrire un message|La demande elle-même ne pose pas de problème.]] pour demander un rendez-vous.",
+            "Je m'appelle [[Samir Durand|Le nom complet. On peut écrire [Prénom] à la place.]] et j'habite [[12 rue des Lilas|L'adresse. L'IA n'en a pas besoin pour écrire le message.]].",
+            "Mon numéro est le [[06 39 98 00 00|Le téléphone. On l'ajoute soi-même après, dans le vrai message.]].",
+            "C'est pour [[mon traitement contre le diabète|La santé est une information très personnelle. « Un rendez-vous » suffit.]].",
+            "[[?Je suis libre le mardi matin.|Un jour de disponibilité, sans nom ni adresse, ne pose pas de problème.]]",
+            "Mon mot de passe du site est [[Soleil91|Un mot de passe ne se donne jamais, à personne.]]."
+          ], fin: "Bravo. Une bonne demande : « Écris un message court et poli pour demander un rendez-vous un mardi matin. »" }
+        ] },
+        { t: "L'astuce des crochets", b: [
+          { p: "Remplacez les vraies informations par des mots entre crochets. Vous mettrez les vraies après, dans votre message." },
+          { table: { tete: ["🚫 Je n'écris pas", "✅ J'écris"], lignes: [
+            ["Samir Durand", "[Prénom]"],
+            ["12 rue des Lilas", "[adresse]"],
+            ["06 39 98 00 00", "[téléphone]"],
+            ["Madame Petit, ma monitrice", "[ma monitrice]"]
+          ] } },
+          { astuce: "Demandez à votre formateur de vous montrer comment <strong>effacer une conversation</strong> avec l'IA." }
+        ] },
+        { t: "Les autres aussi ont des droits", b: [
+          { p: "Chaque personne a un <strong>droit à l'image</strong>. On ne met pas la photo de quelqu'un dans une IA sans son accord." },
+          { titre: "J'ai le droit ?", quiz: [
+            { q: "Je veux transformer la photo d'un collègue avec une IA, pour rire. Que faire ?", r: ["Lui demander son accord avant", "Le faire, puis lui montrer", "Le faire en secret"], e: "Même pour rire, il faut l'accord de la personne. Elle peut dire non." },
+            { q: "Quelqu'un a fait une fausse photo de moi qui me gêne. Que faire ?", r: ["En parler vite à une personne de confiance", "Ne rien dire", "Faire la même chose à cette personne"], e: "On peut vous aider. Gardez une capture d'écran : c'est une preuve." },
+            { q: "L'IA a écrit un poème. Puis-je dire que je l'ai écrit seul ?", r: ["Non, je dis que l'IA m'a aidé", "Oui, personne ne le saura", "Oui, si le poème est beau"], e: "Être honnête, c'est dire quand on a été aidé." }
+          ] }
+        ] }
+      ]
+    },
+    {
+      titre: "L'IA et nous",
+      icone: "🌍",
+      resume: "Garder sa place, et protéger la planète.",
+      ecrans: [
+        { t: "L'IA n'est pas une amie", b: [
+          { p: "L'IA parle bien. Elle est toujours polie et toujours disponible. On peut avoir l'impression de parler à quelqu'un. Mais <strong>il n'y a personne</strong>." },
+          { table: { tete: ["🤖 L'IA", "🙂 Une personne"], lignes: [
+            ["Elle calcule une réponse", "Elle réfléchit et elle ressent"],
+            ["Elle écrit « je comprends », sans rien ressentir", "Elle peut vraiment vous comprendre"],
+            ["Elle dit souvent ce qu'on a envie d'entendre", "Elle peut vous dire si vous vous trompez"],
+            ["Elle ne peut pas venir vous aider", "Elle peut être à côté de vous"]
+          ] } },
+          { attention: "Si vous n'allez pas bien, parlez à une <strong>vraie personne</strong> : un proche, un éducateur, un médecin. Si vous avez des idées noires, appelez le <strong>3114</strong> : c'est gratuit, jour et nuit." }
+        ] },
+        { t: "L'IA et la planète", b: [
+          { p: "Derrière l'IA, il y a de très grands bâtiments remplis d'ordinateurs : les <strong>centres de données</strong>. Ils consomment beaucoup d'<strong>électricité</strong>, et souvent de l'<strong>eau</strong> pour les refroidir." },
+          { trier: {
+            titre: "Ai-je besoin de l'IA ?",
+            bacs: ["🤖 Utile", "🌱 Je peux faire sans"],
+            items: [
+              ["Réécrire un courrier difficile avec des mots simples", 0, "Ici, l'IA aide vraiment."],
+              ["Calculer 12 + 8", 1, "De tête ou avec la calculatrice, c'est plus rapide et plus sûr."],
+              ["Trouver l'adresse du site de la mairie", 1, "Une recherche simple suffit."],
+              ["Corriger un texte important", 0, "Un bon usage, si l'on relit après."],
+              ["Faire 50 images juste pour s'amuser", 1, "Fabriquer une image demande de l'énergie. Une ou deux suffisent."],
+              ["Se faire expliquer un mot compliqué avec des exemples", 0, "L'IA peut l'expliquer de plusieurs façons."]
+            ]
+          } },
+          { activite: { fichier: "livret-bonnes-pratiques", titre: "Les bonnes pratiques du numérique", texte: "Pour calculer l'empreinte de vos usages.", icone: "🌱" } }
+        ] },
+        { t: "Garder sa tête", b: [
+          { p: "Si l'IA fait tout à ma place, je m'entraîne moins. Voici comment rester aux commandes." },
+          { titre: "La bonne méthode", consigne: "Remettez les étapes dans l'ordre.", ordre: ["J'essaie d'abord tout seul", "Je demande de l'aide à l'IA", "Je lis et je vérifie la réponse", "Je corrige avec mes mots"] },
+          { retenir: "L'IA est un outil, comme une calculatrice. <strong>C'est moi qui décide.</strong>" }
+        ] }
+      ]
+    },
+    {
+      titre: "À vous : d'autres exercices",
+      icone: "💪",
+      resume: "Simplifier, dicter, s'organiser, comparer.",
+      ecrans: [
+        { t: "L'IA pour lire et écrire", b: [
+          { exo: "ia-simplifier" },
+          { exo: "ia-dicter" },
+          { exo: "ia-ecouter" }
+        ] },
+        { t: "L'IA pour s'organiser et créer", b: [
+          { exo: "ia-organiser" },
+          { exo: "ia-comparer" },
+          { exo: "ia-image" }
+        ] }
+      ]
+    },
+    {
+      titre: "Le bilan",
+      icone: "🏁",
+      resume: "Tout ce qu'il faut garder en tête.",
+      ecrans: [
+        { t: "Les 6 règles d'or", b: [
+          { liste: [
+            "💬 Je fais une demande <strong>claire</strong> : quoi, pour qui, les détails, la forme.",
+            "🔎 Je <strong>vérifie</strong> ce qui est important.",
+            "🔐 Je ne donne <strong>pas</strong> mes informations personnelles.",
+            "🎭 Je me <strong>méfie</strong> des images, des vidéos et des voix.",
+            "🙋 Pour la santé, l'argent et la sécurité, je demande à <strong>une personne</strong>.",
+            "🧠 C'est <strong>moi</strong> qui décide, pas l'IA."
+          ] }
+        ] },
+        { t: "Le quiz du module", b: [
+          { titre: "Ce que j'ai retenu", quiz: [
+            { q: "Comment l'IA apprend-elle ?", r: ["Avec un très grand nombre d'exemples", "En allant à l'école", "Elle sait tout depuis le début"], e: "Ces exemples s'appellent des données." },
+            { q: "Qu'est-ce qu'un prompt ?", r: ["La demande que j'écris à l'IA", "Une panne de l'ordinateur", "Un mot de passe"], e: "Plus la demande est claire, meilleure est la réponse." },
+            { q: "L'IA donne un livre qui n'existe pas. Comment appelle-t-on cela ?", r: ["Une hallucination", "Une mise à jour", "Une traduction"], e: "L'IA invente parfois, avec beaucoup d'assurance." },
+            { q: "Quelle demande va donner la meilleure réponse ?", r: ["« Écris 2 phrases polies pour remercier ma monitrice. »", "« Écris un texte. »", "« Fais quelque chose de bien pour quelqu'un que je connais. »"], e: "On sait ce qu'il faut écrire, pour qui, et sous quelle forme." },
+            { q: "Que peut-on écrire à une IA ?", r: ["« Donne-moi une idée de repas. »", "Son numéro de carte bancaire", "L'adresse d'un collègue"], e: "Une question générale ne pose pas de problème. Les informations personnelles, si." },
+            { q: "Un proche appelle d'un numéro inconnu et demande de l'argent. Que faire ?", r: ["Raccrocher et le rappeler sur son vrai numéro", "Envoyer l'argent, car je reconnais sa voix", "Donner mon code de carte"], e: "Une voix peut être imitée par une IA." },
+            { q: "L'IA conseille de changer la dose d'un médicament. Que faire ?", r: ["Demander au médecin ou au pharmacien", "Suivre le conseil", "Demander à une autre IA"], e: "Pour la santé, on demande toujours à un professionnel." },
+            { q: "Quelles touches servent à dicter un texte dans Windows ?", r: ["{Windows+H}", "{Ctrl+C}", "{Alt+F4}"], e: "On clique où l'on veut écrire, on appuie sur {Windows+H}, et on parle." },
+            { q: "Pourquoi éviter d'utiliser l'IA pour tout ?", r: ["Elle consomme de l'énergie, et on s'entraîne moins", "Elle s'use si on s'en sert trop", "Elle se vexe"], e: "On garde l'IA pour les moments où elle aide vraiment." },
+            { q: "Qui est responsable du message que j'envoie ?", r: ["Moi", "L'IA", "L'ordinateur"], e: "On relit donc toujours avant d'envoyer." }
+          ] }
         ] }
       ]
     }

@@ -616,6 +616,23 @@ const EXERCICES = {
     objectif: "Dans votre messagerie (Outlook, Gmail…), envoyer un vrai mail avec un fichier joint, puis répondre et transférer.",
     taches: ["Créez un nouveau message adressé à vous-même, ou à l'adresse donnée par le formateur.", "Écrivez un objet clair, par exemple « Exercice pièce jointe – Prénom NOM ».", "Joignez un fichier de votre dossier de formation : cliquez sur le trombone 📎, puis choisissez le fichier.", "Rédigez quelques lignes : formule d'appel (« Bonjour, »), message, formule de politesse, signature.", "Envoyez. Ouvrez le mail reçu, téléchargez la pièce jointe et vérifiez qu'elle s'ouvre.", "Répondez à ce mail, puis transférez-le. Observez la différence dans l'objet : « RE : » pour une réponse, « TR : » pour un transfert."]
   },
+  "net-raccourci": {
+    app: "internet", niveau: 1, duree: "15 min", titre: "Un raccourci de site sur le bureau",
+    objectif: "Ouvrir un site avec un double-clic, sans taper son adresse.",
+    suite: "net-raccourci-dossier",
+    taches: ["Ouvrez un site utile pour vous, par exemple <code>francetravail.fr</code>.", "Réduisez la fenêtre du navigateur pour voir le bureau à côté.", "Glissez la petite icône à gauche de l'adresse jusqu'au bureau.", "Renommez le raccourci avec un nom court : cliquez une fois dessus, puis appuyez sur {F2}.", "Fermez le navigateur, puis ouvrez le site avec un double-clic sur le raccourci."]
+  },
+  "net-raccourci-dossier": {
+    app: "internet", niveau: 2, duree: "20 min", titre: "Un dossier pour mes sites préférés",
+    objectif: "Ranger plusieurs raccourcis au même endroit.",
+    suite: "net-image",
+    taches: ["Sur le bureau ou dans votre dossier de formation, créez un dossier « Mes sites ».", "Ouvrez un site, cliquez dans la barre d'adresse et copiez l'adresse avec {Ctrl+C}.", "Ouvrez le dossier « Mes sites ». Faites un clic droit dans la partie vide > <strong>Nouveau</strong> > <strong>Raccourci</strong>.", "Collez l'adresse avec {Ctrl+V}, cliquez sur <strong>Suivant</strong>, donnez un nom clair, puis cliquez sur <strong>Terminer</strong>.", "Recommencez avec deux autres sites.", "Déplacez aussi dans ce dossier le raccourci créé sur le bureau.", "Ouvrez chaque raccourci pour vérifier qu'il mène au bon site."]
+  },
+  "net-image": {
+    app: "internet", niveau: 1, duree: "15 min", titre: "Enregistrer une image et la retrouver",
+    objectif: "Enregistrer une image libre de droits au bon endroit, avec un nom clair.",
+    taches: ["Allez sur <code>pixabay.com</code>, un site d'images gratuites, et cherchez « tournesol ».", "Cliquez sur une image qui vous plaît pour l'ouvrir en grand. Ne choisissez pas les images marquées « Sponsorisé ».", "Faites un clic droit sur l'image > <strong>Enregistrer l'image sous</strong>.", "Choisissez le dossier <strong>Images</strong>, tapez le nom <code>tournesol</code>, puis cliquez sur <strong>Enregistrer</strong>.", "Ouvrez l'Explorateur avec {Windows+E} et retrouvez votre image dans le dossier Images.", "Insérez-la dans un document Word : <strong>Insertion</strong> > <strong>Images</strong> > <strong>Cet appareil</strong>."]
+  },
 
   /* ---------- LES GRANDS DÉFIS ---------- */
   "defi-word-1": {"app":"word","niveau":2,"titre":"Mon premier document Word","taches":["Ouvrez un nouveau document et saisissez un paragraphe de votre choix (environ 50 mots).","Avec la marge : mettez la première ligne en gras, taille 14 ; justifiez le paragraphe entier ; passez tout le document en Times New Roman.","Appliquez différents alignements (gauche, centré, droite) à des phrases séparées.","Enregistrez sous le nom <code>Mon_Premier_Document_Word.docx</code>."]},
@@ -737,6 +754,20 @@ const EXERCICES = {
       "Faites une simulation d'entretien de 5 minutes avec un camarade, puis échangez vos conseils."
     ]
   },
+  "visio-sans-lien": {
+    app: "visio", niveau: 2, duree: "20 min", titre: "Rejoindre une vraie réunion Zoom sans lien",
+    objectif: "Votre formateur ouvre une réunion et écrit au tableau l'ID de réunion et le code secret.",
+    taches: [
+      "Notez l'ID de réunion et le code secret écrits au tableau.",
+      "Dans le navigateur, tapez <code>zoom.us/join</code> dans la barre d'adresse et validez avec {Entrée}.",
+      "Tapez l'ID de réunion, puis cliquez sur <strong>Rejoindre</strong>.",
+      "Cliquez sur <strong>Annuler</strong> si le navigateur propose d'ouvrir l'application, puis sur <strong>Rejoindre depuis votre navigateur</strong>.",
+      "Tapez le code secret et votre prénom, puis entrez dans la réunion.",
+      "Activez le son de l'ordinateur, dites bonjour, puis coupez votre micro.",
+      "Quittez la réunion.",
+      "Recommencez avec l'application <strong>Zoom Workplace</strong>, si elle est installée."
+    ]
+  },
 
   /* ---------- LES OUTILS GOOGLE (Optim'Pro) ---------- */
   "google-docs": {
@@ -823,6 +854,77 @@ const EXERCICES = {
       "Demandez une version plus courte, ou plus simple.",
       "Recopiez le message dans un mail ou un SMS, en remplaçant les mots entre crochets par les vrais (prénom, heure).",
       "Vérifiez qu'aucune information personnelle n'a été donnée à l'IA : ni nom complet, ni adresse, ni numéro."
+    ]
+  },
+  "ia-simplifier": {
+    app: "ia", niveau: 1, duree: "15 min", titre: "Simplifier un texte difficile",
+    objectif: "Faire réécrire un texte compliqué avec des mots faciles, puis vérifier que le sens n'a pas changé.",
+    taches: [
+      "Lisez ce texte : « Toute absence doit faire l'objet d'un justificatif, à transmettre au secrétariat dans un délai de quarante-huit heures. »",
+      "Ouvrez l'assistant indiqué par votre formateur, par exemple <code>copilot.microsoft.com</code>.",
+      "Écrivez : « Réécris ce texte avec des mots simples et des phrases courtes : », puis recopiez le texte.",
+      "Lisez la réponse. Retrouvez-vous les 3 informations : un papier, au secrétariat, en 2 jours ?",
+      "Demandez : « Que veut dire justificatif ? Donne un exemple. »",
+      "Expliquez le texte à voix haute, avec vos mots à vous."
+    ]
+  },
+  "ia-dicter": {
+    app: "ia", niveau: 1, duree: "15 min", titre: "Écrire avec sa voix",
+    objectif: "Utiliser la dictée de Windows. Il faut un micro et une connexion Internet.",
+    taches: [
+      "Ouvrez Word ou le Bloc-notes, puis cliquez dans la page.",
+      "Appuyez sur {Windows+H}. Une petite barre avec un micro apparaît.",
+      "Dites lentement : « Bonjour, je serai en retard ce matin à cause du bus. »",
+      "Regardez le texte : y a-t-il des erreurs ?",
+      "Corrigez les erreurs avec le clavier.",
+      "Cliquez sur le micro pour arrêter la dictée."
+    ]
+  },
+  "ia-ecouter": {
+    app: "ia", niveau: 1, duree: "10 min", titre: "Écouter une page Internet",
+    objectif: "Faire lire une page à voix haute par Edge. Prenez un casque si vous êtes plusieurs dans la salle.",
+    taches: [
+      "Ouvrez Edge, puis une page avec du texte, par exemple un article de <code>fr.vikidia.org</code>.",
+      "Appuyez sur {Ctrl+Maj+U} : la lecture commence.",
+      "Suivez le texte des yeux : le mot lu est surligné.",
+      "Ouvrez les options de la voix, en haut, et ralentissez la lecture.",
+      "Arrêtez la lecture, puis dites en une phrase ce que vous avez compris."
+    ]
+  },
+  "ia-organiser": {
+    app: "ia", niveau: 2, duree: "20 min", titre: "Préparer une sortie avec l'IA",
+    objectif: "Faire une demande complète avec les 4 ingrédients : quoi, pour qui, les détails, la forme.",
+    taches: [
+      "Écrivez : « Fais la liste de ce qu'il faut emporter pour un pique-nique de 6 personnes, en été. Présente la liste en 3 parties. »",
+      "Lisez la liste : manque-t-il quelque chose ?",
+      "Ajoutez un détail : « Une personne ne mange pas de viande. » Regardez ce qui change.",
+      "Demandez : « Garde seulement les 10 choses les plus importantes. »",
+      "Recopiez la liste dans Word et corrigez-la à votre idée.",
+      "Enregistrez le document dans votre dossier de formation."
+    ]
+  },
+  "ia-comparer": {
+    app: "ia", niveau: 2, duree: "15 min", titre: "Comparer deux demandes",
+    objectif: "Voir la différence entre une demande vague et une demande précise.",
+    taches: [
+      "Écrivez une demande vague : « Parle-moi des abeilles. »",
+      "Regardez la réponse : est-elle longue ? Est-elle facile à lire ?",
+      "Ouvrez une nouvelle conversation.",
+      "Écrivez une demande précise : « Explique en 3 phrases simples pourquoi les abeilles sont utiles. »",
+      "Comparez les deux réponses. Laquelle préférez-vous, et pourquoi ?",
+      "Choisissez une information de la réponse et vérifiez-la sur un autre site."
+    ]
+  },
+  "ia-image": {
+    app: "ia", niveau: 2, duree: "20 min", titre: "Créer une image, puis la regarder de près",
+    objectif: "Décrire une image à l'IA et repérer ses défauts. Votre formateur vous dira si votre outil peut créer des images.",
+    taches: [
+      "Imaginez une image simple : qui, où, avec quelles couleurs.",
+      "Écrivez : « Crée l'image d'un chat orange qui lit un livre dans un jardin. »",
+      "Regardez l'image de près : les pattes, le livre, l'arrière-plan. Trouvez-vous un défaut ?",
+      "Demandez un seul changement, par exemple : « Mets une chaise verte. »",
+      "Regardez ce qui a changé. Est-ce bien ce que vous vouliez ?",
+      "Retenez : on n'utilise pas la photo d'une vraie personne sans son accord."
     ]
   }
 };

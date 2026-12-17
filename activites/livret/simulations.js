@@ -1522,6 +1522,105 @@ const Simulations = (() => {
     partie();
   };
 
+  /* ---------- IA : compléter une demande et voir la réponse s'améliorer ---------- */
+  // Les réponses sont écrites à l'avance : aucune IA n'est appelée.
+  // situations : [{ titre, depart, reponse, etapes: [{ question, bonne, pieges: [[texte, pourquoi], …], reponse }], fin }]
+  S.demandeIA = (r, o, ctx) => {
+    const { el, melange } = ctx;
+    const bulle = (qui, nom, texte) => el("div", { class: "bulle-ia " + qui }, el("b", {}, nom), el("span", { html: texte }));
+    function partie() {
+      const detail = [];
+      let s = 0, score = 0;
+      const total = o.situations.reduce((n, x) => n + x.etapes.length, 0);
+      function situation() {
+        const x = o.situations[s];
+        let i = 0, demande = x.depart, reponse = x.reponse;
+        function pose() {
+          const e = x.etapes[i];
+          const derniere = s + 1 >= o.situations.length;
+          const info = el("div", { class: "retour", role: "status" });
+          const choix = el("div", { class: "choix" });
+          const bas = el("div", { class: "barre-btn" });
+          if (e) {
+            let rate = false;
+            melange([{ t: e.bonne, bon: true }, ...e.pieges.map(([t, p]) => ({ t, p }))]).forEach(pr => choix.append(el("button", { class: "rep", type: "button", html: pr.t, onclick: ev => {
+              if (!pr.bon) {
+                if (!rate) detail.push({ q: `${x.titre} : ${e.question}`, donne: pr.t, bonne: e.bonne, ok: false, e: pr.p });
+                rate = true;
+                ev.currentTarget.classList.add("ko");
+                ev.currentTarget.disabled = true;
+                dire(info, "ko", `❌ ${pr.p} Essayez encore.`, ctx);
+                return;
+              }
+              if (!rate) { score++; detail.push({ q: `${x.titre} : ${e.question}`, donne: pr.t, bonne: e.bonne, ok: true }); }
+              demande += " " + e.bonne;
+              reponse = e.reponse;
+              i++;
+              pose();
+              r.querySelector(".bulle-ia.ia").focus({ preventScroll: true });
+            } })));
+          } else {
+            dire(info, "ok", "✅ " + x.fin, ctx);
+            bas.append(el("button", { class: "btn btn-petit btn-fort", type: "button", onclick: () => {
+              if (!derniere) { s++; situation(); return; }
+              finPartie(r, ctx, { score, total, detail, type: "Demande à l'IA", unite: "bons choix du premier coup", message: "🌟 Vous savez faire une bonne demande ! ⭐", rejouer: partie });
+            } }, derniere ? "Voir mon score" : `Suivant : ${o.situations[s + 1].titre} ➜`));
+          }
+          const ia = bulle("ia", "🤖 L'IA répond", reponse);
+          ia.tabIndex = -1;
+          r.replaceChildren(
+            el("div", { class: "jeu-titre" }, el("span", {}, "💬 " + x.titre), el("small", {}, `Situation ${s + 1} / ${o.situations.length} · ⭐ ${score}`)),
+            bulle("moi", "🙋 Ma demande", demande), ia,
+            ...(e ? [el("p", { class: "question", html: e.question }), choix] : []),
+            info, bas,
+            el("p", { class: "exo-note" }, "Pour s'entraîner : les réponses sont écrites à l'avance, ce n'est pas une vraie IA."));
+        }
+        pose();
+      }
+      situation();
+    }
+    partie();
+  };
+
+  /* ---------- Repérer des passages dans un texte (erreurs de l'IA, informations personnelles…) ---------- */
+  // Dans les lignes : [[passage à trouver|explication]] et [[?passage normal|explication]].
+  S.reperer = (r, o, ctx) => {
+    const { el } = ctx;
+    const tout = o.lignes.join(" ");
+    const total = tout.split("[[").length - tout.split("[[?").length;
+    let trouves = 0;
+    const info = retour(ctx);
+    const etat = el("div", { class: "mission", role: "status" }, "🎯 " + o.consigne);
+    const passage = (texte, aTrouver, expl) => {
+      const b = el("button", { class: "indice", type: "button" }, texte);
+      b.addEventListener("click", () => {
+        if (b.dataset.vu) { dire(info, aTrouver ? "ok" : "info", expl, ctx); return; }
+        b.dataset.vu = "1";
+        b.classList.add(aTrouver ? "ok" : "ras");
+        if (!aTrouver) { dire(info, "info", expl, ctx); return; }
+        trouves++;
+        dire(info, "ok", `${expl} (${trouves} / ${total})`, ctx);
+        if (trouves === total) {
+          etat.className = "mission fini";
+          etat.textContent = `🌟 ${o.fin} ⭐`;
+          ctx.reussi();
+        }
+      });
+      return b;
+    };
+    const ligne = t => {
+      const p = el("p", {});
+      let i = 0;
+      for (const m of t.matchAll(/\[\[(\??)([^|]+)\|([\s\S]+?)\]\](?!\])/g)) {
+        p.append(t.slice(i, m.index), passage(m[2], !m[1], m[3]));
+        i = m.index + m[0].length;
+      }
+      p.append(t.slice(i));
+      return p;
+    };
+    r.append(etat, el("div", { class: "texte-reperer" }, el("b", {}, o.auteur), ...o.lignes.map(ligne)), info);
+  };
+
   /* ---------- CV : construire l'intitulé avec des étiquettes ---------- */
   // items : [{ mal, solutions: ["…"], mots: [...], pieges: [[mot, pourquoi], …], e }]
   S.etiquettes = (r, o, ctx) => {
@@ -2460,6 +2559,212 @@ const Simulations = (() => {
       niveau();
     }
     partie();
+  };
+
+  /* ---------- Mises en situation : une suite d'écrans où il faut faire le bon geste ---------- */
+  // Dans le dessin d'un écran : data-ok (bon clic), data-non="pourquoi" (mauvais clic), data-droit (clic droit attendu),
+  // data-double (double-clic attendu), data-glisse et data-depot (glisser-déposer), data-valide (bouton qui contrôle les cases),
+  // et sur une case : data-attend="réponse", data-type="chiffres|exact|adresse|libre", data-faux="message".
+  function scenario(r, ctx, { titre, type, scenes, message }) {
+    const { el } = ctx;
+    function partie() {
+      const st = {}, detail = [], liste = scenes(st);
+      const total = liste.filter(s => !s.auto).length;
+      let i = 0, score = 0;
+      function ecran() {
+        if (i >= liste.length) return finPartie(r, ctx, { score, total, detail, type, unite: "gestes réussis du premier coup", message, rejouer: partie });
+        const s = liste[i];
+        let rate = false, pris = false, passe = false;
+        const info = el("div", { class: "retour", role: "status" });
+        const mission = el("div", { class: "mission", role: "status", tabindex: "-1", html: "🎯 " + s.m });
+        const zone = el("div", { class: "sc" });
+        zone.innerHTML = s.html();
+        const gagne = () => {
+          if (passe) return;
+          passe = true;
+          if (!s.auto) { if (!rate) { score++; detail.push({ q: s.m, ok: true }); } }
+          i++;
+          ecran();
+          const m = r.querySelector(".mission");
+          if (m) { m.focus({ preventScroll: true }); if (m.getBoundingClientRect().top < 60) m.scrollIntoView({ block: "center" }); }
+        };
+        const non = t => {
+          if (!rate && !s.auto) detail.push({ q: s.m, ok: false, e: t });
+          rate = true;
+          dire(info, "ko", "❌ " + t, ctx);
+        };
+        const dis = t => dire(info, "info", t, ctx);
+        const net = (v, t) => t === "exact" ? v.trim() : t === "chiffres" ? v.replace(/[\s.-]/g, "") : v.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+        const valider = () => {
+          for (const c of zone.querySelectorAll("input[data-type]")) {
+            const v = net(c.value, c.dataset.type);
+            const bon = c.dataset.type === "libre" ? c.value.trim() && c.value.trim() !== (c.dataset.defaut || "") : v === net(c.dataset.attend, c.dataset.type);
+            if (!bon) { non(c.value.trim() ? c.dataset.faux : "Une case est vide : " + (c.getAttribute("aria-label") || "à remplir").toLowerCase() + "."); c.focus(); return; }
+            if (c.dataset.garde) st[c.dataset.garde] = c.value.trim();
+          }
+          gagne();
+        };
+        zone.addEventListener("click", e => {
+          const t = e.target.closest("[data-ok],[data-non],[data-droit],[data-double],[data-glisse],[data-depot],[data-valide]");
+          if (!t) return;
+          const d = t.dataset;
+          if (d.ok !== undefined) gagne();
+          else if (d.valide !== undefined) valider();
+          else if (d.non !== undefined) non(d.non);
+          else if (d.glisse !== undefined) { pris = true; t.classList.add("pris"); dis("C'est pris. Gardez le bouton appuyé et glissez, ou cliquez maintenant sur l'endroit où le déposer."); }
+          else if (d.depot !== undefined) { if (pris) gagne(); else dis("Prenez d'abord l'élément à déplacer."); }
+          else if (d.droit !== undefined) dis("C'était un clic gauche. Il faut un <strong>clic droit</strong> : le bouton de droite de la souris, ou deux doigts sur le pavé tactile.");
+          else if (d.double !== undefined) { t.classList.add("pris"); dis("Un seul clic sélectionne. Pour ouvrir, il faut <strong>deux clics rapides</strong>."); }
+        });
+        zone.addEventListener("dblclick", e => { if (e.target.closest("[data-double]")) gagne(); });
+        zone.addEventListener("contextmenu", e => {
+          if (e.target.closest("input") && !e.target.closest("[data-droit]")) return;
+          e.preventDefault();
+          if (e.target.closest("[data-droit]")) gagne();
+          else dis("Ici, le clic droit ne sert pas. Relisez la mission.");
+        });
+        zone.addEventListener("keydown", e => {
+          if (e.key !== "Enter") return;
+          if (e.target.matches("input")) { e.preventDefault(); valider(); }
+          else if (e.target.closest("[data-double]")) { e.preventDefault(); gagne(); }
+        });
+        // {Ctrl+V} dans une case qui attend l'adresse copiée à l'étape d'avant.
+        zone.addEventListener("paste", e => { const c = e.target.closest("[data-colle]"); if (c) { e.preventDefault(); c.value = c.dataset.colle; } });
+        zone.querySelectorAll("[data-glisse]").forEach(g => {
+          g.draggable = true;
+          g.addEventListener("dragstart", e => { pris = true; e.dataTransfer.setData("text/plain", "raccourci"); e.dataTransfer.effectAllowed = "all"; });
+        });
+        zone.addEventListener("dragover", e => { if (e.target.closest("[data-depot]")) e.preventDefault(); });
+        zone.addEventListener("drop", e => { e.preventDefault(); if (e.target.closest("[data-depot]") && pris) gagne(); else non("Ce n'est pas le bon endroit. Regardez bien où déposer."); });
+
+        const aide = s.auto ? null : el("button", { class: "btn btn-petit", type: "button", onclick: () => {
+          zone.querySelectorAll("[data-ok],[data-droit],[data-double],[data-glisse],[data-depot],[data-valide],input[data-type]").forEach(x => x.classList.add("montre"));
+          if (s.aide) dis("💡 " + s.aide);
+        } }, "💡 Aide");
+        const n = liste.slice(0, i + 1).filter(x => !x.auto).length;
+        r.replaceChildren(
+          el("div", { class: "jeu-titre" }, el("span", {}, titre), el("small", {}, s.auto ? "Patientez…" : `Geste ${n} / ${total}`)),
+          mission, zone, info,
+          el("div", { class: "barre-btn" }, aide, el("small", { class: "sc-note" }, "Simulation : rien n'est envoyé, rien n'est enregistré.")));
+        if (s.auto) setTimeout(() => { if (zone.isConnected) gagne(); }, s.auto);
+      }
+      ecran();
+    }
+    partie();
+  }
+  const scNav = (adresse, corps, onglet = "Nouvel onglet", options = "") => `<div class="sc-fen"><div class="sc-onglets"><span>🌐 ${onglet}</span></div>
+    <div class="sc-barre"><span aria-hidden="true">← → ↻</span>${options || `<span class="sc-adresse">${adresse}</span>`}</div><div class="sc-page">${corps}</div></div>`;
+  const scFen = (titre, corps, classe = "") => `<div class="sc-fen ${classe}"><div class="sc-titre"><span>${titre}</span><span aria-hidden="true">— ▢ ✕</span></div><div class="sc-page">${corps}</div></div>`;
+  const scMenu = (...l) => `<div class="sc-menu">${l.map(([t, a]) => `<button type="button" ${a}>${t}</button>`).join("")}</div>`;
+  const scIco = (icone, nom, a = "", fleche = false) => `<button type="button" class="sc-ico" ${a}><b aria-hidden="true">${icone}${fleche ? "<i>↗</i>" : ""}</b>${nom}</button>`;
+  const pas = (t, p) => [t, `data-non="${p}"`];
+
+  /* ---------- Zoom : rejoindre sans lien, avec l'ID de réunion et le code secret ---------- */
+  // mode : "navigateur" ou "application"
+  S.zoom = (r, o, ctx) => scenario(r, ctx, {
+    titre: o.mode === "application" ? "🟦 Zoom avec l'application" : "🌐 Zoom avec le navigateur",
+    type: "Simulation Zoom",
+    message: "🌟 Vous savez rejoindre une réunion Zoom sans lien ! ⭐",
+    scenes: st => {
+      const hasard = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const id = `${hasard(812, 898)} ${hasard(1000, 9999)} ${hasard(1000, 9999)}`;
+      const code = ["Soleil", "Atelier", "Jardin", "Bureau"][hasard(0, 3)] + hasard(11, 99);
+      const note = `<div class="sc-papier"><b>📄 Votre papier</b>Réunion d'aujourd'hui, 10 h<br>ID de réunion : <strong>${id}</strong><br>Code secret : <strong>${code}</strong></div>`;
+      const champId = `<label>ID de réunion<input type="text" inputmode="numeric" autocomplete="off" data-type="chiffres" data-attend="${id}" aria-label="ID de réunion" data-faux="Ce n'est pas le bon numéro. Recopiez l'<strong>ID de réunion</strong> du papier, chiffre par chiffre."></label>`;
+      const champNom = `<label>Votre nom<input type="text" autocomplete="off" data-type="libre" data-garde="nom" aria-label="Votre nom" placeholder="Prénom (ou un prénom inventé)"></label>`;
+      const champCode = `<label>Code secret<input type="text" autocomplete="off" spellcheck="false" data-type="exact" data-attend="${code}" aria-label="Code secret" data-faux="Le code ne correspond pas. Attention : la <strong>majuscule</strong> compte, et il n'y a pas d'espace."></label>`;
+      const ok = t => `<button type="button" class="sc-bleu" data-valide>${t}</button>`;
+      const propre = t => String(t || "Vous").replace(/[<>&"]/g, "");
+      const reunion = (b, fen) => fen(`<div class="sc-visio"><div class="sc-vignettes"><span>👩‍🏫<small>La formatrice</small></span><span>🧑<small>Samir</small></span><span>🙂<small>${propre(st.nom)}</small></span></div>${b}</div>`);
+      const commandes = (micro, quitter) => `<div class="sc-commandes"><button type="button" ${micro}>${micro === "data-ok" ? "🎤<small>Muet</small>" : "🔇<small>Activer le micro</small>"}</button><button type="button" data-non="Ce bouton coupe la caméra, ce n'est pas la mission.">📷<small>Vidéo</small></button><button type="button" data-non="Ce bouton ouvre la conversation écrite, ce n'est pas la mission.">💬<small>Converser</small></button><button type="button" class="sc-rouge" ${quitter}>Quitter</button></div>`;
+      const nav = (a, t) => c => scNav(a, c, t);
+      const app = c => scFen("Zoom Workplace", c);
+      const suite = fen => [
+        { auto: 3500, m: "Vous êtes dans la <strong>salle d'attente</strong>. Ne fermez rien : l'animateur va vous faire entrer.", html: () => fen(`<div class="sc-centre"><b class="sc-gros">⏳</b><p><strong>L'animateur vous fera bientôt entrer.</strong></p><p>Réunion d'aujourd'hui, 10 h</p></div>`) },
+        { m: "On vous a fait entrer. Pour entendre et parler, activez le son de l'ordinateur.", aide: "Cherchez le bouton qui parle de l'audio de l'ordinateur.", html: () => reunion(`<div class="sc-boite"><p><strong>Comment voulez-vous entendre ?</strong></p><button type="button" class="sc-bleu" data-ok>Rejoindre l'audio par ordinateur</button><button type="button" data-non="Sans le son, vous n'entendrez pas la réunion.">Fermer</button></div>`, fen) },
+        { m: "La réunion commence. <strong>Coupez votre micro</strong> pour ne pas gêner les autres.", aide: "Le micro est en bas à gauche.", html: () => reunion(commandes("data-ok", `data-non="Pas tout de suite ! La réunion vient de commencer."`), fen) },
+        { m: "La réunion est finie. <strong>Quittez-la</strong>.", aide: "Le bouton pour partir est rouge, en bas à droite.", html: () => reunion(commandes(`data-non="Votre micro est déjà coupé. Cherchez le bouton pour partir."`, "data-ok"), fen) }
+      ];
+      if (o.mode === "application") return [
+        { m: "Ouvrez l'application <strong>Zoom Workplace</strong> : faites un double-clic sur son icône.", aide: "Deux clics rapides sur l'icône bleue, sans bouger la souris.", html: () => `<div class="sc-bureau">${scIco("🗑️", "Corbeille", `data-non="C'est la Corbeille."`)}${scIco("📁", "Documents", `data-non="C'est un dossier."`)}${scIco("<em class='sc-logo'>zoom</em>", "Zoom Workplace", "data-double")}${scIco("📝", "Courrier.docx", `data-non="C'est un document Word."`)}</div>` },
+        { m: "Vous n'avez pas de compte, et ce n'est pas grave. Choisissez le bouton pour <strong>rejoindre une réunion</strong>.", aide: "Pas besoin de se connecter ni de s'inscrire.", html: () => app(`<div class="sc-centre"><em class="sc-logo grand">zoom</em><button type="button" class="sc-bleu" data-ok>Rejoindre une réunion</button><button type="button" data-non="Se connecter sert à ceux qui ont un compte. Pour rejoindre, il n'y en a pas besoin.">Se connecter</button><button type="button" data-non="S'inscrire crée un compte. Ce n'est pas utile pour rejoindre une réunion.">S'inscrire</button></div>`) },
+        { m: "Recopiez l'<strong>ID de réunion</strong>, écrivez votre nom, puis cliquez sur « Rejoindre ».", aide: "L'ID est le long numéro du papier. Les espaces ne comptent pas.", html: () => note + app(`<div class="sc-form"><h4>Rejoindre une réunion</h4>${champId}${champNom}${ok("Rejoindre")}</div>`) },
+        { m: "Zoom demande le <strong>code secret</strong>. Recopiez-le, puis validez.", aide: "Le code commence par une majuscule : gardez la touche Maj appuyée.", html: () => note + app(`<div class="sc-form"><h4>Entrez le code secret de la réunion</h4>${champCode}${ok("Rejoindre la réunion")}</div>`) },
+        { m: "Voici l'aperçu de votre caméra. Entrez dans la réunion, <strong>avec ou sans vidéo</strong>.", aide: "Les deux boutons du bas conviennent : c'est vous qui choisissez.", html: () => app(`<div class="sc-centre"><div class="sc-apercu">🙂</div><div class="sc-ligne"><button type="button" class="sc-bleu" data-ok>Rejoindre avec la vidéo</button><button type="button" data-ok>Rejoindre sans la vidéo</button></div></div>`) },
+        ...suite(app)
+      ];
+      const page = nav("app.zoom.us", "Zoom");
+      return [
+        { m: "Dans la barre d'adresse, tapez <strong>zoom.us/join</strong>, puis appuyez sur {Entrée}.", aide: "La barre d'adresse est tout en haut. Le signe / se fait avec Maj et la touche « : ».", html: () => note + scNav("", `<div class="sc-centre"><p>Nouvel onglet</p></div>`, "Nouvel onglet", `<input class="sc-adresse" type="text" autocomplete="off" spellcheck="false" data-type="adresse" data-attend="zoom.us/join" aria-label="Barre d'adresse" placeholder="Rechercher ou entrer une adresse" data-faux="Vérifiez l'adresse : <strong>zoom.us/join</strong>, sans espace, avec un point et une barre /."><button type="button" data-valide aria-label="Valider l'adresse">➜</button>`) },
+        { m: "Recopiez l'<strong>ID de réunion</strong>, puis cliquez sur « Rejoindre ».", aide: "L'ID est le long numéro du papier. Les espaces ne comptent pas.", html: () => note + scNav("🔒 zoom.us/join", `<div class="sc-haut"><em class="sc-logo">zoom</em><button type="button" data-non="Pas besoin de compte pour rejoindre une réunion.">Connexion</button></div><div class="sc-form"><h4>Rejoindre une réunion</h4>${champId}${ok("Rejoindre")}</div>`, "Rejoindre – Zoom") },
+        { m: "Le navigateur veut ouvrir l'application. Nous voulons rester <strong>dans le navigateur</strong> : fermez ce message.", aide: "Cliquez sur « Annuler ».", html: () => page(`<div class="sc-boite"><p><strong>Ouvrir Zoom Workplace ?</strong></p><p>Ce site essaie d'ouvrir une application.</p><button type="button" data-non="Ce bouton ouvre l'application. Ici, on veut rester dans le navigateur.">Ouvrir</button><button type="button" class="sc-bleu" data-ok>Annuler</button></div>`) },
+        { m: "Trouvez le lien pour rejoindre la réunion <strong>sans rien installer</strong>.", aide: "C'est un petit lien, en bas de la page.", html: () => page(`<div class="sc-centre"><em class="sc-logo grand">zoom</em><button type="button" class="sc-bleu" data-non="Ce bouton cherche l'application sur l'ordinateur.">Lancer la réunion</button><p>L'application n'est pas installée ? <button type="button" class="sc-lien" data-non="Cela installerait l'application. Sur un ordinateur du travail ou du centre, c'est souvent interdit.">Télécharger maintenant</button></p><p>Vous avez des problèmes ? <button type="button" class="sc-lien" data-ok>Rejoindre depuis votre navigateur</button></p></div>`) },
+        { m: "Le navigateur demande s'il peut utiliser votre micro et votre caméra. <strong>Acceptez</strong>.", aide: "Sans cette autorisation, personne ne vous entend.", html: () => page(`<div class="sc-boite"><p><strong>zoom.us souhaite</strong></p><p>🎤 Utiliser votre micro<br>📷 Utiliser votre caméra</p><button type="button" class="sc-bleu" data-ok>Autoriser</button><button type="button" data-non="Si vous bloquez, personne ne pourra vous entendre ni vous voir.">Bloquer</button></div>`) },
+        { m: "Recopiez le <strong>code secret</strong>, écrivez votre nom, puis cliquez sur « Rejoindre ».", aide: "Le code commence par une majuscule : gardez la touche Maj appuyée.", html: () => note + page(`<div class="sc-form"><h4>Entrer dans la réunion</h4>${champCode}${champNom}${ok("Rejoindre")}</div>`) },
+        ...suite(page)
+      ];
+    }
+  });
+
+  /* ---------- Créer le raccourci d'un site sur le bureau, puis dans un dossier ---------- */
+  // mode : "glisser" ou "nouveau"
+  S.raccourci = (r, o, ctx) => {
+    const adresse = "www.bibliotheque-exemple.fr";
+    const site = `<div class="sc-site"><h4>📚 La bibliothèque</h4><p>Ouverte du mardi au samedi.</p></div>`;
+    const bureau = (c, a = "") => `<div class="sc-bureau" ${a}>${scIco("🗑️", "Corbeille", `data-non="C'est la Corbeille."`)}${c}</div>`;
+    const dossier = a => scIco("📁", "Mes sites", a);
+    const rac = a => scIco("🌐", "Bibliothèque", a, true);
+    const fin = [
+      { m: "Le raccourci est créé. <strong>Essayez-le</strong> : ouvrez-le avec un double-clic.", aide: "La petite flèche montre que c'est un raccourci.", html: () => bureau(dossier(`data-non="C'est le dossier. Ouvrez plutôt le raccourci « Bibliothèque »."`) + rac("data-double")) },
+      { m: "Le site s'ouvre, bravo. Rangez maintenant le raccourci : <strong>glissez-le dans le dossier « Mes sites »</strong>.", aide: "Gardez le bouton gauche appuyé, glissez jusqu'au dossier, puis lâchez. Vous pouvez aussi cliquer sur le raccourci, puis sur le dossier.", html: () => bureau(rac("data-glisse") + dossier("data-depot")) },
+      { m: "Vérifiez qu'il est bien rangé : <strong>ouvrez le dossier « Mes sites »</strong>.", aide: "Double-clic sur le dossier.", html: () => bureau(dossier("data-double")) }
+    ];
+    scenario(r, ctx, {
+      titre: "🔗 Un raccourci vers un site", type: "Simulation raccourci",
+      message: "🌟 Votre raccourci est créé et rangé dans le dossier ! ⭐",
+      scenes: () => o.mode === "nouveau" ? [
+        { m: "Vous voulez retrouver ce site facilement. <strong>Cliquez sur son adresse</strong> pour la sélectionner.", aide: "L'adresse est en haut, dans la longue barre.", html: () => scNav("", site, "La bibliothèque", `<button type="button" class="sc-adresse" data-ok>🔒 ${adresse}</button>`) },
+        { m: "L'adresse est en bleu : elle est sélectionnée. Faites un <strong>clic droit</strong> dessus.", aide: "Bouton de droite de la souris, ou deux doigts sur le pavé tactile.", html: () => scNav("", site, "La bibliothèque", `<button type="button" class="sc-adresse" data-droit>🔒 <mark>https://${adresse}</mark></button>`) },
+        { m: "<strong>Copiez</strong> l'adresse.", aide: "On peut aussi faire {Ctrl+C}.", html: () => scNav(`🔒 <mark>https://${adresse}</mark>`, scMenu(pas("Couper", "Couper enlève l'adresse. On veut seulement la copier."), ["Copier", "data-ok"], pas("Coller", "Il n'y a encore rien à coller."), pas("Supprimer", "Cela effacerait l'adresse.")) + site, "La bibliothèque") },
+        { m: "Vous êtes sur le bureau. Faites un <strong>clic droit sur un endroit vide</strong>.", aide: "Visez le fond bleu, pas une icône.", html: () => bureau(dossier(`data-non="C'est un dossier. Visez un endroit vide du bureau."`), "data-droit") },
+        { m: "Dans le menu, choisissez <strong>Nouveau</strong>.", aide: "Le mot est suivi d'une petite flèche.", html: () => bureau(dossier("") + scMenu(pas("Affichage ▸", "Ce menu change la taille des icônes."), pas("Trier par ▸", "Ce menu range les icônes."), pas("Actualiser", "Cela rafraîchit seulement l'affichage."), ["Nouveau ▸", "data-ok"], pas("Personnaliser", "Ce menu change le fond d'écran."))) },
+        { m: "Choisissez <strong>Raccourci</strong>.", aide: "Raccourci, et pas Dossier.", html: () => bureau(dossier("") + scMenu(pas("📁 Dossier", "Cela crée un dossier vide."), ["🔗 Raccourci", "data-ok"], pas("📄 Document texte", "Cela crée un fichier du Bloc-notes."))) },
+        { m: "Cliquez dans la case et <strong>collez l'adresse</strong> avec {Ctrl+V}. Cliquez ensuite sur « Suivant ».", aide: "Vous pouvez aussi taper l'adresse : " + adresse + ".", html: () => scFen("Créer un raccourci", `<div class="sc-form"><h4>Pour quel élément souhaitez-vous créer un raccourci ?</h4><label>Entrez l'emplacement de l'élément :<input type="text" autocomplete="off" spellcheck="false" data-type="adresse" data-attend="${adresse}" data-colle="https://${adresse}" aria-label="Emplacement de l'élément" data-faux="L'adresse n'est pas la bonne : <strong>${adresse}</strong>."></label><button type="button" class="sc-bleu" data-valide>Suivant</button></div>`) },
+        { m: "Donnez un <strong>nom clair</strong> au raccourci, par exemple « Bibliothèque ». Cliquez ensuite sur « Terminer ».", aide: "Effacez le nom proposé, puis tapez le vôtre.", html: () => scFen("Créer un raccourci", `<div class="sc-form"><h4>Comment souhaitez-vous nommer le raccourci ?</h4><label>Entrez un nom pour ce raccourci :<input type="text" autocomplete="off" data-type="libre" data-defaut="Nouveau raccourci Internet" value="Nouveau raccourci Internet" aria-label="Nom du raccourci" data-faux="Ce nom n'aide pas à retrouver le site. Écrivez par exemple « Bibliothèque »."></label><button type="button" class="sc-bleu" data-valide>Terminer</button></div>`) },
+        ...fin
+      ] : [
+        { m: "<strong>Glissez le cadenas 🔒</strong> de la barre d'adresse jusqu'au bureau, à droite.", aide: "Gardez le bouton gauche appuyé sur le cadenas, glissez jusqu'au fond bleu, puis lâchez. Vous pouvez aussi cliquer sur le cadenas, puis sur le bureau.", html: () => `<div class="sc-deux">${scNav("", site, "La bibliothèque", `<span class="sc-adresse"><button type="button" class="sc-cadenas" data-glisse aria-label="Cadenas">🔒</button> ${adresse}</span>`)}<div class="sc-bureau" data-depot>${scIco("🗑️", "Corbeille")}${dossier("")}</div></div>` },
+        ...fin
+      ]
+    });
+  };
+
+  /* ---------- Télécharger un fichier ou une image, et la retrouver ---------- */
+  // mode : "fichier" ou "image"
+  S.telecharger = (r, o, ctx) => {
+    const explo = (ici, corps, a = {}, attr = "") => scFen("📁 Explorateur de fichiers", `<div class="sc-explo"><div class="sc-volet">${["Bureau", "Documents", "Images", "Téléchargements"].map(d => `<button type="button" class="${d === ici ? "ici" : ""}" ${d === ici && a[d] === undefined ? "" : a[d] ?? `data-non="Ce n'est pas le bon dossier. Relisez la mission."`}>${{ Bureau: "🖥️", Documents: "📄", Images: "🖼️", "Téléchargements": "⬇️" }[d]} ${d}</button>`).join("")}</div><div class="sc-liste" ${attr}>${corps}</div></div>`);
+    const vieux = scIco("📄", "facture.pdf", `data-non="Ce n'est pas le bon fichier."`);
+    const photo = a => `<div class="sc-site"><h4>🌻 Les fleurs du jardin</h4><button type="button" class="sc-photo" ${a} aria-label="Photo d'un tournesol">🌻</button><p>Le tournesol suit la lumière.</p></div>`;
+    scenario(r, ctx, {
+      titre: o.mode === "image" ? "🖼️ Enregistrer une image" : "⬇️ Télécharger un fichier", type: "Simulation téléchargement",
+      message: o.mode === "image" ? "🌟 L'image est enregistrée au bon endroit ! ⭐" : "🌟 Le fichier est téléchargé et bien rangé ! ⭐",
+      scenes: st => o.mode === "image" ? [
+        { m: "Vous voulez garder cette photo. Faites un <strong>clic droit sur l'image</strong>.", aide: "Bouton de droite de la souris, ou deux doigts sur le pavé tactile.", html: () => scNav("🔒 www.jardin-exemple.fr", photo("data-droit"), "Les fleurs") },
+        { m: "Choisissez <strong>Enregistrer l'image sous</strong>.", aide: "« Sous » veut dire que vous choisirez le dossier et le nom.", html: () => scNav("🔒 www.jardin-exemple.fr", scMenu(pas("Ouvrir l'image dans un nouvel onglet", "L'image s'ouvrirait en grand, sans être enregistrée."), ["Enregistrer l'image sous", "data-ok"], pas("Copier l'image", "Copier sert à coller l'image dans un document. Elle ne serait pas enregistrée."), pas("Copier le lien de l'image", "Cela copie seulement une adresse.")) + photo(""), "Les fleurs") },
+        { m: "L'ordinateur propose « Téléchargements ». Choisissez plutôt le dossier <strong>Images</strong>.", aide: "Les dossiers sont à gauche.", html: () => explo("Téléchargements", "<p>Enregistrer dans : <strong>Téléchargements</strong></p>", { Images: "data-ok" }) },
+        { m: "Donnez un <strong>nom clair</strong> à l'image, puis cliquez sur « Enregistrer ».", aide: "Par exemple : tournesol.", html: () => scFen("Enregistrer sous", `<div class="sc-form"><p>Dossier : 🖼️ <strong>Images</strong></p><label>Nom du fichier :<input type="text" autocomplete="off" data-type="libre" data-garde="nom" data-defaut="IMG_48213" value="IMG_48213" aria-label="Nom du fichier" data-faux="« IMG_48213 » ne dit pas ce que montre l'image. Écrivez par exemple « tournesol »."></label><button type="button" class="sc-bleu" data-valide>Enregistrer</button></div>`) },
+        { m: "Retrouvez votre image : ouvrez le dossier <strong>Images</strong>.", aide: "Il est à gauche dans l'Explorateur.", html: () => explo("Documents", scIco("📄", "lettre.docx"), { Images: "data-ok" }) },
+        { m: "La voici ! <strong>Ouvrez-la</strong> avec un double-clic.", aide: "Deux clics rapides sur l'image.", html: () => explo("Images", scIco("🏖️", "vacances.jpg", `data-non="Ce n'est pas l'image que vous venez d'enregistrer."`) + scIco("🌻", String(st.nom || "tournesol").replace(/[<>&"]/g, "").replace(/\.jpg$/i, "") + ".jpg", "data-double")) }
+      ] : [
+        { m: "<strong>Téléchargez le programme</strong> des ateliers.", aide: "Cherchez le lien qui dit « Télécharger ».", html: () => scNav("🔒 www.ateliers-exemple.fr", `<div class="sc-site"><h4>🎨 Les ateliers du mois</h4><p><button type="button" class="sc-lien" data-ok>⬇ Télécharger le programme (PDF, 200 Ko)</button></p><p><button type="button" class="sc-lien" data-non="C'est une publicité. Elle imite un bouton de téléchargement.">🎁 TÉLÉCHARGER GRATUIT ICI !!!</button></p><p><button type="button" class="sc-lien" data-non="Ce lien ouvre une autre page.">Nous contacter</button></p></div>`, "Les ateliers") },
+        { m: "Le fichier est arrivé. <strong>Ouvrez le dossier</strong> où il est rangé.", aide: "Cliquez sur le petit dossier 📁, à côté du nom du fichier.", html: () => scNav("🔒 www.ateliers-exemple.fr", `<div class="sc-bulle"><b>Téléchargements</b><p>📕 programme.pdf</p><div class="sc-ligne"><button type="button" data-non="Cela ouvre le fichier pour le lire. Ici, on cherche où il est rangé.">Ouvrir le fichier</button><button type="button" data-ok aria-label="Afficher dans le dossier" title="Afficher dans le dossier">📁</button></div></div>`, "Les ateliers") },
+        { m: "Le fichier est dans « Téléchargements ». Pour le ranger ailleurs, faites un <strong>clic droit</strong> sur programme.pdf.", aide: "Bouton de droite de la souris, ou deux doigts sur le pavé tactile.", html: () => explo("Téléchargements", scIco("📕", "programme.pdf", "data-droit") + vieux) },
+        { m: "On veut le déplacer. Choisissez <strong>Couper</strong>.", aide: "Copier laisserait un deuxième exemplaire dans Téléchargements.", html: () => explo("Téléchargements", scIco("📕", "programme.pdf") + scMenu(pas("Ouvrir", "Cela ouvre le fichier pour le lire."), ["✂️ Couper", "data-ok"], pas("📋 Copier", "Copier laisserait un exemplaire dans Téléchargements. Ici, on veut déplacer."), pas("🗑️ Supprimer", "Le fichier irait dans la Corbeille."))) },
+        { m: "Allez dans le dossier <strong>Documents</strong>.", aide: "Il est à gauche.", html: () => explo("Téléchargements", scIco("📕", "programme.pdf", `style="opacity:.5"`), { Documents: "data-ok" }) },
+        { m: "Faites un <strong>clic droit dans la partie vide</strong> du dossier.", aide: "Visez le blanc, à côté du fichier.", html: () => explo("Documents", scIco("📄", "lettre.docx", `data-non="C'est un fichier. Visez un endroit vide."`), {}, "data-droit") },
+        { m: "<strong>Collez</strong> le fichier.", aide: "On peut aussi faire {Ctrl+V}.", html: () => explo("Documents", scIco("📄", "lettre.docx") + scMenu(pas("Affichage ▸", "Ce menu change la taille des icônes."), pas("Nouveau ▸", "Ce menu crée un dossier ou un fichier."), ["📋 Coller", "data-ok"])) }
+      ]
+    });
   };
 
   return S;

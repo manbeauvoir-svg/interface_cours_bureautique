@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#1f4e79">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz : Microsoft Excel</title>
-<link rel="stylesheet" href="livret/livret.css?v=202612161540">
+<link rel="stylesheet" href="livret/livret.css?v=202612171400">
 </head>
 <body>
 <div id="livret"></div>
-<script src="livret/simulations.js?v=202612161540"></script>
-<script src="livret/exercices.js?v=202612161540"></script>
-<script src="livret/export-resultat.js?v=202612161540"></script>
-<script src="livret/livret.js?v=202612161540"></script>
+<script src="livret/simulations.js?v=202612171400"></script>
+<script src="livret/exercices.js?v=202612171400"></script>
+<script src="livret/export-resultat.js?v=202612171400"></script>
+<script src="livret/livret.js?v=202612171400"></script>
 <script>
 Livret.demarrer({
   id: "quiz-excel",
@@ -144,15 +144,15 @@ Livret.demarrer({
         { t: "La recopie incrémentée", b: [
           { quiz: [
             {"v":"recopie","q":"Où se trouve la poignée de recopie ?","r":["En bas à droite de la cellule","En haut à gauche de la cellule","Dans le ruban"]},
-            {"v":"recopie","q":"Vous tirez la poignée sur « Mars ». Quelle est la suite ?","r":["Avril, Mai, Juin…","Mars, Mars, Mars…","Une erreur"]},
-            {"v":"recopie","q":"Vous saisissez 10 et 20, vous sélectionnez les deux et vous tirez. Quelle est la suite ?","r":["30, 40, 50…","10, 10, 10…","21, 22, 23…"]},
-            {"v":"recopie","q":"Un nombre seul, tiré sans autre touche, donne…","r":["le même nombre recopié","le nombre suivant","une erreur"]},
-            {"v":"recopie","q":"Un nombre seul, tiré avec {Ctrl} enfoncée, donne…","r":["1, 2, 3…","toujours le même nombre","une erreur"]},
-            {"v":"recopie","q":"« Lundi » tiré avec {Ctrl} enfoncée donne…","r":["Lundi à chaque ligne","Mardi, Mercredi…","une erreur"]},
+            {"v":"recopie","q":"Dans Excel, vous écrivez Mars dans une cellule, puis vous tirez la poignée de recopie. Quelle est la suite ?","r":["Avril, Mai, Juin…","Mars, Mars, Mars…","Une erreur"]},
+            {"v":"recopie","q":"Dans Excel, vous écrivez 10 et 20 dans deux cellules. Vous sélectionnez les deux, puis vous tirez la poignée de recopie. Quelle est la suite ?","r":["30, 40, 50…","10, 10, 10…","21, 22, 23…"]},
+            {"v":"recopie","q":"Dans Excel, vous écrivez 1 dans une cellule, puis vous tirez la poignée de recopie vers le bas. Qu'obtenez-vous ?","r":["1, 1, 1…","1, 2, 3…","Une erreur"]},
+            {"v":"recopie","q":"Dans Excel, vous écrivez 1 dans une cellule, puis vous tirez la poignée de recopie en gardant {Ctrl} appuyée. Qu'obtenez-vous ?","r":["1, 2, 3…","1, 1, 1…","Une erreur"]},
+            {"v":"recopie","q":"Dans Excel, vous écrivez Lundi dans une cellule, puis vous tirez la poignée de recopie en gardant {Ctrl} appuyée. Qu'obtenez-vous ?","r":["Lundi, Lundi, Lundi…","Lundi, Mardi, Mercredi…","Une erreur"]},
             {"v":"recopie","q":"Pourquoi utiliser la recopie ?","r":["Pour éviter de tout ressaisir","Pour protéger la feuille","Pour imprimer plus vite"]},
-            { v: "recopie", q: "Vous saisissez 5 puis 10 dans deux cellules, vous les sélectionnez et vous tirez la poignée. Qu'obtenez-vous ?", r: ["15, 20, 25…", "5, 10, 5, 10…", "10, 10, 10…"] },
+            { v: "recopie", q: "Dans Excel, vous écrivez 5 et 10 dans deux cellules. Vous sélectionnez les deux, puis vous tirez la poignée de recopie. Quelle est la suite ?", r: ["15, 20, 25…", "5, 10, 5, 10…", "10, 10, 10…"] },
             { v: "recopie", q: "Que devient `=A1*B1` recopié une ligne plus bas ?", r: ["`=A2*B2`", "`=A1*B1`", "`=A1*B2`"] },
-            { v: "recopie", q: "Vous tirez la poignée sur le mot « Total ». Que se passe-t-il ?", r: ["« Total » est recopié à l'identique", "Excel affiche une erreur", "Excel calcule un total"] }
+            { v: "recopie", q: "Dans Excel, vous écrivez Total dans une cellule, puis vous tirez la poignée de recopie. Que se passe-t-il ?", r: ["« Total » est recopié à l'identique", "Excel affiche une erreur", "Excel calcule un total"] }
           ], titre: "Vérifiez vos réflexes" }
         ] }
       ]
@@ -227,7 +227,7 @@ Livret.demarrer({
       ecrans: [
         { t: "Nommer les plages", b: [
           { quiz: [
-            {"v":"noms","q":"Lequel de ces noms est valable ?","r":["TVA_Taux","TVA Taux","A1"]},
+            {"v":"noms","q":"Dans Excel, quel nom peut-on donner à une cellule ?","r":["TVA_Taux","TVA Taux","A1"]},
             {"v":"noms","q":"Par quoi un nom doit-il commencer ?","r":["Une lettre ou un trait de soulignement","Un chiffre","Un espace"]},
             {"v":"noms","q":"Où modifier ou supprimer un nom ?","r":["Formules > Gestionnaire de noms","Accueil > Police","Données > Trier"]},
             {"v":"noms","q":"Comment aller vite à une plage nommée ?","r":["En la choisissant dans la Zone Nom","En imprimant la feuille","En fermant le classeur"]},
@@ -252,7 +252,7 @@ Livret.demarrer({
             {"v":"mfc","q":"Quelle option applique un dégradé selon la valeur ?","r":["Nuances de couleurs","Barres de données","Trier"]},
             {"v":"mfc","q":"Quelle option ajoute des flèches ou des feux ?","r":["Jeux d'icônes","Barres de données","Fusionner"]},
             {"v":"mfc","q":"Pour repérer les ventes sous 100 €, quelle règle choisir ?","r":["Inférieur à…","Supérieur à…","Entre…"]},
-            {"v":"gerer","q":"Où modifier l'ordre des règles ?","r":["Mise en forme conditionnelle > Gérer les règles","Fichier > Imprimer","Données > Filtrer"]},
+            {"v":"gerer","q":"Où modifier l'ordre des règles de mise en forme conditionnelle ?","r":["Mise en forme conditionnelle > Gérer les règles","Fichier > Imprimer","Données > Filtrer"]},
             { v: "mfc", q: "À quoi sert la mise en forme conditionnelle dans Excel ?", r: ["À colorer automatiquement les cellules selon leur valeur ou un critère défini", "À changer la police de tout le tableau", "À protéger les cellules contre la modification"] },
             { v: "mfc", q: "Où se trouve la mise en forme conditionnelle dans Excel ?", r: ["Onglet Accueil > Mise en forme conditionnelle", "Onglet Données > Mise en forme conditionnelle", "Onglet Insertion > Mise en forme conditionnelle"] },
             { v: "mfc", q: "Quelle règle prédéfinie permet de mettre en rouge les 10 valeurs les plus basses ?", r: ["Règles des valeurs plus/moins élevées > 10 valeurs inférieures", "Règles de mise en surbrillance des cellules", "Barres de données"] },
@@ -276,8 +276,8 @@ Livret.demarrer({
             {"v":"somme","q":"Quelle est la différence entre une formule et une fonction ?","r":["Une fonction est une formule prédéfinie par Excel","Une fonction ne calcule rien","Il n'y a aucune différence"]},
             {"v":"fonctions","q":"Quelle fonction compte toutes les cellules non vides ?","r":["`=NBVAL()`","`=NB()`","`=SOMME()`"]},
             {"v":"fonctions","q":"Quelle formule donne la moyenne de B1 à B5 ?","r":["`=MOYENNE(B1:B5)`","`=MOY(B1:B5)`","`=SOMME(B1:B5)`"]},
-            {"v":"recopie","q":"Vous tirez la poignée sur « Janvier ». Qu'obtenez-vous ?","r":["Février, Mars, Avril…","Janvier partout","Une erreur"]},
-            {"v":"recopie","q":"Vous saisissez 2 puis 4, vous sélectionnez les deux et vous tirez. Qu'obtenez-vous ?","r":["6, 8, 10…","2, 2, 2…","4, 4, 4…"]},
+            {"v":"recopie","q":"Dans Excel, vous écrivez Janvier dans une cellule, puis vous tirez la poignée de recopie. Quelle est la suite ?","r":["Février, Mars, Avril…","Janvier partout","Une erreur"]},
+            {"v":"recopie","q":"Dans Excel, vous écrivez 2 et 4 dans deux cellules. Vous sélectionnez les deux, puis vous tirez la poignée de recopie. Quelle est la suite ?","r":["6, 8, 10…","2, 2, 2…","4, 4, 4…"]},
             {"v":"trifiltre","q":"Dans quel onglet trouve-t-on Trier et Filtrer ?","r":["Données","Accueil > Styles","Révision"]},
             {"v":"graph","q":"Quel graphique montre le mieux une évolution dans le temps ?","r":["Une courbe","Un camembert","Aucun"]},
             {"v":"refs","q":"Que fait la touche {F4} sur une référence ?","r":["Elle change son type : relative, absolue, mixte","Elle calcule la somme","Elle enregistre le fichier"]},

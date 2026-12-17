@@ -670,10 +670,87 @@ ul.liste li { margin-bottom: 6px; }
 .volet-tete strong { flex: 1; min-width: 8em; }
 .volet-corrige iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
 .volet-image { flex: 1; min-height: 0; overflow: auto; padding: 12px; background: #fff; }
-.volet-image img { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; }
-.volet-image img.agrandie { width: 170%; max-width: none; }
+.volet-image img { display: block; width: calc(min(100%, 900px) * var(--zoom, 1)); max-width: none; height: auto; margin: 0 auto; }
+.volet-zoom { display: flex; align-items: center; gap: 4px; }
+.volet-zoom .btn:disabled { opacity: .5; cursor: default; }
 body.avec-corrige { padding-right: 50%; }
 @media (max-width: 800px) {
   .volet-corrige { top: auto; left: 0; width: auto; height: 55vh; border-left: 0; border-top: 4px solid var(--nuit); }
   body.avec-corrige { padding-right: 0; padding-bottom: 55vh; }
 }
+
+/* Module IA : la demande qui s'améliore, les passages à repérer */
+.bulle-ia { max-width: 92%; margin: 0 0 10px; padding: 10px 14px; border-radius: 16px; }
+.bulle-ia b { display: block; font-size: .88rem; margin-bottom: 2px; }
+.bulle-ia.moi { margin-left: auto; background: var(--teinte-pale); border-bottom-right-radius: 4px; }
+.bulle-ia.ia { background: #f1f4f6; border-bottom-left-radius: 4px; animation: entre .25s; }
+.bulle-ia:focus { outline: none; }
+.texte-reperer { padding: 12px 14px; border: 2px solid #c8d1d6; border-radius: 12px; }
+.texte-reperer p { margin: 8px 0 0; line-height: 1.9; }
+
+/* Mises en situation : Zoom, raccourcis, téléchargements */
+.sc { position: relative; }
+.sc button { font: inherit; cursor: pointer; }
+.sc h4 { margin: 0 0 6px; font-size: 1.1rem; color: var(--nuit); }
+.sc p { margin: 6px 0; }
+.sc-papier { max-width: 360px; margin: 0 0 12px; padding: 10px 14px; background: #fff8d6; border: 1px solid #e3cf7a; border-radius: 4px; box-shadow: 2px 3px 0 #eadfae; line-height: 1.6; }
+.sc-papier b { display: block; font-size: .88rem; }
+.sc-papier strong { font-size: 1.12rem; letter-spacing: .04em; }
+.sc-fen { border: 2px solid #9aa9b4; border-radius: 10px; background: #fff; overflow: hidden; }
+.sc-onglets { background: #dfe5ea; padding: 6px 8px 0; }
+.sc-onglets span { display: inline-block; padding: 5px 14px; background: #fff; border-radius: 8px 8px 0 0; font-size: .92rem; }
+.sc-barre { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-bottom: 1px solid #d5dde2; flex-wrap: wrap; }
+.sc-barre button:not(.sc-adresse, .sc-cadenas) { min-height: 42px; min-width: 42px; border: 2px solid #9aa9b4; border-radius: 10px; background: #fff; }
+.sc .sc-adresse { flex: 1; min-width: 0; min-height: 40px; display: flex; align-items: center; gap: 4px; padding: 4px 14px; border: 2px solid #b9c4cb; border-radius: 22px; background: #f5f7f9; text-align: left; color: var(--encre); overflow-wrap: anywhere; }
+.sc mark { background: #1a73e8; color: #fff; }
+.sc .sc-cadenas { min-width: 42px; min-height: 36px; border: 0; background: none; cursor: grab; font-size: 1.2rem; }
+.sc-titre { display: flex; justify-content: space-between; padding: 7px 12px; background: #eef2f5; font-weight: 800; }
+.sc-page { position: relative; min-height: 190px; padding: 14px; }
+.sc-page button:not(.sc-lien, .sc-ico, .sc-photo, .sc-menu button, .sc-volet button, .sc-commandes button) { min-height: 42px; padding: 6px 14px; border: 2px solid #9aa9b4; border-radius: 10px; background: #fff; font-weight: 700; }
+.sc .sc-page button.sc-bleu { background: #0b5cff; border-color: #0b5cff; color: #fff; }
+.sc .sc-lien { border: 0; background: none; padding: 4px 2px; min-height: 34px; color: #0b4fd6; text-decoration: underline; font-weight: 700; }
+.sc-logo { font-style: normal; font-weight: 900; color: #0b5cff; letter-spacing: -.03em; }
+.sc-logo.grand { font-size: 2rem; }
+.sc-haut { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.sc-centre { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.sc-gros { font-size: 2.6rem; }
+.sc-form { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin: 0 auto; }
+.sc-form label { display: flex; flex-direction: column; gap: 3px; font-weight: 700; }
+.sc .sc-form input { width: 100%; }
+.sc-boite, .sc-bulle { max-width: 360px; margin: 0 auto 10px; padding: 12px 16px; border: 2px solid #9aa9b4; border-radius: 12px; background: #fff; color: var(--encre); box-shadow: 0 6px 18px #17324d33; }
+.sc-bulle { margin-right: 0; }
+.sc-boite button { margin: 6px 6px 0 0; }
+.sc-ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.sc-apercu { width: 220px; max-width: 100%; padding: 22px 0; border-radius: 12px; background: #26323d; font-size: 3rem; }
+.sc-visio { padding: 12px; border-radius: 10px; background: #1b242c; }
+.sc-vignettes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+.sc-vignettes span { flex: 1 1 110px; max-width: 170px; padding: 12px 6px; border-radius: 10px; background: #35434f; text-align: center; font-size: 2rem; }
+.sc-vignettes small { display: block; font-size: .85rem; color: #fff; overflow-wrap: anywhere; }
+.sc-commandes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.sc-commandes button { min-width: 74px; min-height: 52px; padding: 5px 9px; border: 0; border-radius: 10px; background: #35434f; color: #fff; font-size: 1.15rem; }
+.sc-commandes small { display: block; font-size: .78rem; }
+.sc-commandes .sc-rouge { background: #c62828; font-weight: 800; font-size: 1rem; }
+.sc-bureau { position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px; min-height: 240px; padding: 14px; border-radius: 10px; background: linear-gradient(140deg, #2b6cb0, #174a7c); }
+.sc .sc-ico { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 122px; min-height: 84px; padding: 7px 4px; border: 2px solid transparent; border-radius: 8px; background: none; color: inherit; font-size: .9rem; font-weight: 700; overflow-wrap: anywhere; align-self: flex-start; }
+.sc-bureau .sc-ico { color: #fff; }
+.sc-bureau .sc-logo { display: inline-block; padding: 7px 5px; border-radius: 9px; background: #fff; font-size: 1rem; }
+.sc-ico b { position: relative; font-size: 2.1rem; line-height: 1.2; font-weight: 400; }
+.sc-ico i { position: absolute; left: -7px; bottom: -2px; padding: 1px 4px; border: 1px solid #9aa9b4; border-radius: 3px; background: #fff; color: #174a7c; font: 800 .75rem/1 sans-serif; }
+.sc .sc-ico:hover, .sc .pris { border-color: #ffc83d; background: #ffffff33; }
+.sc-menu { position: relative; z-index: 2; display: flex; flex-direction: column; width: max-content; max-width: 100%; margin: 4px 0 10px; padding: 5px; border: 1px solid #9aa9b4; border-radius: 10px; background: #fff; box-shadow: 0 6px 18px #17324d44; align-self: flex-start; }
+.sc-menu button { min-height: 40px; padding: 5px 18px 5px 12px; border: 0; border-radius: 6px; background: none; text-align: left; color: var(--encre); }
+.sc-menu button:hover { background: #e4eef8; }
+.sc-site { text-align: center; }
+.sc .sc-photo { width: 170px; height: 120px; border: 0; border-radius: 12px; background: linear-gradient(#bfe3ff, #bfe6a8); font-size: 4rem; }
+.sc-explo { display: flex; gap: 12px; flex-wrap: wrap; }
+.sc-volet { display: flex; flex-direction: column; gap: 3px; flex: 0 0 196px; }
+.sc-volet button { min-height: 40px; padding: 4px 10px; border: 0; border-radius: 8px; background: none; text-align: left; color: var(--encre); }
+.sc-volet button:hover, .sc-volet .ici { background: #e4eef8; }
+.sc-volet .ici { font-weight: 800; }
+.sc-liste { flex: 1 1 220px; min-height: 190px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; border-left: 1px solid #d5dde2; padding-left: 12px; }
+.sc-deux { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; }
+.sc .montre { outline: 4px solid #ffb300; outline-offset: 2px; }
+.sc-bureau.montre { outline-offset: -5px; }
+.sc-note { align-self: center; }
+.sim .mission:focus { outline: none; }
+@media (max-width: 620px) { .sc-deux { grid-template-columns: 1fr; } .sc-volet { flex-basis: 100%; } .sc-liste { border-left: 0; padding-left: 0; } }
